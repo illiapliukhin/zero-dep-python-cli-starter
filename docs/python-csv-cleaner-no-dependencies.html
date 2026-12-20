@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python CSV Cleaner With No Dependencies: Clean, Dedupe & Merge</title>
+<meta name="description" content="Clean, deduplicate, and merge CSV files in Python with only the standard library. Remove Excel BOMs, trim whitespace, normalize headers. Copy-paste code, Windows-safe.">
+<link rel="canonical" href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/python-csv-cleaner-no-dependencies.html">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Illia Pliukhin">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Zero-Dep Python CLI Starter">
+<meta property="og:title" content="Python CSV Cleaner With No Dependencies: Clean, Dedupe & Merge">
+<meta property="og:description" content="Clean, deduplicate, and merge CSV files in Python with only the standard library. Remove Excel BOMs, trim whitespace, normalize headers. Copy-paste code, Windows-safe.">
+<meta property="og:url" content="https://illiapliukhin.github.io/zero-dep-python-cli-starter/python-csv-cleaner-no-dependencies.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Python CSV Cleaner With No Dependencies: Clean, Dedupe & Merge">
+<meta name="twitter:description" content="Clean, deduplicate, and merge CSV files in Python with only the standard library. Remove Excel BOMs, trim whitespace, normalize headers. Copy-paste code, Windows-safe.">
+<meta name="theme-color" content="#0b1020">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Python CSV cleaner with no dependencies: clean, dedupe & merge CSVs",
+  "description": "How to clean, deduplicate, and merge CSV files in Python using only the standard library, including Excel BOM removal, header normalization, and Windows tips.",
+  "url": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/python-csv-cleaner-no-dependencies.html",
+  "mainEntityOfPage": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/python-csv-cleaner-no-dependencies.html",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Illia Pliukhin",
+    "url": "https://pliukhin.gumroad.com"
+  },
+  "proficiencyLevel": "Beginner",
+  "about": [
+    "Python",
+    "CSV",
+    "Data cleaning",
+    "Command-line interface"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Python CSV cleaner with no dependencies",
+      "item": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/python-csv-cleaner-no-dependencies.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I remove the BOM from a CSV in Python?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Open the file with encoding=\"utf-8-sig\". Python then strips the leading UTF-8 BOM automatically, so the first header is read as Order ID instead of \\ufeffOrder ID."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I merge CSV files that have different column orders or extra columns?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Read each file as dictionaries keyed by normalized header names and keep a union list of all columns. Missing values are written as empty cells."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I use pandas for this?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "pandas is great for analysis, but it is a large dependency. For cleaning, deduplicating, and merging CSVs on machines where pip is blocked, the standard-library csv module is enough."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap nav">
+<a class="brand" href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/">Zero-Dep Python CLI Starter</a>
+<nav aria-label="Main"><ul>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/">Home</a></li>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/python-csv-cleaner-no-dependencies.html">CSV Cleaner</a></li>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/bom-revision-diff-python-excel.html">BOM Diff</a></li>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/production-qa-checklist-fpy-excel-templates.html">QA &amp; FPY</a></li>
+<li><a href="https://github.com/illiapliukhin/zero-dep-python-cli-starter" rel="noopener">GitHub</a></li>
+</ul></nav>
+</div></header>
+<main class="wrap">
+<p class="crumbs"><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/">Home</a> › Python CSV cleaner with no dependencies</p>
+<article>
+<p class="eyebrow">Guide · Python CSV automation</p>
+<h1>Python CSV cleaner with no dependencies: clean, dedupe &amp; merge CSVs</h1>
+<p class="lead">CSV exports from Excel, ERP systems, and test benches are rarely clean: a hidden BOM, padded headers, blank rows, duplicates, and slightly different column names between files. This guide shows how to fix all of that with the Python standard library only.</p>
+
+<h2>The problem, shown with real files</h2>
+<p><code>sales_q1.csv</code> has padded headers, a blank row, and a duplicate order:</p>
+<pre><code> Order ID , Customer Name , Amount , Region
+1001, Alice Smith , 250.00 , US
+1002, Bob Jones , 180.50 , EU
+,,,
+1002, Bob Jones , 180.50 , EU
+1003, Dana Levi , 420.00 , IL</code></pre>
+<p><code>sales_q2.csv</code> uses <code>snake_case</code> headers and repeats order 1003:</p>
+<pre><code>order_id,customer_name,amount,region
+1003,Dana Levi,420.00,IL
+1004,Carlos Mendez,310.00,US
+1005,Maya Chen,590.00,APAC</code></pre>
+
+<h2>One command with the open-source cleaner</h2>
+<pre><code>python3 csv_cleaner_merger.py sample_data/sales_q1.csv sample_data/sales_q2.csv -o cleaned_sales.csv --dedupe-by order_id</code></pre>
+<pre><code>[OK] Merged 2 file(s) -&gt; cleaned_sales.csv
+     Rows in: 8 | Empty dropped: 1 | Duplicates dropped: 2 | Rows out: 5
+     Columns (4): order_id, customer_name, amount, region</code></pre>
+<pre><code>order_id,customer_name,amount,region
+1001,Alice Smith,250.00,US
+1002,Bob Jones,180.50,EU
+1003,Dana Levi,420.00,IL
+1004,Carlos Mendez,310.00,US
+1005,Maya Chen,590.00,APAC</code></pre>
+<p>The full script is MIT-licensed: <a href="https://github.com/illiapliukhin/zero-dep-python-cli-starter/blob/main/csv_cleaner_merger.py" rel="noopener">csv_cleaner_merger.py on GitHub</a>.</p>
+
+<h2>How it works: copy-paste building blocks</h2>
+<h3>1. Read a CSV, strip the BOM, whitespace, and blank rows</h3>
+<pre><code>import csv
+from pathlib import Path
+
+def normalize_header(name: str) -&gt; str:
+    # " Order ID " -&gt; "order_id"
+    return "_".join(name.strip().lower().replace("-", " ").split())
+
+def read_clean(path: Path):
+    # utf-8-sig removes the BOM that Excel writes at the start of CSV files
+    with path.open("r", encoding="utf-8-sig", newline="") as f:
+        reader = csv.reader(f)
+        headers = [normalize_header(h) for h in next(reader)]
+        for row in reader:
+            values = [v.strip() for v in row]
+            if not any(values):          # skip blank rows
+                continue
+            yield dict(zip(headers, values))</code></pre>
+<h3>2. Merge a folder of CSVs and deduplicate by a key column</h3>
+<pre><code>from pathlib import Path
+
+seen = set()
+rows = []
+columns = []
+
+for path in sorted(Path("exports").glob("*.csv")):
+    for row in read_clean(path):
+        for col in row:
+            if col not in columns:
+                columns.append(col)
+        key = row.get("order_id", "").lower()   # dedupe by key column
+        if key in seen:
+            continue
+        seen.add(key)
+        rows.append(row)
+
+with open("merged_clean.csv", "w", encoding="utf-8", newline="") as f:
+    writer = csv.DictWriter(f, fieldnames=columns, extrasaction="ignore")
+    writer.writeheader()
+    for row in rows:
+        writer.writerow({c: row.get(c, "") for c in columns})
+
+print(f"Wrote {len(rows)} unique rows, {len(columns)} columns")</code></pre>
+
+<h2>Cleaning checklist</h2>
+<table>
+<tr><th>Problem</th><th>Fix</th></tr>
+<tr><td>First header starts with strange characters (<code>ï»¿</code>)</td><td>Open with <code>encoding="utf-8-sig"</code></td></tr>
+<tr><td>Spaces around headers or values</td><td><code>str.strip()</code> on every header and cell</td></tr>
+<tr><td><code>Order ID</code> vs <code>order-id</code> vs <code>order_id</code></td><td>Normalize headers to lowercase <code>snake_case</code></td></tr>
+<tr><td>Empty rows from manual edits</td><td>Skip rows where every cell is empty</td></tr>
+<tr><td>Duplicate records</td><td>Track seen keys in a <code>set</code>; dedupe by key column or full row</td></tr>
+<tr><td>Garbled characters in Windows console</td><td><code>sys.stdout.reconfigure(encoding="utf-8", errors="replace")</code></td></tr>
+<tr><td>Writing extra blank lines on Windows</td><td>Open files with <code>newline=""</code></td></tr>
+</table>
+
+<h2>Windows tips</h2>
+<ul>
+<li>Use <code>python</code> or <code>py -3</code> instead of <code>python3</code>.</li>
+<li>Quote glob patterns so the shell doesn't expand them: <code>python csv_cleaner_merger.py "exports\*.csv" -o clean.csv</code>. The script expands the pattern itself with <code>glob</code>.</li>
+<li>Use raw strings or forward slashes for paths with backslashes: <code>r"C:\data\file.csv"</code> or <code>"C:/data/file.csv"</code>.</li>
+</ul>
+
+<h2>Make Cursor write clean CSV scripts</h2>
+<p>If you generate automation scripts with Cursor, a short rules file keeps the output consistent. This is an excerpt from the <a href="https://github.com/illiapliukhin/zero-dep-python-cli-starter/blob/main/.cursorrules" rel="noopener">.cursorrules in the repo</a>:</p>
+<pre><code>- Prefer Python 3.8+ standard library before adding third-party dependencies.
+- Every CLI script must include `argparse`, `--help`, `--dry-run` (for destructive
+  operations), and clear exit codes (0 = success, non-zero = error).
+- Handle Windows console encoding safely and always use pathlib.Path.
+- Never hardcode secrets, API keys, or absolute local user paths.</code></pre>
+
+<div class="callout">
+<p><strong>Want more ready-made scripts?</strong> The free <a href="https://pliukhin.gumroad.com/l/cursor-python-starter-kit" rel="noopener">Cursor &amp; Python Automation Starter Kit</a> includes this CSV cleaner plus a folder organizer with <code>--dry-run</code> and <code>--undo</code>, a SHA-256 web/file change watcher, the full <code>.cursorrules</code>, and a 15-prompt Cursor playbook.</p>
+<p>If you also automate downloads, folder sorting, and uptime checks, the <a href="https://pliukhin.gumroad.com/l/jnwhk" rel="noopener">Python Utilities Pack</a> ($9 personal / $15 commercial) adds a bulk downloader, a smart file sorter, and a website/API monitor. Code <code>EARLYBIRD25</code>: 25% off (first 20 uses).</p>
+<div class="btns"><a class="btn primary" href="https://pliukhin.gumroad.com/l/cursor-python-starter-kit" rel="noopener">Get the free Starter Kit</a><a class="btn" href="https://pliukhin.gumroad.com/l/jnwhk" rel="noopener">See the Python Utilities Pack</a></div>
+</div>
+
+<h2>FAQ</h2>
+<details><summary>How do I remove the BOM from a CSV in Python?</summary><p>Open the file with encoding="utf-8-sig". Python then strips the leading UTF-8 BOM automatically, so the first header is read as Order ID instead of \ufeffOrder ID.</p></details>
+<details><summary>Can I merge CSV files that have different column orders or extra columns?</summary><p>Yes. Read each file as dictionaries keyed by normalized header names and keep a union list of all columns. Missing values are written as empty cells.</p></details>
+<details><summary>Should I use pandas for this?</summary><p>pandas is great for analysis, but it is a large dependency. For cleaning, deduplicating, and merging CSVs on machines where pip is blocked, the standard-library csv module is enough.</p></details>
+
+<h2>Related guides</h2>
+<ul>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/bom-revision-diff-python-excel.html">BOM revision diff in Python &amp; Excel</a></li>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/production-qa-checklist-fpy-excel-templates.html">Production QA checklist &amp; FPY Excel templates</a></li>
+</ul>
+</article>
+</main>
+<footer><div class="wrap">
+<p>Open-source CSV tools and automation guides by Illia Pliukhin · <a href="https://github.com/illiapliukhin/zero-dep-python-cli-starter" rel="noopener">GitHub repository (MIT)</a> · <a href="https://pliukhin.gumroad.com" rel="noopener">Gumroad store</a></p>
+<p><a href="https://pliukhin.gumroad.com/l/cursor-python-starter-kit" rel="noopener">Free Starter Kit</a> · <a href="https://pliukhin.gumroad.com/l/jnwhk" rel="noopener">Python Utilities Pack</a> · <a href="https://pliukhin.gumroad.com/l/production-qa-automation-toolkit" rel="noopener">Production &amp; QA Automation Toolkit</a></p>
+</div></footer>
+</body>
+</html>

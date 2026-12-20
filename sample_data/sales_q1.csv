@@ -1,0 +1,6 @@
+ Order ID , Customer Name , Amount , Region
+1001, Alice Smith , 250.00 , US
+1002, Bob Jones , 180.50 , EU
+,,,
+1002, Bob Jones , 180.50 , EU
+1003, Dana Levi , 420.00 , IL

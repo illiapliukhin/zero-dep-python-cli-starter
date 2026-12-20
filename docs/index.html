@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zero-Dependency Python CSV Cleaner & Merger CLI | Windows-Safe</title>
+<meta name="description" content="Free, open-source Python 3.8+ CLI to clean, deduplicate, and merge CSV files with no pip install. Windows-safe, plus .cursorrules and automation toolkits.">
+<link rel="canonical" href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Illia Pliukhin">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zero-Dep Python CLI Starter">
+<meta property="og:title" content="Zero-Dependency Python CSV Cleaner & Merger CLI | Windows-Safe">
+<meta property="og:description" content="Free, open-source Python 3.8+ CLI to clean, deduplicate, and merge CSV files with no pip install. Windows-safe, plus .cursorrules and automation toolkits.">
+<meta property="og:url" content="https://illiapliukhin.github.io/zero-dep-python-cli-starter/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Zero-Dependency Python CSV Cleaner & Merger CLI | Windows-Safe">
+<meta name="twitter:description" content="Free, open-source Python 3.8+ CLI to clean, deduplicate, and merge CSV files with no pip install. Windows-safe, plus .cursorrules and automation toolkits.">
+<meta name="theme-color" content="#0b1020">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "csv_cleaner_merger.py — Zero-Dependency Python CSV Cleaner & Merger",
+  "description": "Command-line tool that cleans, normalizes headers, deduplicates, and merges CSV files using only the Python 3.8+ standard library. Works on Windows, macOS, and Linux.",
+  "url": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/",
+  "downloadUrl": "https://github.com/illiapliukhin/zero-dep-python-cli-starter",
+  "codeRepository": "https://github.com/illiapliukhin/zero-dep-python-cli-starter",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "programmingLanguage": "Python 3.8+",
+  "softwareRequirements": "Python 3.8 or newer; no third-party packages",
+  "license": "https://opensource.org/licenses/MIT",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Illia Pliukhin",
+    "url": "https://pliukhin.gumroad.com"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do I need to install any Python packages?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The CSV cleaner and merger uses only the Python 3.8+ standard library (csv, argparse, pathlib, glob), so it runs without pip, virtualenvs, or admin rights."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work on Windows?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. It reads Excel-style UTF-8 BOM files, writes UTF-8 output, reconfigures console output to UTF-8, and uses pathlib for paths, so it works in Command Prompt and PowerShell as well as on macOS and Linux."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does deduplication work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "By default a row is a duplicate if every column matches an earlier row. With --dedupe-by you choose a key column, such as order_id or a part number, and the first occurrence is kept."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the tool free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. csv_cleaner_merger.py and the .cursorrules file are open source under the MIT license on GitHub. The free Starter Kit on Gumroad adds two more scripts and a Cursor prompt playbook."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the EARLYBIRD25 code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "EARLYBIRD25 is a launch code for 25% off the paid toolkits on pliukhin.gumroad.com, valid for the first 20 uses."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Zero-Dep Python CLI Starter",
+  "url": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/",
+  "author": {
+    "@type": "Person",
+    "name": "Illia Pliukhin",
+    "url": "https://pliukhin.gumroad.com"
+  }
+}
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap nav">
+<a class="brand" href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/">Zero-Dep Python CLI Starter</a>
+<nav aria-label="Main"><ul>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/">Home</a></li>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/python-csv-cleaner-no-dependencies.html">CSV Cleaner</a></li>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/bom-revision-diff-python-excel.html">BOM Diff</a></li>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/production-qa-checklist-fpy-excel-templates.html">QA &amp; FPY</a></li>
+<li><a href="https://github.com/illiapliukhin/zero-dep-python-cli-starter" rel="noopener">GitHub</a></li>
+</ul></nav>
+</div></header>
+<main class="wrap">
+
+<section class="hero">
+<p class="eyebrow">Open source · MIT · Python 3.8+ · Zero dependencies</p>
+<h1>Clean, deduplicate &amp; merge CSV files with zero-dependency Python</h1>
+<p class="lead">A small, Windows-safe command-line tool that strips BOMs and whitespace, normalizes messy headers, removes duplicates, and merges many CSV files into one clean file — no <code>pip install</code>, no virtualenv, no admin rights.</p>
+<div class="btns">
+<a class="btn primary" href="https://pliukhin.gumroad.com/l/cursor-python-starter-kit" rel="noopener">Get the free Starter Kit ($0+)</a>
+<a class="btn" href="https://github.com/illiapliukhin/zero-dep-python-cli-starter" rel="noopener">View source on GitHub</a>
+</div>
+</section>
+
+<h2>Try it in 10 seconds</h2>
+<pre><code>git clone https://github.com/illiapliukhin/zero-dep-python-cli-starter.git
+cd zero-dep-python-cli-starter
+python3 csv_cleaner_merger.py sample_data/sales_q1.csv sample_data/sales_q2.csv -o cleaned_sales.csv --dedupe-by order_id</code></pre>
+<pre><code>[OK] Merged 2 file(s) -&gt; cleaned_sales.csv
+     Rows in: 8 | Empty dropped: 1 | Duplicates dropped: 2 | Rows out: 5
+     Columns (4): order_id, customer_name, amount, region</code></pre>
+<p class="muted">On Windows, run <code>python</code> or <code>py</code> instead of <code>python3</code>. Merge a whole folder with <code>"exports/*.csv"</code> as the input.</p>
+
+<h2>Why zero-dependency CLI scripts?</h2>
+<div class="grid">
+<div class="card"><h3>Runs on locked-down laptops</h3><p>Factory, lab, and enterprise Windows machines often block <code>pip</code>. Standard-library-only scripts just run.</p></div>
+<div class="card"><h3>Easy to audit and share</h3><p>One readable <code>.py</code> file with <code>argparse</code>, <code>--help</code>, and clear exit codes. Hand it to a colleague as-is.</p></div>
+<div class="card"><h3>Cursor-friendly</h3><p>Includes a <code>.cursorrules</code> file that steers AI coding toward clean, tested, stdlib-first Python.</p></div>
+</div>
+
+<h2 id="toolkits">Automation toolkits</h2>
+<div class="grid">
+<div class="card">
+<div class="price">Free ($0+)</div>
+<h3>Cursor &amp; Python Automation Starter Kit</h3>
+<ul><li>3 tested zero-dependency CLI scripts: CSV cleaner &amp; merger, folder organizer with <code>--dry-run</code>/<code>--undo</code>, SHA-256 web/file change watcher</li><li>Drop-in <code>.cursorrules</code></li><li>15-prompt Cursor automation playbook (PDF)</li><li>Sample data + smoke tests</li></ul>
+<a class="btn primary" href="https://pliukhin.gumroad.com/l/cursor-python-starter-kit" rel="noopener">Download free</a>
+</div>
+<div class="card">
+<div class="price">$9 personal · $15 commercial</div>
+<h3>Python Utilities Pack</h3>
+<ul><li>Bulk file downloader with retries and safe filenames</li><li>Smart file sorter (by category, date, or extension) with <code>--dry-run</code></li><li>Website &amp; API change/uptime monitor with CSV log</li></ul>
+<a class="btn" href="https://pliukhin.gumroad.com/l/jnwhk" rel="noopener">View the pack</a>
+</div>
+<div class="card">
+<div class="price">$29 individual · $49 team</div>
+<h3>Production &amp; QA Automation Toolkit</h3>
+<ul><li>BOM revision diff with color-coded HTML report and cost delta</li><li>Shop-floor QA checklist generator (HTML + ERP CSV)</li><li>Test-log analyzer: FPY, station yield, defect Pareto, ≥2.5σ anomalies</li><li>3 formula-driven Excel trackers</li></ul>
+<a class="btn" href="https://pliukhin.gumroad.com/l/production-qa-automation-toolkit" rel="noopener">View the toolkit</a>
+</div>
+</div>
+
+<div class="promo"><strong>Launch offer:</strong> use code <code>EARLYBIRD25</code> at checkout for 25% off paid products (first 20 uses).</div>
+
+<h2>Guides</h2>
+<div class="grid">
+<div class="card"><h3><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/python-csv-cleaner-no-dependencies.html">Python CSV cleaner with no dependencies</a></h3><p>Remove BOMs, whitespace, blank rows, and duplicates, and merge CSVs with different headers — with copy-paste code.</p></div>
+<div class="card"><h3><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/bom-revision-diff-python-excel.html">BOM revision diff in Python &amp; Excel</a></h3><p>Compare Rev A vs Rev B bills of materials, merge duplicate part lines, and calculate the cost delta.</p></div>
+<div class="card"><h3><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/production-qa-checklist-fpy-excel-templates.html">Production QA checklist &amp; FPY Excel templates</a></h3><p>Build a shop-floor checklist, track first-pass yield, and make a defect Pareto in Excel.</p></div>
+</div>
+
+<h2>FAQ</h2>
+<details><summary>Do I need to install any Python packages?</summary><p>No. The CSV cleaner and merger uses only the Python 3.8+ standard library (csv, argparse, pathlib, glob), so it runs without pip, virtualenvs, or admin rights.</p></details>
+<details><summary>Does it work on Windows?</summary><p>Yes. It reads Excel-style UTF-8 BOM files, writes UTF-8 output, reconfigures console output to UTF-8, and uses pathlib for paths, so it works in Command Prompt and PowerShell as well as on macOS and Linux.</p></details>
+<details><summary>How does deduplication work?</summary><p>By default a row is a duplicate if every column matches an earlier row. With --dedupe-by you choose a key column, such as order_id or a part number, and the first occurrence is kept.</p></details>
+<details><summary>Is the tool free?</summary><p>Yes. csv_cleaner_merger.py and the .cursorrules file are open source under the MIT license on GitHub. The free Starter Kit on Gumroad adds two more scripts and a Cursor prompt playbook.</p></details>
+<details><summary>What is the EARLYBIRD25 code?</summary><p>EARLYBIRD25 is a launch code for 25% off the paid toolkits on pliukhin.gumroad.com, valid for the first 20 uses.</p></details>
+
+</main>
+<footer><div class="wrap">
+<p>Open-source CSV tools and automation guides by Illia Pliukhin · <a href="https://github.com/illiapliukhin/zero-dep-python-cli-starter" rel="noopener">GitHub repository (MIT)</a> · <a href="https://pliukhin.gumroad.com" rel="noopener">Gumroad store</a></p>
+<p><a href="https://pliukhin.gumroad.com/l/cursor-python-starter-kit" rel="noopener">Free Starter Kit</a> · <a href="https://pliukhin.gumroad.com/l/jnwhk" rel="noopener">Python Utilities Pack</a> · <a href="https://pliukhin.gumroad.com/l/production-qa-automation-toolkit" rel="noopener">Production &amp; QA Automation Toolkit</a></p>
+</div></footer>
+</body>
+</html>

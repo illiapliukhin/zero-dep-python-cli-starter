@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://illiapliukhin.github.io/zero-dep-python-cli-starter/sitemap.xml

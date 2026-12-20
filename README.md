@@ -1,0 +1,128 @@
+# Zero-Dependency Python CLI Starter — CSV Cleaner & Merger + `.cursorrules`
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Python 3.8+](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://www.python.org/)
+[![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen.svg)](#why-zero-dependencies)
+
+**Clean, deduplicate, and merge messy CSV files with one command — using only the Python standard library.**
+Works on Windows, macOS, and Linux, including locked-down corporate laptops where `pip install` is blocked.
+
+**Website & guides:** https://illiapliukhin.github.io/zero-dep-python-cli-starter/
+
+---
+
+## What's in this repo
+
+| File | What it does |
+| --- | --- |
+| [`csv_cleaner_merger.py`](csv_cleaner_merger.py) | Strips UTF-8 BOM and whitespace, drops empty rows, normalizes headers to `snake_case`, deduplicates by key column (or full row), and merges many CSVs into one clean file with summary stats. |
+| [`.cursorrules`](.cursorrules) | Drop-in rules for Cursor that push the AI toward clean, standard-library-first, Windows-safe, tested Python CLI code. |
+| [`sample_data/`](sample_data/) | Two intentionally messy CSVs (`sales_q1.csv`, `sales_q2.csv`) to try the tool in 10 seconds. |
+| [`docs/`](docs/) | Static site with step-by-step guides (CSV automation, BOM revision diff, QA checklists & FPY). |
+
+## Quickstart
+
+No installation. Python 3.8+ only.
+
+```bash
+git clone https://github.com/illiapliukhin/zero-dep-python-cli-starter.git
+cd zero-dep-python-cli-starter
+
+# Merge, clean and dedupe the sample CSVs by order_id
+python3 csv_cleaner_merger.py sample_data/sales_q1.csv sample_data/sales_q2.csv -o cleaned_sales.csv --dedupe-by order_id
+```
+
+On Windows use `python` (or `py`) instead of `python3`:
+
+```bat
+python csv_cleaner_merger.py sample_data\sales_q1.csv sample_data\sales_q2.csv -o cleaned_sales.csv --dedupe-by order_id
+```
+
+Output:
+
+```
+[OK] Merged 2 file(s) -> cleaned_sales.csv
+     Rows in: 8 | Empty dropped: 1 | Duplicates dropped: 2 | Rows out: 5
+     Columns (4): order_id, customer_name, amount, region
+```
+
+`cleaned_sales.csv`:
+
+```csv
+order_id,customer_name,amount,region
+1001,Alice Smith,250.00,US
+1002,Bob Jones,180.50,EU
+1003,Dana Levi,420.00,IL
+1004,Carlos Mendez,310.00,US
+1005,Maya Chen,590.00,APAC
+```
+
+### Merge a whole folder with a glob
+
+```bash
+python3 csv_cleaner_merger.py "exports/*.csv" -o all_exports_clean.csv
+```
+
+### Keep original header names
+
+```bash
+python3 csv_cleaner_merger.py data.csv -o data_clean.csv --keep-headers
+```
+
+### Options
+
+```
+usage: csv_cleaner_merger.py [-h] -o OUTPUT [--dedupe-by DEDUPE_KEY]
+                             [--keep-headers]
+                             inputs [inputs ...]
+
+  inputs                Input CSV file paths or glob patterns (e.g. data/*.csv)
+  -o, --output OUTPUT   Output cleaned CSV path
+  --dedupe-by KEY       Column name to deduplicate on (default: full row)
+  --keep-headers        Do not lowercase/snake_case header names
+```
+
+Exit code `0` means success, `1` means no matching input files were found.
+
+## What the cleaner fixes
+
+- **UTF-8 BOM** at the start of files exported from Excel (read with `utf-8-sig`).
+- **Whitespace** around header names and cell values (`" Order ID "` → `order_id`).
+- **Inconsistent headers** across files (`Order ID` vs `order_id`) — normalized to one `snake_case` name.
+- **Blank rows** left over from manual edits.
+- **Duplicate rows**, either by a key column (`--dedupe-by order_id`) or by the full row.
+- **Different column sets** across files — columns are unioned, missing values stay empty.
+
+## Why zero dependencies
+
+On many factory, lab, and enterprise Windows machines you cannot install packages, create virtualenvs, or download binaries. A script that only needs the Python standard library (`csv`, `argparse`, `pathlib`, `glob`) runs anywhere Python runs, is easy to audit, and is easy to hand to a colleague.
+
+## `.cursorrules` for Python automation
+
+Copy [`.cursorrules`](.cursorrules) into the root of any Cursor project. It tells the AI to:
+
+- prefer the Python 3.8+ standard library before adding third-party packages;
+- give every CLI `argparse`, `--help`, `--dry-run` for destructive operations, and clear exit codes;
+- handle Windows console encoding (`sys.stdout.reconfigure(encoding="utf-8", errors="replace")`) and use `pathlib.Path`;
+- never hardcode secrets or absolute user paths;
+- validate inputs early and add a fast smoke test for happy path and edge cases.
+
+## Guides
+
+- [Python CSV cleaner with no dependencies](https://illiapliukhin.github.io/zero-dep-python-cli-starter/python-csv-cleaner-no-dependencies.html)
+- [BOM revision diff in Python & Excel](https://illiapliukhin.github.io/zero-dep-python-cli-starter/bom-revision-diff-python-excel.html)
+- [Production QA checklist & FPY Excel templates](https://illiapliukhin.github.io/zero-dep-python-cli-starter/production-qa-checklist-fpy-excel-templates.html)
+
+## More tools from the author
+
+This repo is the open-source part of a small set of automation toolkits by **Illia Pliukhin**, an integration team lead with ~10 years on hardware production lines:
+
+- **Cursor & Python Automation Starter Kit — free ($0+):** 2 more zero-dependency CLI scripts (folder organizer with `--dry-run`/`--undo`, SHA-256 web/file change watcher), this `.cursorrules`, and a 15-prompt Cursor automation playbook (PDF). → [Get it free](https://pliukhin.gumroad.com/l/cursor-python-starter-kit)
+- **Python Utilities Pack — $9 personal / $15 commercial:** bulk file downloader with retries, smart file sorter, and website/API change monitor. → [View pack](https://pliukhin.gumroad.com/l/jnwhk)
+- **Production & QA Automation Toolkit — $29 individual / $49 team:** BOM revision diff & cost-delta HTML report, shop-floor QA checklist generator, test-log analyzer (FPY, defect Pareto, ≥2.5σ anomalies), and 3 formula-driven Excel trackers. → [View toolkit](https://pliukhin.gumroad.com/l/production-qa-automation-toolkit)
+
+Launch code **`EARLYBIRD25`** gives 25% off paid products (first 20 uses).
+
+## License
+
+[MIT](LICENSE) © 2026 Illia Pliukhin

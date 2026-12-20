@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Production QA Checklist & First-Pass Yield (FPY) Excel Templates</title>
+<meta name="description" content="Build a shop-floor QA inspection checklist, track yield and defect Pareto in Excel with COUNTIF formulas, and calculate first-pass yield (FPY) from test logs in Python.">
+<link rel="canonical" href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/production-qa-checklist-fpy-excel-templates.html">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Illia Pliukhin">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Zero-Dep Python CLI Starter">
+<meta property="og:title" content="Production QA Checklist & First-Pass Yield (FPY) Excel Templates">
+<meta property="og:description" content="Build a shop-floor QA inspection checklist, track yield and defect Pareto in Excel with COUNTIF formulas, and calculate first-pass yield (FPY) from test logs in Python.">
+<meta property="og:url" content="https://illiapliukhin.github.io/zero-dep-python-cli-starter/production-qa-checklist-fpy-excel-templates.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Production QA Checklist & First-Pass Yield (FPY) Excel Templates">
+<meta name="twitter:description" content="Build a shop-floor QA inspection checklist, track yield and defect Pareto in Excel with COUNTIF formulas, and calculate first-pass yield (FPY) from test logs in Python.">
+<meta name="theme-color" content="#0b1020">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Production QA checklist & First-Pass Yield (FPY) Excel templates",
+  "description": "How to structure a shop-floor QA checklist, build an Excel inspection log with yield and defect Pareto formulas, and calculate first-pass yield from a test log with Python.",
+  "url": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/production-qa-checklist-fpy-excel-templates.html",
+  "mainEntityOfPage": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/production-qa-checklist-fpy-excel-templates.html",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Illia Pliukhin",
+    "url": "https://pliukhin.gumroad.com"
+  },
+  "about": [
+    "Quality assurance",
+    "First-pass yield",
+    "Production checklist",
+    "Excel templates",
+    "Defect Pareto"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Production QA checklist & FPY Excel templates",
+      "item": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/production-qa-checklist-fpy-excel-templates.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is First-Pass Yield (FPY)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "First-Pass Yield is the share of units that pass a process or test on the first attempt, without rework or retest: units passed first time divided by units started."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between FPY and final yield?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Final yield counts units that pass after rework or retesting. If many units pass only after a retest, final yield looks healthy while FPY shows the hidden rework cost."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should a production QA checklist include?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each check should have an ID, the check description, the acceptance spec with units and tolerance, whether it is critical, the measured value, a PASS/FAIL result, and notes, plus header fields for product, serial number, line, inspector, and date."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap nav">
+<a class="brand" href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/">Zero-Dep Python CLI Starter</a>
+<nav aria-label="Main"><ul>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/">Home</a></li>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/python-csv-cleaner-no-dependencies.html">CSV Cleaner</a></li>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/bom-revision-diff-python-excel.html">BOM Diff</a></li>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/production-qa-checklist-fpy-excel-templates.html">QA &amp; FPY</a></li>
+<li><a href="https://github.com/illiapliukhin/zero-dep-python-cli-starter" rel="noopener">GitHub</a></li>
+</ul></nav>
+</div></header>
+<main class="wrap">
+<p class="crumbs"><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/">Home</a> › Production QA checklist &amp; FPY Excel templates</p>
+<article>
+<p class="eyebrow">Guide · Quality assurance · Production</p>
+<h1>Production QA checklist &amp; First-Pass Yield (FPY) Excel templates</h1>
+<p class="lead">A good shop-floor checklist makes inspection repeatable, and a simple yield dashboard shows where defects come from. This guide gives you a checklist structure, Excel formulas for yield and defect Pareto, and a short Python script that calculates FPY from a test log.</p>
+
+<h2>1. Structure of a production QA checklist</h2>
+<p>Group checks by area (mechanical, electrical, functional) and give every check a measurable spec. Mark safety- or function-critical checks so that one critical failure puts the unit on hold.</p>
+<table>
+<tr><th>ID</th><th>Check</th><th>Spec</th><th>Critical</th><th>Measured</th><th>Status</th></tr>
+<tr><td>M-01</td><td>Linear rail mounting bolts torqued to spec</td><td>4.5 Nm ± 0.2 Nm</td><td>Yes</td><td>4.5 Nm</td><td>PASS</td></tr>
+<tr><td>M-02</td><td>Stage travel smoothness across full stroke</td><td>No binding, &lt; 1.2 N drag</td><td>Yes</td><td>0.8 N</td><td>PASS</td></tr>
+<tr><td>E-01</td><td>Protective Earth (PE) ground bond continuity</td><td>&lt; 0.10 Ohm</td><td>Yes</td><td>0.04 Ohm</td><td>PASS</td></tr>
+<tr><td>E-03</td><td>CAN Bus termination resistance (CAN_H to CAN_L)</td><td>60 Ohm ± 2 Ohm</td><td>Yes</td><td>60.2 Ohm</td><td>PASS</td></tr>
+<tr><td>F-01</td><td>Idle current draw at 24.0V DC</td><td>0.85 A – 1.15 A</td><td>No</td><td>0.98 A</td><td>PASS</td></tr>
+<tr><td>F-03</td><td>Homing repeatability (10 cycles)</td><td>± 5 µm</td><td>Yes</td><td>2.1 µm</td><td>PASS</td></tr>
+</table>
+<p>Header fields: product name, serial number, line, inspector, date. Footer: overall disposition (<strong>PASS</strong> / <strong>HOLD — CRITICAL FAIL</strong> / <strong>REWORK</strong>) and sign-off signatures.</p>
+<p>Disposition rule in plain words: if any critical check fails → HOLD; otherwise if any non-critical check fails → REWORK or accept per your procedure; otherwise → PASS.</p>
+
+<h2>2. Excel inspection log and yield dashboard</h2>
+<p>Keep one row per inspected unit in an <code>Inspection_Log</code> sheet:</p>
+<table>
+<tr><th>Date</th><th>Serial Number</th><th>Subassembly</th><th>Line</th><th>Inspector</th><th>Critical Check?</th><th>Result</th><th>Defect Code</th></tr>
+<tr><td>2026-12-14</td><td>SN-2026-0471</td><td>Motion Stage v2.4</td><td>Line A</td><td>I. Pliukhin</td><td>YES</td><td>PASS</td><td></td></tr>
+<tr><td>2026-12-15</td><td>SN-2026-0473</td><td>Motion Stage v2.4</td><td>Line A</td><td>D. Cohen</td><td>YES</td><td>FAIL</td><td>ERR_CAN_TIMEOUT</td></tr>
+<tr><td>2026-12-16</td><td>SN-2026-0475</td><td>Power Box 24V</td><td>Line B</td><td>M. Levi</td><td>YES</td><td>FAIL</td><td>ERR_GND_BOND</td></tr>
+<tr><td>2026-12-17</td><td>SN-2026-0477</td><td>Sensor Head</td><td>Line B</td><td>M. Levi</td><td>NO</td><td>FAIL</td><td>ERR_COSMETIC</td></tr>
+</table>
+<p>Dashboard formulas (assuming serial numbers in column B, critical flag in F, result in G, defect code in H, rows 5–500):</p>
+<table>
+<tr><th>KPI</th><th>Formula</th></tr>
+<tr><td>Total units inspected</td><td><code>=COUNTA(Inspection_Log!B5:B500)</code></td></tr>
+<tr><td>Passed units</td><td><code>=COUNTIF(Inspection_Log!G5:G500,"PASS")</code></td></tr>
+<tr><td>Failed units</td><td><code>=COUNTIF(Inspection_Log!G5:G500,"FAIL")</code></td></tr>
+<tr><td>Yield %</td><td><code>=IFERROR(B6/B5,0)</code> formatted as percentage</td></tr>
+<tr><td>Critical holds</td><td><code>=COUNTIFS(Inspection_Log!G5:G500,"FAIL",Inspection_Log!F5:F500,"YES")</code></td></tr>
+<tr><td>Pareto: fails per defect code (code in D5)</td><td><code>=COUNTIF(Inspection_Log!H5:H500,D5)</code></td></tr>
+<tr><td>Pareto: share of fails</td><td><code>=IFERROR(E5/$B$7,0)</code></td></tr>
+</table>
+<p>Add conditional formatting on the Result column (green PASS, red FAIL) and sort the Pareto table from most to least frequent defect. A Pareto chart of defect codes quickly shows which one or two problems to fix first.</p>
+
+<h2>3. Calculate First-Pass Yield from a test log with Python</h2>
+<p>Test benches often log every run, including retests. FPY must look at each unit's <em>first</em> attempt only. Sample log:</p>
+<pre><code>timestamp,serial_number,station,result,error_code,measurement
+2026-12-18T08:01:00,SN-1001,ST1_HIPOT,PASS,,24.02
+2026-12-18T08:09:00,SN-1003,ST1_HIPOT,FAIL,ERR_GND_BOND,24.05
+2026-12-18T08:15:00,SN-1003,ST1_HIPOT,PASS,,24.01
+...</code></pre>
+<pre><code>import csv
+from collections import defaultdict
+
+runs = list(csv.DictReader(open("production_test_log.csv", newline="", encoding="utf-8-sig")))
+
+# First attempt of each unit = its earliest run
+first_run = {}
+for r in sorted(runs, key=lambda r: r["timestamp"]):
+    first_run.setdefault(r["serial_number"], r)
+
+units = len(first_run)
+first_pass = sum(1 for r in first_run.values() if r["result"] == "PASS")
+final_result = {}
+for r in sorted(runs, key=lambda r: r["timestamp"]):
+    final_result[r["serial_number"]] = r["result"]
+final_pass = sum(1 for v in final_result.values() if v == "PASS")
+
+print(f"Units: {units}")
+print(f"First-Pass Yield: {first_pass}/{units} = {first_pass / units:.1%}")
+print(f"Final Yield:      {final_pass}/{units} = {final_pass / units:.1%}")
+
+fails = defaultdict(int)
+for r in runs:
+    if r["result"] == "FAIL":
+        fails[r["error_code"]] += 1
+total_fails = sum(fails.values())
+print("Defect Pareto:")
+cumulative = 0
+for code, n in sorted(fails.items(), key=lambda kv: -kv[1]):
+    cumulative += n
+    print(f"  {code:&lt;18} {n}  {n / total_fails:5.1%}  cumulative {cumulative / total_fails:5.1%}")</code></pre>
+<pre><code>Units: 15
+First-Pass Yield: 11/15 = 73.3%
+Final Yield:      12/15 = 80.0%
+Defect Pareto:
+  ERR_CAN_TIMEOUT    2  50.0%  cumulative 50.0%
+  ERR_GND_BOND       1  25.0%  cumulative 75.0%
+  ERR_VOLTAGE_SPIKE  1  25.0%  cumulative 100.0%</code></pre>
+<p>SN-1003 failed its first hipot test and passed on retest, so it counts against FPY (73.3%) but not against final yield (80.0%). Note that "overall yield" is sometimes defined per test run instead of per unit; always state which definition you use. CAN timeouts make up half of all failures, so they are the first Pareto priority.</p>
+
+<h2>4. Don't forget the test equipment</h2>
+<p>Yield numbers are only trustworthy if the jigs and instruments are calibrated. Keep a jig maintenance log with jig ID, last calibration date, interval, and next due date, and flag status automatically: <code>=IF(next_due&lt;TODAY(),"OVERDUE",IF(next_due&lt;=TODAY()+14,"DUE SOON","OK"))</code>.</p>
+
+<div class="callout">
+<p><strong>Ready-made versions:</strong> the <a href="https://pliukhin.gumroad.com/l/production-qa-automation-toolkit" rel="noopener">Production &amp; QA Automation Toolkit</a> ($29 individual / $49 team) includes:</p>
+<ul>
+<li><code>qa_checklist_generator.py</code> — turns a JSON inspection template into a print-ready HTML checklist with disposition logic, plus an ERP-ready CSV.</li>
+<li><code>serial_log_analyzer.py</code> — FPY, yield, per-station breakdown, defect Pareto, and ≥2.5σ measurement anomalies in an HTML report. On the sample log it finds FPY 73.3% and flags SN-1009 (29.85, 3.87σ).</li>
+<li>3 Excel trackers: <code>Production_QA_Checklist_Tracker.xlsx</code> (live KPI dashboard + defect Pareto), <code>BOM_Cost_and_Revision_Tracker.xlsx</code>, and <code>Test_Jig_Maintenance_Log.xlsx</code> (OVERDUE / DUE SOON / OK).</li>
+</ul>
+<p>Everything runs locally — no cloud upload of factory data. Use code <code>EARLYBIRD25</code> for 25% off (first 20 uses).</p>
+<div class="btns"><a class="btn primary" href="https://pliukhin.gumroad.com/l/production-qa-automation-toolkit" rel="noopener">View the Production &amp; QA Toolkit</a><a class="btn" href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/bom-revision-diff-python-excel.html">Read the BOM diff guide</a></div>
+</div>
+
+<h2>FAQ</h2>
+<details><summary>What is First-Pass Yield (FPY)?</summary><p>First-Pass Yield is the share of units that pass a process or test on the first attempt, without rework or retest: units passed first time divided by units started.</p></details>
+<details><summary>What is the difference between FPY and final yield?</summary><p>Final yield counts units that pass after rework or retesting. If many units pass only after a retest, final yield looks healthy while FPY shows the hidden rework cost.</p></details>
+<details><summary>What should a production QA checklist include?</summary><p>Each check should have an ID, the check description, the acceptance spec with units and tolerance, whether it is critical, the measured value, a PASS/FAIL result, and notes, plus header fields for product, serial number, line, inspector, and date.</p></details>
+
+<h2>Related guides</h2>
+<ul>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/bom-revision-diff-python-excel.html">BOM revision diff in Python &amp; Excel</a></li>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/python-csv-cleaner-no-dependencies.html">Python CSV cleaner with no dependencies</a></li>
+</ul>
+</article>
+</main>
+<footer><div class="wrap">
+<p>Open-source CSV tools and automation guides by Illia Pliukhin · <a href="https://github.com/illiapliukhin/zero-dep-python-cli-starter" rel="noopener">GitHub repository (MIT)</a> · <a href="https://pliukhin.gumroad.com" rel="noopener">Gumroad store</a></p>
+<p><a href="https://pliukhin.gumroad.com/l/cursor-python-starter-kit" rel="noopener">Free Starter Kit</a> · <a href="https://pliukhin.gumroad.com/l/jnwhk" rel="noopener">Python Utilities Pack</a> · <a href="https://pliukhin.gumroad.com/l/production-qa-automation-toolkit" rel="noopener">Production &amp; QA Automation Toolkit</a></p>
+</div></footer>
+</body>
+</html>

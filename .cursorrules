@@ -1,0 +1,18 @@
+# .cursorrules — Battle-Tested Python & Automation Rules
+# Drop this file into the root of any Cursor project.
+
+## Core Engineering Principles
+- Prefer Python 3.8+ standard library before adding third-party dependencies.
+- Every CLI script must include `argparse`, `--help`, `--dry-run` (for destructive operations), and clear exit codes (0 = success, non-zero = error).
+- Handle Windows console encoding safely (`sys.stdout.reconfigure(encoding="utf-8", errors="replace")`) and always use `pathlib.Path` instead of string concatenation for file paths.
+- Never hardcode secrets, API keys, or absolute local user paths. Read credentials from environment variables.
+
+## Code Quality & Safety
+- Keep functions small, pure, and testable. Separate I/O from business logic.
+- Validate inputs early and fail loudly with actionable error messages (include the offending filename, line number, or column name).
+- When modifying existing files, make minimal, targeted diffs — do not rewrite unrelated code.
+- Always write a fast smoke test or `pytest` test covering happy path, edge cases (empty input, missing columns, duplicate rows), and error handling.
+
+## Output & Reporting
+- When generating reports for humans (HTML/CSV/Excel), include a top summary KPI block, clear units, ISO-8601 timestamps, and zero raw stack traces.
+- Explain any assumptions or trade-offs concisely before changing architecture.
