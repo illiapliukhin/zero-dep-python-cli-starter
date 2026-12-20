@@ -1,6 +1,6 @@
 # Illia Pliukhin — Full Technical Catalog of Tools and Toolkits
 
-> Plain-text catalog of the open-source repository and all 8 live Gumroad products by Illia Pliukhin: what each tool does, CLI usage and flags, supported formats, problems solved, pricing and exact URLs. Last updated 2026-12-20.
+> Plain-text catalog of the open-source repository and all 10 live Gumroad products by Illia Pliukhin: what each tool does, CLI usage and flags, supported formats, problems solved, pricing and exact URLs. Last updated 2026-12-20.
 
 Summary index: https://illiapliukhin.github.io/zero-dep-python-cli-starter/llms.txt
 JSON catalog: https://illiapliukhin.github.io/zero-dep-python-cli-starter/tools.json
@@ -191,6 +191,47 @@ Common traits: Python 3.8+ standard library (no pip install needed for the core 
 - Related guide: https://illiapliukhin.github.io/zero-dep-python-cli-starter/modbus-rtu-tcp-rs485-diagnostic-python.html
 
 
+## 9. API, Webhook & JSON Schema Testing Suite — $19 personal / $39 engineering team
+
+- Gumroad: https://pliukhin.gumroad.com/l/api-webhook-schema-testing-suite
+- Category: Software development, API testing, OpenAPI, webhooks, JSON Schema, code generation
+- Offline: yes. Dependencies: none (Python 3.8+ standard library).
+- License tiers: Personal ($19, 1 developer, unlimited personal and commercial projects); Engineering Team ($39, whole engineering team, CI/CD pipelines and client repositories).
+- Contents:
+  - scripts/api_contract_diff.py — compares two OpenAPI/Swagger JSON specs or two raw JSON API response snapshots; flags removed endpoints, removed fields, changed types, removed enum values and newly required request parameters as breaking vs non-breaking; recommends a SemVer bump (MAJOR, MINOR, PATCH); dark-mode HTML diff report and structured JSON summary for CI gates.
+    - Usage: python scripts/api_contract_diff.py <v1.json> <v2.json> [--html-out diff.html] [--json-out diff.json] [--fail-on-breaking]
+    - Exit codes: --fail-on-breaking exits with code 2 if breaking changes exist.
+  - scripts/webhook_replay_bench.py — offline webhook replay and HTTP latency benchmarker: concurrent replay, HMAC-SHA256 request signing (default header X-Webhook-Signature, format sha256=<hex>), status code distribution, min, mean, p50, p95, p99 and max latency; built-in local threaded mock server for fully offline runs.
+    - Usage: python scripts/webhook_replay_bench.py --payload <events.json> (--url URL | --mock-server) [--requests 30] [--concurrency 5] [--secret SECRET] [--sig-header NAME] [--timeout 5] [--html-out bench.html] [--csv-out bench.csv]
+    - Output: dark-mode HTML report with SVG latency charts and per-request CSV log.
+  - scripts/json_schema_codegen.py — infers JSON Schema Draft 2020-12 from a sample JSON object or array with format detection (uuid, date-time, date, email, uri); validates a target payload with JSON-path error messages; generates TypeScript interfaces, Python dataclasses and Go structs with JSON tags.
+    - Usage: python scripts/json_schema_codegen.py <sample.json> [--name ApiPayload] [--out-dir DIR] [--validate target.json]
+    - Output: schema.json, types.ts, models.py, models.go.
+  - api_schema_workbench.html — single-file offline browser workbench: side-by-side JSON structural diff, inferred JSON Schema, one-click copy of TypeScript, Python or Go types, dark and light themes.
+  - API_TESTING_GUIDE (PDF + Markdown), README.md, synthetic sample data, pre-generated reports and models, test_all.py.
+- Solves: silent breaking API changes between versions, webhook receivers failing signature checks or slowing down under load, missing JSON Schemas and frontend/backend type drift.
+- Related guide: https://illiapliukhin.github.io/zero-dep-python-cli-starter/api-contract-diff-webhook-replay-json-schema-python.html
+
+
+## 10. Security, Secrets & Repo Audit CLI Kit — $19 solo dev / $49 team & agency
+
+- Gumroad: https://pliukhin.gumroad.com/l/repo-security-secret-audit-kit
+- Category: DevSecOps, secret scanning, .env hygiene, SBOM, license compliance
+- Offline: yes. Dependencies: none (Python 3.8+ standard library).
+- License tiers: Solo Dev ($19, 1 developer, unlimited personal and commercial repositories); Team & Agency ($49, whole engineering team, CI/CD pipelines and client audits).
+- Contents:
+  - scripts/secret_leak_scanner.py — scans directories, git repositories and ZIP archives for private-key PEM headers, cloud and API token patterns, hardcoded database connection strings, accidental environment files and high-entropy secret assignments (Shannon entropy); respects custom ignore patterns; masks every match in reports.
+    - Usage: python scripts/secret_leak_scanner.py <dir|file|archive.zip> [--html-out report.html] [--sarif-out report.sarif.json] [--json-out summary.json] [--install-precommit .git/hooks/pre-commit] [--fail-on-findings]
+    - Output: dark-mode HTML, JSON and GitHub-compatible SARIF 2.1.0 reports. --fail-on-findings exits with code 2 if findings > 0.
+  - scripts/env_config_auditor.py — compares a .env.example template with a target .env or deployment config, masking sensitive values; finds missing required variables, empty keys, undocumented dead keys, weak defaults, and production hazards (DEBUG enabled, localhost endpoints, unencrypted HTTP URLs, wildcard CORS).
+    - Usage: python scripts/env_config_auditor.py <.env.example> <target .env> [--env dev|staging|prod] [--html-out report.html] [--json-out report.json] [--fail-on-issues]
+  - scripts/sbom_license_auditor.py — parses requirements.txt, pyproject.toml and package.json offline; builds a dependency inventory, a CycloneDX 1.5 JSON SBOM with package URLs, and an HTML risk report flagging floating or wildcard versions, direct URL dependencies, unknown licenses and copyleft licenses.
+    - Usage: python scripts/sbom_license_auditor.py <project_dir> [--project-name NAME] [--sbom-out cyclonedx_sbom.json] [--html-out risk.html] [--json-out inventory.json]
+  - SECURITY_AUDIT_GUIDE (PDF + Markdown) Pre-Ship Security Hardening Checklist and Field Guide, README.md, safe synthetic sample fixtures, pre-generated HTML, SARIF and CycloneDX reports, test_all.py.
+- Solves: API keys and tokens leaked into repositories or release archives, .env drift and unsafe production configuration, unpinned or copyleft dependencies, missing SBOMs.
+- Related guide: https://illiapliukhin.github.io/zero-dep-python-cli-starter/offline-secret-scanner-env-auditor-cyclonedx-sbom-python.html
+
+
 ## Guides on this site
 
 - https://illiapliukhin.github.io/zero-dep-python-cli-starter/python-csv-cleaner-no-dependencies.html
@@ -201,6 +242,8 @@ Common traits: Python 3.8+ standard library (no pip install needed for the core 
 - https://illiapliukhin.github.io/zero-dep-python-cli-starter/manufacturing-bom-costing-supplier-rfq-python-excel.html
 - https://illiapliukhin.github.io/zero-dep-python-cli-starter/3d-print-stl-volume-calculator-quote-python.html
 - https://illiapliukhin.github.io/zero-dep-python-cli-starter/modbus-rtu-tcp-rs485-diagnostic-python.html
+- https://illiapliukhin.github.io/zero-dep-python-cli-starter/api-contract-diff-webhook-replay-json-schema-python.html
+- https://illiapliukhin.github.io/zero-dep-python-cli-starter/offline-secret-scanner-env-auditor-cyclonedx-sbom-python.html
 
 ## Author
 

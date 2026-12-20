@@ -351,5 +351,106 @@
     ],
     "offline": true,
     "dependencies": []
+  },
+  {
+    "id": "api-webhook-schema-testing-suite",
+    "name": "API, Webhook & JSON Schema Testing Suite",
+    "category": "Software development / API testing / Webhooks / JSON Schema",
+    "price_usd": {
+      "model": "tiered",
+      "min": 19,
+      "tiers": [
+        {
+          "name": "Personal",
+          "price": 19
+        },
+        {
+          "name": "Engineering Team",
+          "price": 39
+        }
+      ]
+    },
+    "gumroad_url": "https://pliukhin.gumroad.com/l/api-webhook-schema-testing-suite",
+    "guide_url": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/api-contract-diff-webhook-replay-json-schema-python.html",
+    "solves": [
+      "Compare two OpenAPI/Swagger specs or JSON API response snapshots and classify breaking vs non-breaking changes",
+      "Get a SemVer bump recommendation (MAJOR, MINOR, PATCH) and a JSON summary for CI gates",
+      "Replay HMAC-SHA256 signed webhooks concurrently and measure status codes and p50, p95, p99 latency",
+      "Run webhook benchmarks fully offline against a built-in local mock server",
+      "Infer JSON Schema Draft 2020-12 from sample JSON and validate payloads with JSON-path errors",
+      "Generate TypeScript interfaces, Python dataclasses and Go structs from JSON"
+    ],
+    "keywords": [
+      "api testing",
+      "contract testing",
+      "openapi diff",
+      "breaking changes",
+      "webhook",
+      "webhook replay",
+      "hmac signature",
+      "json schema",
+      "json schema generator",
+      "typescript types from json",
+      "codegen",
+      "python"
+    ],
+    "cli": [
+      "python scripts/api_contract_diff.py sample_data/openapi_v1.json sample_data/openapi_v2.json --html-out diff.html --json-out diff.json --fail-on-breaking",
+      "python scripts/webhook_replay_bench.py --payload sample_data/webhook_events.json --mock-server --requests 30 --concurrency 5 --html-out bench.html --csv-out bench.csv",
+      "python scripts/json_schema_codegen.py sample_data/order_payload_valid.json --name Order --out-dir generated/ --validate sample_data/order_payload_invalid.json"
+    ],
+    "offline": true,
+    "dependencies": []
+  },
+  {
+    "id": "repo-security-secret-audit-kit",
+    "name": "Security, Secrets & Repo Audit CLI Kit",
+    "category": "DevSecOps / Secret scanning / .env hygiene / SBOM",
+    "price_usd": {
+      "model": "tiered",
+      "min": 19,
+      "tiers": [
+        {
+          "name": "Solo Dev",
+          "price": 19
+        },
+        {
+          "name": "Team & Agency",
+          "price": 49
+        }
+      ]
+    },
+    "gumroad_url": "https://pliukhin.gumroad.com/l/repo-security-secret-audit-kit",
+    "guide_url": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/offline-secret-scanner-env-auditor-cyclonedx-sbom-python.html",
+    "solves": [
+      "Scan directories, git repositories and ZIP archives offline for leaked API keys, tokens, private keys and high-entropy secrets",
+      "Export masked findings as HTML, JSON and SARIF 2.1.0, and install a git pre-commit guard",
+      "Audit .env files against .env.example for missing, empty, undocumented keys and weak defaults with masked values",
+      "Catch production config hazards: DEBUG enabled, localhost endpoints, unencrypted HTTP URLs, wildcard CORS",
+      "Build an offline dependency inventory and CycloneDX 1.5 SBOM from Python and JavaScript manifests",
+      "Flag floating or wildcard versions, direct URL dependencies, unknown and copyleft licenses"
+    ],
+    "keywords": [
+      "secret scanner",
+      "secrets detection",
+      "api key leak",
+      "devsecops",
+      "sarif",
+      ".env audit",
+      "environment variables",
+      "sbom",
+      "cyclonedx",
+      "license audit",
+      "dependency audit",
+      "pre-commit",
+      "python"
+    ],
+    "cli": [
+      "python scripts/secret_leak_scanner.py . --html-out secret_audit_report.html --sarif-out secret_audit.sarif.json --fail-on-findings",
+      "python scripts/env_config_auditor.py .env.example .env.production --env prod --html-out env_hygiene_report.html",
+      "python scripts/sbom_license_auditor.py . --project-name my-project --sbom-out cyclonedx_sbom.json --html-out sbom_risk_report.html"
+    ],
+    "offline": true,
+    "dependencies": []
   }
 ]

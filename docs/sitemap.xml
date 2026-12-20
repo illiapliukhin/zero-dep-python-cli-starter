@@ -54,4 +54,16 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://illiapliukhin.github.io/zero-dep-python-cli-starter/api-contract-diff-webhook-replay-json-schema-python.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://illiapliukhin.github.io/zero-dep-python-cli-starter/offline-secret-scanner-env-auditor-cyclonedx-sbom-python.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

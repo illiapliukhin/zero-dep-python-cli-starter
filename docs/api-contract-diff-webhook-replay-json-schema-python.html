@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API Contract Diff, Webhook Replay &amp; JSON Schema Codegen in Python (OpenAPI, HMAC, Draft 2020-12)</title>
+<meta name="description" content="Compare OpenAPI specs or JSON API snapshots and classify breaking changes, verify and replay HMAC-SHA256 signed webhooks with p50/p95/p99 latency, and infer JSON Schema Draft 2020-12 with TypeScript, Python and Go types — offline with Python.">
+<link rel="canonical" href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/api-contract-diff-webhook-replay-json-schema-python.html">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Illia Pliukhin">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Zero-Dep Python CLI Starter">
+<meta property="og:title" content="API Contract Diff, Webhook Replay &amp; JSON Schema Codegen in Python (OpenAPI, HMAC, Draft 2020-12)">
+<meta property="og:description" content="Compare OpenAPI specs or JSON API snapshots and classify breaking changes, verify and replay HMAC-SHA256 signed webhooks with p50/p95/p99 latency, and infer JSON Schema Draft 2020-12 with TypeScript, Python and Go types — offline with Python.">
+<meta property="og:url" content="https://illiapliukhin.github.io/zero-dep-python-cli-starter/api-contract-diff-webhook-replay-json-schema-python.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="API Contract Diff, Webhook Replay &amp; JSON Schema Codegen in Python (OpenAPI, HMAC, Draft 2020-12)">
+<meta name="twitter:description" content="Compare OpenAPI specs or JSON API snapshots and classify breaking changes, verify and replay HMAC-SHA256 signed webhooks with p50/p95/p99 latency, and infer JSON Schema Draft 2020-12 with TypeScript, Python and Go types — offline with Python.">
+<meta name="theme-color" content="#0b1020">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "API Contract Diff, Webhook Replay & JSON Schema Codegen in Python (OpenAPI, HMAC, Draft 2020-12)",
+  "description": "Compare OpenAPI specs or JSON API snapshots and classify breaking changes, verify and replay HMAC-SHA256 signed webhooks with p50/p95/p99 latency, and infer JSON Schema Draft 2020-12 with TypeScript, Python and Go types — offline with Python.",
+  "url": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/api-contract-diff-webhook-replay-json-schema-python.html",
+  "mainEntityOfPage": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/api-contract-diff-webhook-replay-json-schema-python.html",
+  "inLanguage": "en",
+  "dateModified": "2026-12-20",
+  "author": {
+    "@type": "Person",
+    "name": "Illia Pliukhin",
+    "url": "https://pliukhin.gumroad.com"
+  },
+  "about": [
+    "API contract testing",
+    "OpenAPI breaking changes",
+    "SemVer",
+    "Webhooks",
+    "HMAC-SHA256",
+    "Latency percentiles",
+    "JSON Schema Draft 2020-12",
+    "Code generation",
+    "Python"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "API contract diff, webhook replay & JSON Schema with Python",
+      "item": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/api-contract-diff-webhook-replay-json-schema-python.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "API, Webhook & JSON Schema Testing Suite",
+  "description": "100% offline, zero-dependency Python 3.8+ toolkit: OpenAPI and JSON snapshot contract diff engine with breaking-change classification and SemVer recommendation, offline webhook replay and latency benchmarker with HMAC-SHA256 signing and built-in mock server, JSON Schema Draft 2020-12 inferrer, validator and TypeScript/Python/Go code generator, and a single-file offline browser workbench.",
+  "url": "https://pliukhin.gumroad.com/l/api-webhook-schema-testing-suite",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "offers": {
+    "@type": "AggregateOffer",
+    "lowPrice": "19",
+    "highPrice": "39",
+    "priceCurrency": "USD",
+    "offerCount": 2,
+    "url": "https://pliukhin.gumroad.com/l/api-webhook-schema-testing-suite"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Illia Pliukhin",
+    "url": "https://pliukhin.gumroad.com"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to test API contracts, webhooks and JSON schemas with offline Python",
+  "description": "Diff two API versions for breaking changes, verify webhook signatures, replay webhooks and measure latency percentiles, and infer a JSON Schema from sample JSON.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Diff the baseline and candidate responses or specs",
+      "text": "Walk both JSON trees and record removed keys, added keys and type changes at every path; for OpenAPI also compare paths, parameters and response schemas after resolving $ref pointers."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Classify changes and pick a SemVer bump",
+      "text": "Mark removed or retyped response fields, removed enum values, removed endpoints and new required request parameters as breaking. Any breaking change means MAJOR, only additions mean MINOR, no change means PATCH."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Verify webhook signatures",
+      "text": "Recompute HMAC-SHA256 over the raw request body with the shared secret and compare it with the signature header using hmac.compare_digest."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Replay webhooks and measure latency",
+      "text": "Send the stored payload many times with concurrent workers, record status codes and latency, and report p50, p95, p99 and max latency."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "Infer and validate a JSON Schema",
+      "text": "Infer JSON Schema Draft 2020-12 from a sample payload with string format detection, validate new payloads with JSON-path errors, and generate TypeScript, Python and Go types."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What counts as a breaking API change?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For consumers, breaking changes include a removed response field, a changed field type, a removed response enum value, a removed endpoint or operation, and a new required request parameter. Adding a new response field or a new optional request parameter is usually non-breaking."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I verify a webhook HMAC signature?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Compute HMAC-SHA256 over the exact raw request body bytes with the shared secret, format it the way the provider does (for example sha256=<hex>), and compare it with the header value using a constant-time comparison such as hmac.compare_digest."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why measure p95 and p99 latency instead of the average?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The average hides slow outliers. p95 and p99 show how the slowest 5% or 1% of requests behave, which is what usually causes webhook timeouts and provider retries under load."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is JSON Schema Draft 2020-12?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is a version of the JSON Schema specification used to describe the structure of JSON data: types, properties, required keys, arrays, enums and string formats such as uuid, date-time and email. Validators use it to reject payloads that do not match the contract."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I generate TypeScript, Python and Go types from JSON?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Once a JSON Schema is inferred from a sample payload, objects map to TypeScript interfaces, Python dataclasses and Go structs with JSON tags, and nested objects and arrays map to nested types."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap nav">
+<a class="brand" href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/">Zero-Dep Python CLI Starter</a>
+<nav aria-label="Main"><ul>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/">Home</a></li>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/python-csv-cleaner-no-dependencies.html">CSV Cleaner</a></li>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/bom-revision-diff-python-excel.html">BOM Diff</a></li>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/production-qa-checklist-fpy-excel-templates.html">QA &amp; FPY</a></li>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/esp32-can-bus-uart-crash-debugging-python.html">ESP32 Debug</a></li>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/cursorrules-production-profiles-ai-coding-prompts.html">.cursorrules</a></li>
+<li><a href="https://github.com/illiapliukhin/zero-dep-python-cli-starter" rel="noopener">GitHub</a></li>
+</ul></nav>
+</div></header>
+<main class="wrap">
+<p class="crumbs"><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/">Home</a> › API contract diff, webhook replay &amp; JSON Schema with Python</p>
+<article>
+<p class="eyebrow">Guide · API testing · Webhooks · JSON Schema · Python</p>
+<h1>API contract diff, webhook replay &amp; JSON Schema codegen with offline Python</h1>
+<p class="lead">API integrations rarely break inside your own unit tests. They break when a response field quietly disappears, an enum value is renamed, a webhook receiver starts rejecting signatures under load, or the frontend types drift away from the backend payload. This guide shows how to compare two OpenAPI specs or JSON response snapshots and classify breaking changes, verify and replay HMAC-SHA256 signed webhooks while measuring p50/p95/p99 latency, and infer a JSON Schema Draft 2020-12 from sample JSON — with small standard-library Python snippets you can run offline.</p>
+<div class="btns"><a class="btn primary" href="https://pliukhin.gumroad.com/l/api-webhook-schema-testing-suite" rel="noopener">Get the API, Webhook &amp; JSON Schema Testing Suite — from $19</a><a class="btn" href="#toolkit">What's inside</a></div>
+
+<h2>1. Diff two JSON API responses and find breaking changes</h2>
+<p>The simplest contract check compares a saved <strong>baseline response</strong> with a <strong>candidate response</strong> from the new build. Walk both JSON trees recursively and record, for every path, whether a key was removed, added, or changed type. From a consumer's point of view:</p>
+<table>
+<tr><th>Change</th><th>Severity for API consumers</th><th>Why</th></tr>
+<tr><td>Response field removed</td><td><strong>Breaking</strong></td><td>Clients that read the field get <code>undefined</code> / <code>KeyError</code></td></tr>
+<tr><td>Response field type changed (e.g. number → string)</td><td><strong>Breaking</strong></td><td>Typed clients, parsers and calculations fail</td></tr>
+<tr><td>Response enum value removed</td><td><strong>Breaking</strong></td><td>Clients that switch on the old value hit an unhandled case</td></tr>
+<tr><td>New response field added</td><td>Non-breaking</td><td>Tolerant readers ignore unknown fields</td></tr>
+<tr><td>New required request parameter</td><td><strong>Breaking</strong></td><td>Existing requests no longer validate</td></tr>
+<tr><td>New optional request parameter</td><td>Non-breaking</td><td>Old requests still work</td></tr>
+<tr><td>Endpoint removed</td><td><strong>Breaking</strong></td><td>Callers get 404</td></tr>
+</table>
+<pre><code>import json
+
+def jtype(v):
+    if isinstance(v, bool): return "boolean"
+    if isinstance(v, int): return "integer"
+    if isinstance(v, float): return "number"
+    return {str: "string", list: "array", dict: "object", type(None): "null"}[type(v)]
+
+def diff(a, b, path="$", out=None):
+    out = [] if out is None else out
+    if isinstance(a, dict) and isinstance(b, dict):
+        for k in a:
+            if k not in b:
+                out.append(("BREAKING", f"{path}.{k}", "key removed"))
+            else:
+                diff(a[k], b[k], f"{path}.{k}", out)
+        for k in b:
+            if k not in a:
+                out.append(("NON_BREAKING", f"{path}.{k}", "key added"))
+    elif isinstance(a, list) and isinstance(b, list) and a and b:
+        diff(a[0], b[0], f"{path}[0]", out)
+    elif jtype(a) != jtype(b):
+        out.append(("BREAKING", path, f"type {jtype(a)} -> {jtype(b)}"))
+    return out
+
+v1 = json.load(open("response_v1.json", encoding="utf-8"))
+v2 = json.load(open("response_v2.json", encoding="utf-8"))
+changes = diff(v1, v2)
+for sev, path, detail in changes:
+    print(f"{sev:12} {path:28} {detail}")
+breaking = sum(1 for c in changes if c[0] == "BREAKING")
+print("SemVer recommendation:", "MAJOR" if breaking else "MINOR" if changes else "PATCH")</code></pre>
+<p>On the included sample snapshots this kind of diff reports, for example, <code>$.customer.tier</code> removed and <code>$.total_usd</code> changed from <code>number</code> to <code>string</code> as breaking, while new keys such as <code>$.customer.region</code> are non-breaking additions. Any breaking change means a <strong>MAJOR</strong> version bump; only additions mean <strong>MINOR</strong>; no structural change means <strong>PATCH</strong>.</p>
+<h3>The same idea for OpenAPI specs</h3>
+<p>For <strong>OpenAPI 3.x / Swagger 2.0 JSON</strong> files, compare the <code>paths</code> object (removed paths or operations), each operation's <code>parameters</code> (new required parameters, removed enum values), and the response schemas under <code>responses</code> and <code>components.schemas</code> (removed properties, changed types). Resolve <code>$ref</code> pointers before comparing, otherwise a renamed component looks like a change everywhere it is used. In CI, exit with a non-zero code when any breaking change is found so a pull request cannot merge a contract break by accident.</p>
+
+<h2>2. Verify HMAC-SHA256 webhook signatures</h2>
+<p>Most webhook providers sign the raw request body with a shared secret and send the hex digest in a header such as <code>X-Webhook-Signature: sha256=&lt;hex&gt;</code>. The receiver recomputes the HMAC over the <strong>exact bytes it received</strong> and compares with a constant-time function:</p>
+<pre><code>import hmac, hashlib
+
+def sign(secret: str, body: bytes) -> str:
+    return "sha256=" + hmac.new(secret.encode("utf-8"), body, hashlib.sha256).hexdigest()
+
+def verify(secret: str, body: bytes, header: str) -> bool:
+    return hmac.compare_digest(sign(secret, body), header.strip())
+
+body = b'{"event":"order.paid","id":"ord_1001"}'
+sig = sign("test-secret", body)
+print(verify("test-secret", body, sig))          # True
+print(verify("test-secret", body + b" ", sig))   # False: any byte change breaks the signature</code></pre>
+<ul>
+<li>Verify against the <strong>raw body bytes</strong>, before any JSON parsing or re-serialization — re-encoding can change whitespace or key order and invalidate a correct signature.</li>
+<li>Always use <code>hmac.compare_digest</code>, never <code>==</code>, to avoid timing leaks.</li>
+<li>Keep the signing secret in an environment variable or secret manager, never in the repository.</li>
+</ul>
+
+<h2>3. Replay webhooks and measure p50, p95 and p99 latency</h2>
+<p>To see how a local or staging receiver behaves under load, replay a stored payload many times with several concurrent workers and record the latency and status code of every request:</p>
+<pre><code>import time, json, statistics, urllib.request
+from concurrent.futures import ThreadPoolExecutor
+
+URL = "http://127.0.0.1:8080/webhook"
+
+def send(payload: bytes):
+    req = urllib.request.Request(URL, data=payload, method="POST",
+          headers={"Content-Type": "application/json", "X-Webhook-Signature": sign("test-secret", payload)})
+    t0 = time.perf_counter()
+    try:
+        with urllib.request.urlopen(req, timeout=5) as r:
+            status = r.status
+    except Exception as e:
+        status = getattr(e, "code", 0)
+    return status, (time.perf_counter() - t0) * 1000
+
+payload = json.dumps({"event": "order.paid", "id": "ord_1001"}).encode()
+with ThreadPoolExecutor(max_workers=5) as pool:
+    results = list(pool.map(lambda _: send(payload), range(30)))
+
+lat = sorted(ms for _, ms in results)
+def pct(p): return lat[min(len(lat) - 1, int(round(p / 100 * (len(lat) - 1))))]
+ok = sum(1 for s, _ in results if 200 <= s < 300)
+print(f"{ok}/{len(results)} OK | p50={pct(50):.2f} ms p95={pct(95):.2f} ms p99={pct(99):.2f} ms max={max(lat):.2f} ms")</code></pre>
+<p>A single average hides the slow tail; <strong>p95</strong> and <strong>p99</strong> show whether a few requests stall, which is what usually triggers provider retries. Only benchmark endpoints you own or are allowed to test (localhost, staging). For a fully offline check, run the receiver — or a small mock server — on the same machine.</p>
+
+<h2>4. Infer JSON Schema Draft 2020-12 from sample JSON</h2>
+<p>When an API has no schema, a sample payload is a good start. Infer the type of every value, detect common string formats, and mark every key present in the sample as required (tighten or relax later):</p>
+<pre><code>import json
+import re
+
+# jtype() is the helper from the contract diff snippet in section 1
+FORMATS = [("uuid", r"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"),
+           ("date-time", r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}"),
+           ("date", r"^\d{4}-\d{2}-\d{2}$"),
+           ("email", r"^[^@\s]+@[^@\s]+\.[^@\s]+$"),
+           ("uri", r"^https?://")]
+
+def infer(v):
+    t = jtype(v)
+    if t == "string":
+        for name, rx in FORMATS:
+            if re.match(rx, v):
+                return {"type": "string", "format": name}
+        return {"type": "string"}
+    if t == "object":
+        return {"type": "object", "properties": {k: infer(x) for k, x in v.items()}, "required": list(v)}
+    if t == "array":
+        return {"type": "array", "items": infer(v[0]) if v else {}}
+    return {"type": t}
+
+v1 = json.load(open("response_v1.json", encoding="utf-8"))
+schema = {"$schema": "https://json-schema.org/draft/2020-12/schema", "title": "Order", **infer(v1)}
+print(json.dumps(schema, indent=2))</code></pre>
+<p>Validating a payload against the inferred schema then gives exact JSON-path errors, for example <code>$.total: missing required property</code>, <code>$.id: string 'not-a-valid-uuid' does not match format 'uuid'</code>, or <code>$.items[0].quantity: expected type integer, got str</code>. The same schema can be turned into <strong>TypeScript interfaces</strong>, <strong>Python dataclasses</strong> and <strong>Go structs with JSON tags</strong>, so frontend, backend and integration code all agree on one contract.</p>
+
+<h2 id="toolkit">Skip building it yourself: API, Webhook &amp; JSON Schema Testing Suite</h2>
+<div class="callout">
+<p><strong>API, Webhook &amp; JSON Schema Testing Suite</strong> ($19 Personal License for 1 developer, unlimited personal and commercial projects · $39 Engineering Team License for your engineering team, CI/CD pipelines and client repositories) is a complete, 100% offline toolkit for backend developers, API engineers, QA automation leads and AI-agent builders. The command-line tools use only the Python 3.8+ standard library — no <code>pip install</code>, and no uploading sensitive API payloads to third-party web tools.</p>
+<ul>
+<li><strong>OpenAPI &amp; JSON Snapshot Contract Diff Engine</strong> (<code>api_contract_diff.py</code>) — compares two OpenAPI/Swagger JSON specs or two raw JSON response snapshots, flags removed endpoints, removed fields, changed types, removed enum values and newly required request parameters, recommends a SemVer bump (MAJOR, MINOR or PATCH), writes a structured JSON summary for CI gates and a filterable dark-mode HTML report. <code>--fail-on-breaking</code> exits with code 2 when breaking changes exist.</li>
+<li><strong>Offline Webhook Replay &amp; Latency Benchmarker</strong> (<code>webhook_replay_bench.py</code>) — replays webhook payloads concurrently, signs each request with HMAC-SHA256, tracks the status code distribution and min, mean, p50, p95, p99 and max latency, and includes a built-in local threaded mock server for fully offline end-to-end runs. Exports a dark-mode HTML report with SVG latency charts and a per-request CSV log.</li>
+<li><strong>JSON Schema Draft 2020-12 Inferrer, Validator &amp; Code Generator</strong> (<code>json_schema_codegen.py</code>) — infers a schema from a sample JSON object or array with format detection (UUID, date-time, date, email, URI), validates payloads with JSON-path error messages, and generates TypeScript interfaces, Python dataclasses and Go structs with JSON tags in one command.</li>
+<li><strong>Offline browser workbench</strong> (<code>api_schema_workbench.html</code>) — a single file you double-click to paste two JSON payloads side by side, view live structural diffs, inspect the inferred JSON Schema, and copy TypeScript, Python or Go types, with dark and light themes.</li>
+<li><strong>Field guide, samples and tests</strong> — a PDF and Markdown field guide, synthetic sample data (OpenAPI v1/v2 specs, response snapshots, valid and invalid order payloads, webhook events), pre-generated reports and models, and <code>test_all.py</code> to verify everything on your machine.</li>
+</ul>
+<pre><code>python scripts/api_contract_diff.py sample_data/openapi_v1.json sample_data/openapi_v2.json --html-out diff.html --json-out diff.json --fail-on-breaking
+python scripts/webhook_replay_bench.py --payload sample_data/webhook_events.json --mock-server --requests 30 --concurrency 5 --html-out bench.html --csv-out bench.csv
+python scripts/json_schema_codegen.py sample_data/order_payload_valid.json --name Order --out-dir generated/ --validate sample_data/order_payload_invalid.json</code></pre>
+<div class="btns"><a class="btn primary" href="https://pliukhin.gumroad.com/l/api-webhook-schema-testing-suite" rel="noopener">Get the suite on Gumroad — $19 / $39</a><a class="btn" href="https://pliukhin.gumroad.com/l/repo-security-secret-audit-kit" rel="noopener">Also see the Security, Secrets &amp; Repo Audit CLI Kit</a></div>
+</div>
+
+<h2>Common pitfalls</h2>
+<ul>
+<li>Treating every diff as breaking: new optional response fields are usually safe, removed or retyped fields are not.</li>
+<li>Verifying webhook signatures on parsed and re-serialized JSON instead of the raw request body.</li>
+<li>Comparing signatures with <code>==</code> instead of a constant-time comparison.</li>
+<li>Judging webhook performance by the average latency and missing a slow p99 tail.</li>
+<li>Forgetting to resolve <code>$ref</code> pointers when comparing OpenAPI specs.</li>
+<li>Inferring a schema from one sample and assuming optional fields are required.</li>
+<li>Load-testing webhook endpoints you do not own.</li>
+</ul>
+
+<h2>FAQ</h2>
+<details><summary>What counts as a breaking API change?</summary><p>For consumers, breaking changes include a removed response field, a changed field type, a removed response enum value, a removed endpoint or operation, and a new required request parameter. Adding a new response field or a new optional request parameter is usually non-breaking.</p></details>
+<details><summary>How do I verify a webhook HMAC signature?</summary><p>Compute HMAC-SHA256 over the exact raw request body bytes with the shared secret, format it the way the provider does (for example sha256=&lt;hex&gt;), and compare it with the header value using a constant-time comparison such as hmac.compare_digest.</p></details>
+<details><summary>Why measure p95 and p99 latency instead of the average?</summary><p>The average hides slow outliers. p95 and p99 show how the slowest 5% or 1% of requests behave, which is what usually causes webhook timeouts and provider retries under load.</p></details>
+<details><summary>What is JSON Schema Draft 2020-12?</summary><p>It is a version of the JSON Schema specification used to describe the structure of JSON data: types, properties, required keys, arrays, enums and string formats such as uuid, date-time and email. Validators use it to reject payloads that do not match the contract.</p></details>
+<details><summary>Can I generate TypeScript, Python and Go types from JSON?</summary><p>Yes. Once a JSON Schema is inferred from a sample payload, objects map to TypeScript interfaces, Python dataclasses and Go structs with JSON tags, and nested objects and arrays map to nested types.</p></details>
+
+<div class="btns"><a class="btn primary" href="https://pliukhin.gumroad.com/l/api-webhook-schema-testing-suite" rel="noopener">Get the API, Webhook &amp; JSON Schema Testing Suite — $19 / $39</a></div>
+
+<h2>Related guides</h2>
+<ul>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/cursorrules-production-profiles-ai-coding-prompts.html">.cursorrules production profiles &amp; AI coding prompts</a></li>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/offline-secret-scanner-env-auditor-cyclonedx-sbom-python.html">Offline secret scanner, .env auditor &amp; CycloneDX SBOM with Python</a></li>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/python-csv-cleaner-no-dependencies.html">Python CSV cleaner with no dependencies</a></li>
+</ul>
+</article>
+</main>
+<footer><div class="wrap">
+<p>Open-source CSV tools and automation guides by Illia Pliukhin · <a href="https://github.com/illiapliukhin/zero-dep-python-cli-starter" rel="noopener">GitHub repository (MIT)</a> · <a href="https://pliukhin.gumroad.com" rel="noopener">Gumroad store</a></p>
+<p><a href="https://pliukhin.gumroad.com/l/cursor-python-starter-kit" rel="noopener">Free Starter Kit</a> · <a href="https://pliukhin.gumroad.com/l/jnwhk" rel="noopener">Python Utilities Pack</a> · <a href="https://pliukhin.gumroad.com/l/production-qa-automation-toolkit" rel="noopener">Production &amp; QA Automation Toolkit</a> · <a href="https://pliukhin.gumroad.com/l/esp32-hardware-debug-suite" rel="noopener">ESP32 &amp; Hardware Bench Debug Suite</a> · <a href="https://pliukhin.gumroad.com/l/cursor-ai-solodev-os" rel="noopener">Cursor &amp; AI Solo-Dev OS</a> · <a href="https://pliukhin.gumroad.com/l/bom-rfq-costing-suite" rel="noopener">BOM Costing &amp; RFQ Suite</a> · <a href="https://pliukhin.gumroad.com/l/3d-print-stl-quote-toolkit" rel="noopener">3D Print &amp; STL Quote Toolkit</a> · <a href="https://pliukhin.gumroad.com/l/modbus-rs485-diagnostic-toolkit" rel="noopener">Modbus RTU/TCP &amp; RS-485 Field Diagnostic Toolkit</a> · <a href="https://pliukhin.gumroad.com/l/api-webhook-schema-testing-suite" rel="noopener">API, Webhook &amp; JSON Schema Testing Suite</a> · <a href="https://pliukhin.gumroad.com/l/repo-security-secret-audit-kit" rel="noopener">Security, Secrets &amp; Repo Audit CLI Kit</a></p>
+</div></footer>
+</body>
+</html>
