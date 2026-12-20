@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Print STL Volume Calculator, Mesh Inspection &amp; Quote Generator in Python</title>
+<meta name="description" content="Read binary and ASCII STL files in pure Python, compute volume, bounding box and surface area, check watertight meshes, audit G-code time and temperatures, and calculate 3D printing costs and client quotes offline.">
+<link rel="canonical" href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/3d-print-stl-volume-calculator-quote-python.html">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Illia Pliukhin">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Zero-Dep Python CLI Starter">
+<meta property="og:title" content="3D Print STL Volume Calculator, Mesh Inspection &amp; Quote Generator in Python">
+<meta property="og:description" content="Read binary and ASCII STL files in pure Python, compute volume, bounding box and surface area, check watertight meshes, audit G-code time and temperatures, and calculate 3D printing costs and client quotes offline.">
+<meta property="og:url" content="https://illiapliukhin.github.io/zero-dep-python-cli-starter/3d-print-stl-volume-calculator-quote-python.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="3D Print STL Volume Calculator, Mesh Inspection &amp; Quote Generator in Python">
+<meta name="twitter:description" content="Read binary and ASCII STL files in pure Python, compute volume, bounding box and surface area, check watertight meshes, audit G-code time and temperatures, and calculate 3D printing costs and client quotes offline.">
+<meta name="theme-color" content="#0b1020">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "3D Print STL Volume Calculator, Mesh Inspection & Quote Generator in Python",
+  "description": "Read binary and ASCII STL files in pure Python, compute volume, bounding box and surface area, check watertight meshes, audit G-code time and temperatures, and calculate 3D printing costs and client quotes offline.",
+  "url": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/3d-print-stl-volume-calculator-quote-python.html",
+  "mainEntityOfPage": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/3d-print-stl-volume-calculator-quote-python.html",
+  "inLanguage": "en",
+  "dateModified": "2026-12-20",
+  "author": {
+    "@type": "Person",
+    "name": "Illia Pliukhin",
+    "url": "https://pliukhin.gumroad.com"
+  },
+  "about": [
+    "STL file",
+    "3D printing",
+    "Mesh volume",
+    "Bounding box",
+    "Watertight mesh",
+    "G-code",
+    "3D print cost",
+    "Quote generator",
+    "Python"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "3D print STL volume calculator & quote generator in Python",
+      "item": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/3d-print-stl-volume-calculator-quote-python.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "3D Print & STL Batch Analyzer, Cost & Quote Generator",
+  "description": "Offline toolkit: pure-Python binary and ASCII STL batch inspector (bounding box, volume, surface area, watertight checks, material weight estimates), G-code print time, filament and thermal auditor, print cost and client quote generator, and a single-file offline HTML quote calculator.",
+  "url": "https://pliukhin.gumroad.com/l/3d-print-stl-quote-toolkit",
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "offers": {
+    "@type": "AggregateOffer",
+    "lowPrice": "19",
+    "highPrice": "39",
+    "priceCurrency": "USD",
+    "offerCount": 2,
+    "url": "https://pliukhin.gumroad.com/l/3d-print-stl-quote-toolkit"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Illia Pliukhin",
+    "url": "https://pliukhin.gumroad.com"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to calculate STL volume and generate a 3D print quote with Python",
+  "description": "Parse the STL mesh, measure it, check that it is watertight, estimate weight and time, audit the G-code, and build a quote from all cost components.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Detect the STL format",
+      "text": "Check whether the file size equals 84 + 50 × triangle count to identify binary STL; otherwise read it as ASCII text."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Read the triangles",
+      "text": "Read each triangle's three vertices with struct for binary files, or from vertex lines for ASCII files."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Measure the mesh",
+      "text": "Compute the bounding box from vertex minima and maxima, the volume from the sum of signed tetrahedron volumes v1 · (v2 × v3) / 6, and the surface area from triangle cross products."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Check the mesh",
+      "text": "Count how often each undirected edge is used; a watertight manifold mesh uses every edge exactly twice. Flag inverted normals and degenerate triangles."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "Estimate weight and print time",
+      "text": "Multiply volume by material density and an effective fill factor for weight, and divide volume by the material's average cm³ per hour for print time, or use the slicer's G-code estimates."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 6,
+      "name": "Build the quote",
+      "text": "Add material, machine depreciation, electricity, failure buffer and labor costs, then apply the markup to get the quote price."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I calculate the volume of an STL file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Read every triangle and sum the signed volumes of the tetrahedra each triangle forms with the origin: V = Σ v1 · (v2 × v3) / 6. Take the absolute value and divide by 1000 to convert mm³ to cm³. The mesh must be closed for the result to be meaningful."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I tell if an STL file is binary or ASCII?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Check the file size: a binary STL is exactly 84 bytes plus 50 bytes per triangle, where the triangle count is the 4-byte little-endian integer at byte offset 80. Do not rely on the header starting with 'solid', because some binary files do."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I check if an STL mesh is watertight?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Count how many triangles use each undirected edge. If every edge is shared by exactly two triangles, the mesh is closed and manifold. Edges used once indicate holes, and edges used more than twice are non-manifold."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I price a 3D print job?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Add material cost (weight × price per kg), machine cost (print hours × depreciation per hour), electricity (print hours × kW × price per kWh), a failure buffer, and labor for setup and post-processing, then multiply by one plus your markup."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap nav">
+<a class="brand" href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/">Zero-Dep Python CLI Starter</a>
+<nav aria-label="Main"><ul>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/">Home</a></li>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/python-csv-cleaner-no-dependencies.html">CSV Cleaner</a></li>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/bom-revision-diff-python-excel.html">BOM Diff</a></li>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/production-qa-checklist-fpy-excel-templates.html">QA &amp; FPY</a></li>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/esp32-can-bus-uart-crash-debugging-python.html">ESP32 Debug</a></li>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/cursorrules-production-profiles-ai-coding-prompts.html">.cursorrules</a></li>
+<li><a href="https://github.com/illiapliukhin/zero-dep-python-cli-starter" rel="noopener">GitHub</a></li>
+</ul></nav>
+</div></header>
+<main class="wrap">
+<p class="crumbs"><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/">Home</a> › 3D print STL volume calculator &amp; quote generator in Python</p>
+<article>
+<p class="eyebrow">Guide · 3D printing · STL · G-code · Quoting</p>
+<h1>3D print STL volume calculator, mesh inspection &amp; quote generator in pure Python</h1>
+<p class="lead">A fair 3D print quote starts with the mesh: its size, its volume, and whether it is printable at all. This guide shows how to read binary and ASCII STL files with nothing but the Python standard library, compute the bounding box, volume and surface area, check that the mesh is watertight, audit a slicer's G-code for time, filament and temperatures, and turn all of that into a cost and a client quote — offline, so confidential client CAD files stay on your machine.</p>
+
+<h2>1. Read binary and ASCII STL files in pure Python</h2>
+<p>An STL file stores a mesh as a list of triangles. The <strong>binary</strong> format has an 80-byte header, a 4-byte little-endian triangle count, then 50 bytes per triangle (normal, three vertices, and a 2-byte attribute). The <strong>ASCII</strong> format is text with <code>facet normal</code> / <code>vertex</code> lines. Do not trust the header: some binary files start with the word <code>solid</code>. The reliable test is the file size:</p>
+<pre><code>binary STL size = 84 + 50 × triangle_count</code></pre>
+<pre><code>import struct
+
+def is_binary_stl(data):
+    if len(data) &lt; 84:
+        return False
+    count = struct.unpack_from("&lt;I", data, 80)[0]
+    if len(data) == 84 + count * 50:
+        return True
+    return not (data[:80].lstrip().startswith(b"solid") and b"facet normal" in data[:2000])
+
+def read_binary_stl(data):
+    count = struct.unpack_from("&lt;I", data, 80)[0]
+    tris = []
+    for i in range(count):
+        off = 84 + i * 50
+        v = struct.unpack_from("&lt;12f", data, off)      # normal + 3 vertices
+        tris.append((v[3:6], v[6:9], v[9:12]))
+    return tris
+
+def read_ascii_stl(text):
+    verts, tris = [], []
+    for line in text.splitlines():
+        parts = line.split()
+        if len(parts) == 4 and parts[0] == "vertex":
+            verts.append(tuple(float(p) for p in parts[1:]))
+            if len(verts) == 3:
+                tris.append(tuple(verts))
+                verts = []
+    return tris
+
+def load_stl(path):
+    data = open(path, "rb").read()
+    if is_binary_stl(data):
+        return "binary", read_binary_stl(data)
+    return "ascii", read_ascii_stl(data.decode("utf-8", errors="replace"))</code></pre>
+
+<h2>2. Bounding box, volume and surface area</h2>
+<p>The bounding box is simply the minimum and maximum of every vertex coordinate, which tells you whether the part fits the printer's build volume.</p>
+<p>The volume of a closed mesh comes from the <strong>divergence theorem</strong>: each triangle forms a tetrahedron with the origin, and the signed volumes of those tetrahedra cancel outside the solid and add up inside it:</p>
+<pre><code>V = Σ  v1 · (v2 × v3) / 6        (over all triangles)
+volume in cm³ = |V| / 1000       (STL coordinates are in mm)</code></pre>
+<p>Triangle area is half the length of the cross product of two edges, and the surface area is the sum over all triangles:</p>
+<pre><code>import math
+
+def mesh_stats(tris):
+    lo = [float("inf")] * 3
+    hi = [float("-inf")] * 3
+    signed_vol = area = 0.0
+    degenerate = 0
+    for v1, v2, v3 in tris:
+        for v in (v1, v2, v3):
+            for k in range(3):
+                lo[k] = min(lo[k], v[k]); hi[k] = max(hi[k], v[k])
+        cx = v2[1]*v3[2] - v2[2]*v3[1]
+        cy = v2[2]*v3[0] - v2[0]*v3[2]
+        cz = v2[0]*v3[1] - v2[1]*v3[0]
+        signed_vol += (v1[0]*cx + v1[1]*cy + v1[2]*cz) / 6.0
+        ax, ay, az = (v2[k] - v1[k] for k in range(3))
+        bx, by, bz = (v3[k] - v1[k] for k in range(3))
+        nx, ny, nz = ay*bz - az*by, az*bx - ax*bz, ax*by - ay*bx
+        tri_area = 0.5 * math.sqrt(nx*nx + ny*ny + nz*nz)
+        degenerate += tri_area &lt; 1e-7
+        area += tri_area
+    bbox = tuple(hi[k] - lo[k] for k in range(3))
+    return {"bbox_mm": bbox, "volume_cm3": abs(signed_vol) / 1000.0,
+            "area_cm2": area / 100.0, "inverted": signed_vol &lt; 0,
+            "degenerate": degenerate}
+
+fmt, tris = load_stl("enclosure_box_binary.stl")
+print(fmt, len(tris), mesh_stats(tris))
+# binary 12 {'bbox_mm': (60.0, 40.0, 25.0), 'volume_cm3': 60.0, ...}</code></pre>
+<p>A 60 × 40 × 25 mm solid box has a volume of 60,000 mm³ = 60 cm³, which makes a good sanity check for your own parser.</p>
+
+<h3>Watertight and manifold check</h3>
+<p>Volume is only meaningful if the mesh is closed. In a watertight, manifold mesh every edge is shared by exactly two triangles. Count undirected edges and flag any edge that is used once (a hole) or more than twice (a non-manifold edge):</p>
+<pre><code>from collections import Counter
+
+def edge_problems(tris, prec=4):
+    edges = Counter()
+    q = lambda v: tuple(round(c, prec) for c in v)
+    for tri in tris:
+        p = [q(v) for v in tri]
+        for a, b in ((p[0], p[1]), (p[1], p[2]), (p[2], p[0])):
+            edges[(a, b) if a &lt;= b else (b, a)] += 1
+    return sum(1 for c in edges.values() if c != 2)</code></pre>
+<table>
+<tr><th>Finding</th><th>Meaning</th><th>Effect on quoting</th></tr>
+<tr><td>Non-manifold or boundary edges</td><td>Holes, gaps or edges shared by more than two faces</td><td>Volume and weight estimates are unreliable; ask for a repaired mesh</td></tr>
+<tr><td>Negative signed volume</td><td>Triangle normals point inward (inverted normals)</td><td>Use the absolute value, and let the slicer repair orientation</td></tr>
+<tr><td>Degenerate triangles</td><td>Zero-area triangles (duplicate or collinear vertices)</td><td>Usually harmless, but a sign of a sloppy export</td></tr>
+<tr><td>Unexpected bounding box</td><td>Model exported in inches or metres, or at the wrong scale</td><td>Check units before quoting; STL has no unit field</td></tr>
+</table>
+
+<h3>Estimate part weight from volume</h3>
+<p>Solid weight is <code>volume × density</code>. FDM parts are not solid, so multiply by an effective fill factor that combines walls, top and bottom layers and infill (about 0.40 is a reasonable starting point for typical prints; tune it from your own sliced jobs). Resin parts are usually solid.</p>
+<pre><code>DENSITY = {"PLA": 1.24, "PETG": 1.27, "ABS": 1.04, "TPU": 1.21, "ASA": 1.07, "RESIN": 1.15}  # g/cm3
+
+def est_weight_g(volume_cm3, material, infill_factor=0.40):
+    fill = 1.0 if material == "RESIN" else infill_factor
+    return volume_cm3 * DENSITY[material] * fill
+
+print(round(est_weight_g(60.0, "PETG"), 2))   # 30.48 g</code></pre>
+
+<h2>3. Audit G-code for print time, filament and temperatures</h2>
+<p>Once a part is sliced, the G-code is the most accurate source of print time and filament use. Slicers such as PrusaSlicer, OrcaSlicer, Bambu Studio and Cura write estimates as comments, and the extrusion moves themselves let you recompute filament length:</p>
+<pre><code>import re
+
+def audit_gcode(path, filament_dia_mm=1.75, density=1.24):
+    info = {"time": None, "filament_g": None, "layers": 0}
+    e_abs, relative_e, last_e, extruded = True, False, 0.0, 0.0
+    nozzle, bed, fan = [], [], []
+    for raw in open(path, encoding="utf-8", errors="replace"):
+        line = raw.strip()
+        if m := re.search(r"estimated printing time.*?=\s*(.+)", line):
+            info["time"] = m.group(1)
+        if m := re.search(r"filament used \[g\]\s*=\s*([\d.]+)", line):
+            info["filament_g"] = float(m.group(1))
+        if line.startswith(";LAYER_CHANGE") or line.startswith(";LAYER:"):
+            info["layers"] += 1
+        code = line.split(";")[0].strip()
+        if code == "M82": e_abs = True
+        elif code == "M83": e_abs = False
+        elif code == "G92" and (m := re.search(r"E(-?[\d.]+)", code)): last_e = float(m.group(1))
+        elif code[:2] in ("G0", "G1") and (m := re.search(r"\bE(-?[\d.]+)", code)):
+            e = float(m.group(1))
+            delta = e if not e_abs else e - last_e
+            if e_abs: last_e = e
+            if delta &gt; 0: extruded += delta
+        if code.startswith(("M104", "M109")) and (m := re.search(r"S([\d.]+)", code)): nozzle.append(float(m.group(1)))
+        if code.startswith(("M140", "M190")) and (m := re.search(r"S([\d.]+)", code)): bed.append(float(m.group(1)))
+        if code.startswith("M106"):
+            m = re.search(r"S([\d.]+)", code); fan.append(float(m.group(1)) if m else 255.0)
+    area = math.pi * (filament_dia_mm / 2) ** 2
+    info["extrusion_m"] = extruded / 1000.0
+    info["computed_g"] = extruded * area / 1000.0 * density
+    info["max_nozzle"] = max(nozzle, default=0)
+    info["max_bed"] = max(bed, default=0)
+    info["max_fan"] = max(fan, default=0)
+    return info</code></pre>
+<p>Watch for relative extrusion (<code>M83</code>), where each <code>E</code> value is a delta, and for <code>G92 E0</code> resets in absolute mode. Useful safety checks before a long job:</p>
+<ul>
+<li>No nozzle temperature command at all, or a nozzle temperature below about 170 °C or above about 290 °C.</li>
+<li>Bed temperature above about 115 °C.</li>
+<li>No <code>M106</code> part-cooling fan command, which matters for PLA overhangs and bridges.</li>
+<li>Zero extrusion, which usually means the wrong file or a failed slice.</li>
+</ul>
+
+<h2>4. 3D printing cost and quote math</h2>
+<p>Material is usually the smallest part of a print's cost. A quote that only multiplies grams by filament price underprices the job. Build the cost from every component:</p>
+<pre><code>print hours     = max(volume_cm3 / material_cm3_per_hour, minimum)   × quantity
+material cost   = batch weight_g / 1000 × price_per_kg
+machine cost    = print hours × printer depreciation per hour
+power cost      = print hours × average kW × electricity price per kWh
+failure buffer  = (material + machine + power) × failure rate
+labor cost      = (setup minutes + post-processing minutes × quantity) / 60 × labor rate
+base cost       = material + machine + power + failure buffer + labor
+quote price     = base cost × (1 + markup)</code></pre>
+<pre><code>def quote_line(volume_cm3, unit_weight_g, qty, material, profile):
+    m = profile["materials"][material]
+    hours = max(volume_cm3 / m["avg_cm3_per_hour"], 0.25) * qty
+    mat = unit_weight_g * qty / 1000 * m["price_per_kg_usd"]
+    machine = hours * profile["printer"]["depreciation_per_hour_usd"]
+    power = hours * profile["printer"]["avg_power_watts"] / 1000 * profile["electricity_usd_per_kwh"]
+    failure = (mat + machine + power) * profile["failure_buffer_pct"] / 100
+    labor_min = profile["setup_minutes_per_part"] + profile["post_process_minutes_per_unit"] * qty
+    labor = labor_min / 60 * profile["labor_usd_per_hour"]
+    base = mat + machine + power + failure + labor
+    price = base * (1 + profile["markup_pct"] / 100)
+    return {"hours": round(hours, 2), "base": round(base, 2),
+            "price": round(price, 2), "unit_price": round(price / qty, 2)}
+
+profile = {
+    "printer": {"depreciation_per_hour_usd": 1.35, "avg_power_watts": 190},
+    "electricity_usd_per_kwh": 0.18, "failure_buffer_pct": 12.0,
+    "labor_usd_per_hour": 35.0, "setup_minutes_per_part": 10.0,
+    "post_process_minutes_per_unit": 4.0, "markup_pct": 65.0,
+    "materials": {"PETG": {"price_per_kg_usd": 26.0, "avg_cm3_per_hour": 14.0}},
+}
+print(quote_line(60.0, 30.48, 5, "PETG", profile))
+# {'hours': 21.43, 'base': 55.16, 'price': 91.01, 'unit_price': 18.2}</code></pre>
+<p>Gross margin is <code>(quote price − base cost) / quote price</code>. Markup and margin are not the same: a 65% markup on cost is a 39.4% margin on the selling price. When a sliced G-code file exists, replace the volume-based hour and weight estimates with the slicer's print time and filament grams for a more accurate quote.</p>
+
+<h2>Common pitfalls</h2>
+<ul>
+<li>Detecting ASCII vs binary STL by the <code>solid</code> header instead of the file size.</li>
+<li>Quoting from the volume of a mesh with holes, where the signed-volume sum is not meaningful.</li>
+<li>Assuming millimetres when the CAD tool exported inches, which scales volume by 16.387.</li>
+<li>Counting retraction moves as extrusion; only positive <code>E</code> deltas add filament.</li>
+<li>Pricing only filament and forgetting machine time, electricity, failures, setup and post-processing labor.</li>
+<li>Uploading confidential client models to online STL viewers or quoting sites.</li>
+</ul>
+
+<div class="callout">
+<p><strong>Skip building it yourself:</strong> the <a href="https://pliukhin.gumroad.com/l/3d-print-stl-quote-toolkit" rel="noopener">3D Print &amp; STL Batch Analyzer, Cost &amp; Quote Generator</a> ($19 Maker / $39 Print Farm &amp; Studio) bundles three offline, zero-dependency Python CLI tools: a <strong>Pure-Python STL Mesh Inspector</strong> (<code>stl_mesh_inspector.py --input &lt;file or folder&gt; --infill-factor 0.40</code>: binary and ASCII STL batches, triangle count, bounding box, volume, surface area, watertight and degenerate-triangle checks, weight estimates for PLA, PETG, ABS, TPU, ASA and resin, HTML report + CSV), a <strong>Print Quote Generator</strong> (<code>print_quote_generator.py --parts-csv ... --profile printer_profile.json --material PETG --qty 5</code>: material, machine, power, failure buffer, labor and markup, printable client HTML quote + JSON breakdown), and a <strong>G-code Time, Filament &amp; Safety Auditor</strong> (<code>gcode_time_filament_audit.py --input &lt;file or folder&gt;</code>: PrusaSlicer, OrcaSlicer, Bambu Studio and Cura files, layers, print time, filament metres and grams, nozzle and bed temperatures, cooling warnings).</p>
+<p>It also includes a single-file offline HTML quote calculator with drag-and-drop STL volume parsing and dark/light mode, three watertight sample STL meshes, a sample G-code job and printer profile, a PDF and Markdown guide, and a verification script. Everything runs 100% offline on Windows, macOS and Linux.</p>
+<div class="btns"><a class="btn primary" href="https://pliukhin.gumroad.com/l/3d-print-stl-quote-toolkit" rel="noopener">View the 3D Print &amp; STL Quote Toolkit</a><a class="btn" href="https://pliukhin.gumroad.com/l/cursor-python-starter-kit" rel="noopener">Or start with the free Starter Kit</a></div>
+</div>
+
+<h2>FAQ</h2>
+<details><summary>How do I calculate the volume of an STL file?</summary><p>Read every triangle and sum the signed volumes of the tetrahedra each triangle forms with the origin: V = Σ v1 · (v2 × v3) / 6. Take the absolute value and divide by 1000 to convert mm³ to cm³. The mesh must be closed for the result to be meaningful.</p></details>
+<details><summary>How can I tell if an STL file is binary or ASCII?</summary><p>Check the file size: a binary STL is exactly 84 bytes plus 50 bytes per triangle, where the triangle count is the 4-byte little-endian integer at byte offset 80. Do not rely on the header starting with &#x27;solid&#x27;, because some binary files do.</p></details>
+<details><summary>How do I check if an STL mesh is watertight?</summary><p>Count how many triangles use each undirected edge. If every edge is shared by exactly two triangles, the mesh is closed and manifold. Edges used once indicate holes, and edges used more than twice are non-manifold.</p></details>
+<details><summary>How do I price a 3D print job?</summary><p>Add material cost (weight × price per kg), machine cost (print hours × depreciation per hour), electricity (print hours × kW × price per kWh), a failure buffer, and labor for setup and post-processing, then multiply by one plus your markup.</p></details>
+
+<h2>Related guides</h2>
+<ul>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/manufacturing-bom-costing-supplier-rfq-python-excel.html">Manufacturing BOM costing, supplier RFQ &amp; safety stock with Python &amp; Excel</a></li>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/esp32-can-bus-uart-crash-debugging-python.html">ESP32 CAN bus &amp; UART crash debugging with Python</a></li>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/python-csv-cleaner-no-dependencies.html">Python CSV cleaner with no dependencies</a></li>
+</ul>
+</article>
+</main>
+<footer><div class="wrap">
+<p>Open-source CSV tools and automation guides by Illia Pliukhin · <a href="https://github.com/illiapliukhin/zero-dep-python-cli-starter" rel="noopener">GitHub repository (MIT)</a> · <a href="https://pliukhin.gumroad.com" rel="noopener">Gumroad store</a></p>
+<p><a href="https://pliukhin.gumroad.com/l/cursor-python-starter-kit" rel="noopener">Free Starter Kit</a> · <a href="https://pliukhin.gumroad.com/l/jnwhk" rel="noopener">Python Utilities Pack</a> · <a href="https://pliukhin.gumroad.com/l/production-qa-automation-toolkit" rel="noopener">Production &amp; QA Automation Toolkit</a> · <a href="https://pliukhin.gumroad.com/l/esp32-hardware-debug-suite" rel="noopener">ESP32 &amp; Hardware Bench Debug Suite</a> · <a href="https://pliukhin.gumroad.com/l/cursor-ai-solodev-os" rel="noopener">Cursor &amp; AI Solo-Dev OS</a> · <a href="https://pliukhin.gumroad.com/l/bom-rfq-costing-suite" rel="noopener">BOM Costing &amp; RFQ Suite</a> · <a href="https://pliukhin.gumroad.com/l/3d-print-stl-quote-toolkit" rel="noopener">3D Print &amp; STL Quote Toolkit</a></p>
+</div></footer>
+</body>
+</html>

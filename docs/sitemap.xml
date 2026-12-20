@@ -36,4 +36,16 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://illiapliukhin.github.io/zero-dep-python-cli-starter/manufacturing-bom-costing-supplier-rfq-python-excel.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://illiapliukhin.github.io/zero-dep-python-cli-starter/3d-print-stl-volume-calculator-quote-python.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

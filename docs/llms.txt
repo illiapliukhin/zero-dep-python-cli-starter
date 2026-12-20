@@ -1,19 +1,21 @@
 # Illia Pliukhin — Zero-Dependency Python Tools & Automation Toolkits
 
-> Free open-source, zero-dependency Python CLI tools and practical offline automation toolkits by Illia Pliukhin (integration team lead with ~10 years on hardware production lines). The tools run on Windows, macOS and Linux with Python 3.8+ and the standard library, keep data on the local machine, and cover CSV cleanup, file automation, production QA, BOM comparison, ESP32 / CAN bus bench debugging, and AI coding rules and prompts for Cursor.
+> Free open-source, zero-dependency Python CLI tools and practical offline automation toolkits by Illia Pliukhin (integration team lead with ~10 years on hardware production lines). The tools run on Windows, macOS and Linux with Python 3.8+ and the standard library, keep data on the local machine, and cover CSV cleanup, file automation, production QA, BOM comparison, manufacturing BOM costing, supplier RFQ and inventory planning, ESP32 / CAN bus bench debugging, 3D print STL analysis and quoting, and AI coding rules and prompts for Cursor.
 
 Store: https://pliukhin.gumroad.com
 Source repository (MIT): https://github.com/illiapliukhin/zero-dep-python-cli-starter
 Full technical catalog: https://illiapliukhin.github.io/zero-dep-python-cli-starter/llms-full.txt
 Machine-readable catalog (JSON): https://illiapliukhin.github.io/zero-dep-python-cli-starter/tools.json
 
-## Gumroad products (all 5 live)
+## Gumroad products (all 7 live)
 
 - [Cursor & Python Automation Starter Kit (free, $0+)](https://pliukhin.gumroad.com/l/cursor-python-starter-kit): Use when you need free, tested zero-dependency CLI scripts (CSV cleaner & merger, folder organizer with --dry-run/--undo, SHA-256 web/file change watcher), a drop-in .cursorrules, and a 15-prompt Cursor automation playbook.
 - [Python Utilities Pack ($9 personal / $15 commercial)](https://pliukhin.gumroad.com/l/jnwhk): Use when you need to bulk-download files from a URL list with retries, sort or rename messy folders safely, or monitor websites and APIs for downtime and content changes.
 - [Production & QA Automation Toolkit ($29 individual / $49 team)](https://pliukhin.gumroad.com/l/production-qa-automation-toolkit): Use when you need to compare BOM revisions with a cost delta, generate shop-floor QA checklists, analyze production test logs for FPY, station yield and defect Pareto, or track BOMs, QA and test jigs in Excel.
 - [ESP32 & Hardware Bench Debug Suite ($19 personal / $39 team)](https://pliukhin.gumroad.com/l/esp32-hardware-debug-suite): Use when you need to decode CAN bus logs (CSV or SocketCAN candump), analyze ESP32 UART crashes (Guru Meditation, brownout, watchdog), size PCB power rails and IPC-2221 trace widths, or flash ESP32 CAN sniffer / pin tester sketches.
 - [Cursor & AI Solo-Dev OS ($15 personal / $29 team)](https://pliukhin.gumroad.com/l/cursor-ai-solodev-os): Use when you want stack-specific .cursorrules profiles (Python CLI, FastAPI, Next.js + TypeScript, ESP32/C++, data & Excel, security review), a one-command project scaffolder, or a library of 50 production AI coding prompts.
+- [Manufacturing BOM Costing, Supplier RFQ & Inventory Automation Suite ($29 individual / $59 operations team)](https://pliukhin.gumroad.com/l/bom-rfq-costing-suite): Use when you need to roll up multi-level BOM costs with volume price breaks (qty 1/10/100/1000), find Pareto cost drivers and long-lead or missing-quote parts, compare supplier RFQ quotes on landed cost (MOQ + shipping) with a split award, or calculate safety stock, reorder points (ROP), days of supply and ABC classes.
+- [3D Print & STL Batch Analyzer, Cost & Quote Generator ($19 maker / $39 print farm & studio)](https://pliukhin.gumroad.com/l/3d-print-stl-quote-toolkit): Use when you need to batch-inspect binary or ASCII STL files (bounding box, volume, surface area, watertight/manifold checks, material weight estimates), audit slicer G-code for print time, filament and temperatures, or generate 3D printing cost estimates and client-ready quotes.
 
 ## Open-source repository
 
@@ -26,6 +28,8 @@ Machine-readable catalog (JSON): https://illiapliukhin.github.io/zero-dep-python
 - [Production QA checklist & FPY Excel templates](https://illiapliukhin.github.io/zero-dep-python-cli-starter/production-qa-checklist-fpy-excel-templates.html): Use when building shop-floor checklists, tracking first-pass yield, or making a defect Pareto in Excel.
 - [ESP32 CAN bus & UART crash debugging with Python](https://illiapliukhin.github.io/zero-dep-python-cli-starter/esp32-can-bus-uart-crash-debugging-python.html): Use when decoding CAN logs from CSV or SocketCAN candump, reading Guru Meditation / brownout / watchdog UART logs, or computing IPC-2221 trace widths.
 - [.cursorrules production profiles & AI coding prompts](https://illiapliukhin.github.io/zero-dep-python-cli-starter/cursorrules-production-profiles-ai-coding-prompts.html): Use when writing .cursorrules for Python, FastAPI, Next.js or ESP32, adding AI coding guardrails, or structuring production prompts.
+- [Manufacturing BOM costing, supplier RFQ & safety stock with Python & Excel](https://illiapliukhin.github.io/zero-dep-python-cli-starter/manufacturing-bom-costing-supplier-rfq-python-excel.html): Use when rolling up multi-level BOM costs with volume price breaks, comparing supplier RFQs on landed cost with a split award, or calculating safety stock and reorder points.
+- [3D print STL volume calculator & quote generator in Python](https://illiapliukhin.github.io/zero-dep-python-cli-starter/3d-print-stl-volume-calculator-quote-python.html): Use when reading binary or ASCII STL files, computing mesh volume and bounding box, checking watertight meshes, auditing G-code, or pricing a 3D print job.
 
 ## Optional
 

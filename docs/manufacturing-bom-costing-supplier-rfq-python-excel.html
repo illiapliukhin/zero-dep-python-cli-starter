@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manufacturing BOM Costing, Supplier RFQ &amp; Safety Stock with Python &amp; Excel</title>
+<meta name="description" content="Roll up multi-level BOM costs with volume price breaks, compare supplier RFQs on landed cost with a split award, and calculate safety stock and reorder points — offline with pure Python and Excel.">
+<link rel="canonical" href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/manufacturing-bom-costing-supplier-rfq-python-excel.html">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Illia Pliukhin">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Zero-Dep Python CLI Starter">
+<meta property="og:title" content="Manufacturing BOM Costing, Supplier RFQ &amp; Safety Stock with Python &amp; Excel">
+<meta property="og:description" content="Roll up multi-level BOM costs with volume price breaks, compare supplier RFQs on landed cost with a split award, and calculate safety stock and reorder points — offline with pure Python and Excel.">
+<meta property="og:url" content="https://illiapliukhin.github.io/zero-dep-python-cli-starter/manufacturing-bom-costing-supplier-rfq-python-excel.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Manufacturing BOM Costing, Supplier RFQ &amp; Safety Stock with Python &amp; Excel">
+<meta name="twitter:description" content="Roll up multi-level BOM costs with volume price breaks, compare supplier RFQs on landed cost with a split award, and calculate safety stock and reorder points — offline with pure Python and Excel.">
+<meta name="theme-color" content="#0b1020">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Manufacturing BOM Costing, Supplier RFQ & Safety Stock with Python & Excel",
+  "description": "Roll up multi-level BOM costs with volume price breaks, compare supplier RFQs on landed cost with a split award, and calculate safety stock and reorder points — offline with pure Python and Excel.",
+  "url": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/manufacturing-bom-costing-supplier-rfq-python-excel.html",
+  "mainEntityOfPage": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/manufacturing-bom-costing-supplier-rfq-python-excel.html",
+  "inLanguage": "en",
+  "dateModified": "2026-12-20",
+  "author": {
+    "@type": "Person",
+    "name": "Illia Pliukhin",
+    "url": "https://pliukhin.gumroad.com"
+  },
+  "about": [
+    "Bill of materials",
+    "BOM cost rollup",
+    "Volume price breaks",
+    "Supplier RFQ",
+    "Landed cost",
+    "Split award",
+    "Safety stock",
+    "Reorder point",
+    "Excel",
+    "Python"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Manufacturing BOM costing, supplier RFQ & safety stock with Python & Excel",
+      "item": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/manufacturing-bom-costing-supplier-rfq-python-excel.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Manufacturing BOM Costing, Supplier RFQ & Inventory Automation Suite",
+  "description": "Offline toolkit: multi-level BOM cost rollup with qty 1/10/100/1000 price breaks and Pareto cost drivers, multi-supplier RFQ landed-cost comparator with split-award optimization, inventory safety stock, reorder point and ABC analyzer, and a formula-driven 3-sheet Excel master workbook.",
+  "url": "https://pliukhin.gumroad.com/l/bom-rfq-costing-suite",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "offers": {
+    "@type": "AggregateOffer",
+    "lowPrice": "29",
+    "highPrice": "59",
+    "priceCurrency": "USD",
+    "offerCount": 2,
+    "url": "https://pliukhin.gumroad.com/l/bom-rfq-costing-suite"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Illia Pliukhin",
+    "url": "https://pliukhin.gumroad.com"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to cost a multi-level BOM, compare supplier RFQs and set reorder points",
+  "description": "Compute effective part quantities, apply volume price breaks, compare quotes on landed cost, and calculate safety stock and reorder points.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Export the multi-level BOM",
+      "text": "Export the BOM as CSV with level, parent part, part number and quantity per parent, plus a supplier price-break table with qty 1, 10, 100 and 1000 prices, MOQ and lead time."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Compute effective quantities",
+      "text": "Walk the BOM tree from the top assembly and multiply quantities along each path so every purchased part has a quantity per finished unit."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Apply price breaks and roll up cost",
+      "text": "Multiply effective quantity by batch size, pick the matching price tier, flag missing prices, below-MOQ quantities and long lead times, and sum extended costs into the unit cost."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Compare supplier RFQs on landed cost",
+      "text": "For each quote line compute order quantity = max(required quantity, MOQ) and landed cost = order quantity × unit price + shipping."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "Split the award",
+      "text": "Award each part to the supplier with the lowest landed cost and compare the split total with the cheapest supplier that quoted every part."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 6,
+      "name": "Calculate safety stock and reorder points",
+      "text": "Compute safety stock = Z × daily demand standard deviation × square root of lead time, and reorder point = average daily usage × lead time + safety stock; reorder when on hand plus on order falls to the ROP."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I calculate the cost of a multi-level BOM?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Compute each purchased part's effective quantity per finished unit by multiplying quantities along the path from the top assembly, choose the supplier price break that matches the batch purchase quantity, then sum effective quantity × unit price over all purchased parts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is landed cost in a supplier RFQ comparison?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Landed cost is the total cost to receive the parts you need: order quantity × unit price + shipping, where order quantity is the larger of the required quantity and the supplier's minimum order quantity. Duties and brokerage can be added when importing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a split award?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A split award gives each part to whichever supplier quoted the lowest landed cost for it, instead of buying everything from one supplier. Compare the split total with the best single-source supplier to see whether the savings justify managing more purchase orders."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate safety stock and reorder point?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Safety stock = Z × standard deviation of daily demand × square root of lead time in days, with Z = 1.645 for a 95% cycle service level. Reorder point = average daily usage × lead time + safety stock. Reorder when on-hand plus on-order stock falls to or below the reorder point."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap nav">
+<a class="brand" href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/">Zero-Dep Python CLI Starter</a>
+<nav aria-label="Main"><ul>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/">Home</a></li>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/python-csv-cleaner-no-dependencies.html">CSV Cleaner</a></li>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/bom-revision-diff-python-excel.html">BOM Diff</a></li>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/production-qa-checklist-fpy-excel-templates.html">QA &amp; FPY</a></li>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/esp32-can-bus-uart-crash-debugging-python.html">ESP32 Debug</a></li>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/cursorrules-production-profiles-ai-coding-prompts.html">.cursorrules</a></li>
+<li><a href="https://github.com/illiapliukhin/zero-dep-python-cli-starter" rel="noopener">GitHub</a></li>
+</ul></nav>
+</div></header>
+<main class="wrap">
+<p class="crumbs"><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/">Home</a> › Manufacturing BOM costing, supplier RFQ &amp; safety stock with Python &amp; Excel</p>
+<article>
+<p class="eyebrow">Guide · Manufacturing · BOM costing · Supplier RFQ · Inventory</p>
+<h1>Manufacturing BOM costing, supplier RFQ comparison &amp; safety stock with Python and Excel</h1>
+<p class="lead">Costing a build, comparing supplier quotes and deciding when to reorder are three spreadsheets that drift apart fast. This guide shows how to roll up a multi-level BOM with volume price breaks, compare supplier RFQs on true landed cost with a split award, and calculate safety stock and reorder points — with standard-library Python snippets and Excel formulas you can run offline, so sensitive BOMs and quotes never leave your machine.</p>
+
+<h2>1. Multi-level BOM cost rollup with volume price breaks</h2>
+<p>A multi-level BOM lists every line with its <code>level</code>, <code>parent_part</code>, <code>part_number</code> and <code>qty_per_parent</code>. The quantity of a part <em>per finished unit</em> is not its own line quantity: it is the product of the quantities along the path from the top assembly.</p>
+<pre><code>level,parent_part,part_number,description,category,qty_per_parent,uom,make_buy
+0,ROOT,AOI-200,Optical Inspection Bench Fixture Top Assembly,Top Assembly,1,EA,MAKE
+1,AOI-200,SUB-FRAME,Machined Aluminum Frame Subassembly,Subassembly,1,EA,MAKE
+2,SUB-FRAME,MEC-1001,CNC 6061-T6 Base Plate 400x300x15mm,Machined,1,EA,BUY
+2,SUB-FRAME,MEC-1002,2040 Extrusion Rail 450mm Anodized,Mechanical,4,EA,BUY</code></pre>
+<p>Walk the tree depth-first and multiply quantities down each path. A part that appears under several parents gets its effective quantities summed:</p>
+<pre><code>import csv
+from collections import defaultdict
+
+def load_children(path):
+    children = defaultdict(list)
+    with open(path, newline="", encoding="utf-8-sig") as f:
+        for r in csv.DictReader(f):
+            children[r["parent_part"]].append((r["part_number"], float(r["qty_per_parent"])))
+    return children
+
+def effective_quantities(children, top, mult=1.0, totals=None):
+    """Return {leaf_part: quantity per finished unit}."""
+    totals = defaultdict(float) if totals is None else totals
+    for pn, qty in children.get(top, []):
+        eff = mult * qty
+        if pn in children:                 # subassembly: keep walking down
+            effective_quantities(children, pn, eff, totals)
+        else:                              # purchased leaf part
+            totals[pn] += eff
+    return totals
+
+children = load_children("bom_multilevel.csv")
+for pn, q in sorted(effective_quantities(children, "AOI-200").items()):
+    print(f"{pn:10} {q:g} per unit")</code></pre>
+<p>Guard against circular references (a part that lists one of its own ancestors as a child) by carrying the current path and stopping if a part repeats on it.</p>
+
+<h3>Pick the right price break for the batch</h3>
+<p>Supplier price tables usually step down at 1, 10, 100 and 1,000 pieces. Choose the tier from the <strong>total quantity bought for the batch</strong> (<code>effective qty per unit × batch size</code>), not from the per-unit quantity:</p>
+<pre><code>part_number,supplier,currency,qty_1,qty_10,qty_100,qty_1000,lead_time_days,moq
+MEC-1001,Apex Precision CNC,USD,68.00,54.00,41.50,32.00,21,5
+MEC-1002,AluFrame Supply,USD,9.50,8.20,6.80,5.40,10,10</code></pre>
+<pre><code>def price_for_quantity(row, total_qty):
+    for tier, col in ((1000, "qty_1000"), (100, "qty_100"), (10, "qty_10")):
+        if total_qty &gt;= tier and float(row[col] or 0) &gt; 0:
+            return float(row[col]), f"{tier}+"
+    return float(row["qty_1"]), "1+"
+
+def rollup_cost(eff_qty, prices, batch_size, lead_time_threshold=28):
+    lines, unit_cost = [], 0.0
+    for pn, per_unit in eff_qty.items():
+        batch_qty = per_unit * batch_size
+        row = prices.get(pn)
+        if row is None:
+            lines.append({"part": pn, "flags": ["MISSING_PRICE"]})
+            continue
+        price, tier = price_for_quantity(row, batch_qty)
+        flags = []
+        if batch_qty &lt; int(row["moq"] or 1):
+            flags.append(f"BELOW_MOQ (MOQ {row['moq']})")
+        if int(row["lead_time_days"] or 0) &gt;= lead_time_threshold:
+            flags.append(f"LONG_LEAD ({row['lead_time_days']}d)")
+        ext_per_unit = per_unit * price
+        unit_cost += ext_per_unit
+        lines.append({"part": pn, "tier": tier, "price": price,
+                      "unit_ext": ext_per_unit, "batch_ext": batch_qty * price,
+                      "flags": flags})
+    return unit_cost, lines</code></pre>
+<p>Then sort the lines by extended cost per unit and compute the cumulative share. The first handful of parts almost always account for most of the cost (a Pareto view), and those are the parts worth re-quoting or redesigning.</p>
+<table>
+<tr><th>Flag</th><th>Meaning</th><th>What to do</th></tr>
+<tr><td><code>MISSING_PRICE</code></td><td>Purchased part has no row in the price table</td><td>Request a quote before releasing the cost estimate</td></tr>
+<tr><td><code>BELOW_MOQ</code></td><td>Batch quantity is below the supplier minimum order quantity</td><td>Cost the MOQ quantity, or combine batches / stock the excess</td></tr>
+<tr><td><code>LONG_LEAD</code></td><td>Lead time at or above your threshold (for example 28 days)</td><td>Order early, qualify a second source, raise safety stock</td></tr>
+</table>
+
+<h3>The same rollup in Excel</h3>
+<p>If every line carries its level, a helper column can compute the effective quantity with a lookup of the parent line's effective quantity:</p>
+<pre><code>Effective qty (row 5, parent in column B, qty per parent in column F):
+  =F5 * IFERROR(INDEX($G$2:$G$200, MATCH(B5, $C$2:$C$200, 0)), 1)
+
+Price tier for batch qty in H5:
+  =IF(H5&gt;=1000, qty_1000, IF(H5&gt;=100, qty_100, IF(H5&gt;=10, qty_10, qty_1)))
+
+Total unit cost:   =SUMPRODUCT(effective_qty_range, unit_price_range)</code></pre>
+<p>For deeply nested BOMs this only works if parent rows appear above their children, which exported BOMs usually do. A script that walks the tree explicitly is safer for arbitrary exports.</p>
+
+<h2>2. Compare supplier RFQs on landed cost and split the award</h2>
+<p>The cheapest unit price is often not the cheapest quote. Minimum order quantities force you to buy more than you need, and shipping differs per supplier. <strong>Landed cost</strong> for a quote line is:</p>
+<pre><code>order_qty   = max(required_qty, MOQ)
+landed_cost = order_qty × unit_price + shipping
+effective unit cost = landed_cost / required_qty</code></pre>
+<pre><code>supplier_name,part_number,description,req_qty,unit_price,moq,lead_time_days,shipping_usd
+Apex Industrial,MEC-1001,CNC 6061-T6 Base Plate,100,41.50,25,21,85.00
+NovaTech Supply,MEC-1001,CNC 6061-T6 Base Plate,100,38.90,50,26,110.00
+Meridian Direct,MEC-1001,CNC 6061-T6 Base Plate,100,43.00,10,14,65.00</code></pre>
+<pre><code>import csv
+from collections import defaultdict
+
+def load_quotes(paths):
+    quotes = defaultdict(dict)          # part -&gt; supplier -&gt; quote
+    for path in paths:
+        with open(path, newline="", encoding="utf-8-sig") as f:
+            for r in csv.DictReader(f):
+                req = float(r["req_qty"])
+                moq = max(int(float(r["moq"] or 1)), 1)
+                order_qty = max(req, moq)
+                landed = order_qty * float(r["unit_price"]) + float(r["shipping_usd"] or 0)
+                quotes[r["part_number"]][r["supplier_name"]] = {
+                    "landed": landed, "order_qty": order_qty,
+                    "lead": int(float(r["lead_time_days"] or 0)),
+                }
+    return quotes
+
+def split_award(quotes):
+    awards, split_total = {}, 0.0
+    supplier_totals, coverage = defaultdict(float), defaultdict(int)
+    for part, by_supplier in quotes.items():
+        for s, q in by_supplier.items():
+            supplier_totals[s] += q["landed"]
+            coverage[s] += 1
+        best = min(by_supplier, key=lambda s: (by_supplier[s]["landed"], by_supplier[s]["lead"]))
+        awards[part] = best
+        split_total += by_supplier[best]["landed"]
+    # Baseline: the cheapest supplier that quoted every part
+    full = [s for s in supplier_totals if coverage[s] == len(quotes)]
+    baseline = min(supplier_totals[s] for s in full) if full else None
+    savings = max(baseline - split_total, 0.0) if baseline else 0.0
+    return awards, split_total, baseline, savings
+
+q = load_quotes(["rfq_supplier_a.csv", "rfq_supplier_b.csv", "rfq_supplier_c.csv"])
+awards, split_total, baseline, savings = split_award(q)
+print(f"Split award ${split_total:,.2f}  best single source ${baseline:,.2f}  savings ${savings:,.2f}")
+for part, s in sorted(awards.items()):
+    print(f"{part:10} -&gt; {s}")</code></pre>
+<p>Choosing the lowest landed cost per part is the <strong>split award</strong>. Comparing its total with the best <strong>single-source</strong> supplier (one that quoted every part) tells you how much the split saves — and whether the saving is worth managing more purchase orders, more incoming inspections and more delivery dates.</p>
+<ul>
+<li>Break landed-cost ties by lead time, so the faster supplier wins when prices match.</li>
+<li>Check whether shipping is charged per line or per order. If a supplier charges one shipment for the whole order, allocate it once per supplier instead of once per line.</li>
+<li>Treat duties, brokerage and payment terms as extra landed-cost lines when you import parts.</li>
+<li>Export the award as a PO split CSV (supplier, part, order quantity, unit price, landed cost, lead time) so purchasing can issue orders directly.</li>
+</ul>
+
+<h2>3. Safety stock and reorder point (ROP)</h2>
+<p>The reorder point is the inventory level at which you place a new order so that stock lasts through the supplier lead time, plus a buffer for demand variability:</p>
+<pre><code>Safety stock  SS  = Z × σ_daily × √(lead time in days)
+Reorder point ROP = average daily usage × lead time + SS
+Days of supply    = on hand / average daily usage
+Inventory position = on hand + on order</code></pre>
+<p><code>Z</code> is the service-level factor of the normal distribution:</p>
+<table>
+<tr><th>Cycle service level</th><th>90%</th><th>95%</th><th>97.5%</th><th>99%</th><th>99.5%</th></tr>
+<tr><td><code>Z</code></td><td>1.282</td><td>1.645</td><td>1.960</td><td>2.054</td><td>2.326</td></tr>
+</table>
+<pre><code>import csv, math
+
+Z = {0.90: 1.282, 0.95: 1.645, 0.975: 1.960, 0.99: 2.326, 0.995: 2.576}
+
+def reorder_plan(path, service_level=0.95, review_days=30):
+    z = Z[service_level]
+    with open(path, newline="", encoding="utf-8-sig") as f:
+        for r in csv.DictReader(f):
+            on_hand = float(r["on_hand"])
+            on_order = float(r["on_order"] or 0)
+            avg = float(r["avg_daily_usage"])
+            sd = float(r["std_daily_usage"] or 0)
+            lt = max(int(float(r["lead_time_days"])), 1)
+            ss = math.ceil(z * sd * math.sqrt(lt))
+            rop = math.ceil(avg * lt + ss)
+            position = on_hand + on_order
+            dos = on_hand / avg if avg &gt; 0 else float("inf")
+            if on_hand &lt;= 0 or dos &lt; lt:
+                status = "CRITICAL_STOCKOUT"
+            elif position &lt;= rop:
+                status = "REORDER_NOW"
+            else:
+                status = "OK"
+            target = math.ceil(rop + avg * review_days)
+            po_qty = max(target - position, 0) if status != "OK" else 0
+            print(f"{r['part_number']:10} SS={ss:4} ROP={rop:4} DOS={dos:6.1f}  {status:17} PO={po_qty:g}")
+
+reorder_plan("inventory_usage.csv")</code></pre>
+<p>This formula assumes demand is roughly normally distributed and lead time is fixed. If supplier lead times vary a lot, add lead-time variability to the safety stock calculation. Round up to the supplier's MOQ or order multiple before issuing the PO.</p>
+
+<h3>ABC classification</h3>
+<p>Rank parts by annual usage value (<code>average daily usage × 365 × unit cost</code>) and accumulate the share of total value. Parts up to about 80% of cumulative value are class <strong>A</strong> (tight control, frequent review), up to about 95% are <strong>B</strong>, and the rest are <strong>C</strong>. A critical stockout on an A part deserves attention before a C part.</p>
+
+<h2>Common pitfalls</h2>
+<ul>
+<li>Costing a subassembly line and its children as well, which double-counts make parts.</li>
+<li>Selecting the price break from the per-unit quantity instead of the batch purchase quantity.</li>
+<li>Comparing unit prices without MOQ and shipping, so the "cheapest" supplier is not the cheapest landed cost.</li>
+<li>Using on-hand stock alone for reordering and ignoring open purchase orders (inventory position).</li>
+<li>Uploading confidential BOMs and supplier quotes to online converters. Local scripts and Excel keep them on your machine.</li>
+</ul>
+
+<div class="callout">
+<p><strong>Skip building it yourself:</strong> the <a href="https://pliukhin.gumroad.com/l/bom-rfq-costing-suite" rel="noopener">Manufacturing BOM Costing, Supplier RFQ &amp; Inventory Automation Suite</a> ($29 Individual / $59 Operations Team) bundles three offline, zero-dependency Python CLI tools: a <strong>Multi-Level BOM Cost Rollup</strong> (<code>bom_cost_rollup.py --bom ... --prices ... --batch-size 100</code>: effective quantities, qty 1/10/100/1000 price breaks, Top-10 Pareto cost drivers, missing-quote, below-MOQ and long-lead alerts, HTML report + CSV), a <strong>Multi-Supplier RFQ Quote Comparator</strong> (<code>rfq_quote_comparator.py --quotes a.csv b.csv c.csv</code>: landed cost with MOQ and shipping, split-award vendor per part, savings vs the best single-source baseline, HTML matrix + PO split CSV), and an <strong>Inventory Reorder Point &amp; Safety Stock Analyzer</strong> (<code>reorder_safety_stock.py --inventory ... --service-level 0.95</code>: safety stock, ROP, days of supply, ABC classification, stockout dashboard + urgent PO CSV).</p>
+<p>It also includes a formula-driven 3-sheet Excel master workbook (Multi-Level BOM Costing, Supplier RFQ Matrix, Inventory &amp; ROP Tracker), a PDF and Markdown field guide, a synthetic hardware sample dataset with ready outputs, and a verification script. Everything runs 100% offline on Windows, macOS and Linux.</p>
+<div class="btns"><a class="btn primary" href="https://pliukhin.gumroad.com/l/bom-rfq-costing-suite" rel="noopener">View the BOM Costing &amp; RFQ Suite</a><a class="btn" href="https://pliukhin.gumroad.com/l/cursor-python-starter-kit" rel="noopener">Or start with the free Starter Kit</a></div>
+</div>
+
+<h2>FAQ</h2>
+<details><summary>How do I calculate the cost of a multi-level BOM?</summary><p>Compute each purchased part&#x27;s effective quantity per finished unit by multiplying quantities along the path from the top assembly, choose the supplier price break that matches the batch purchase quantity, then sum effective quantity × unit price over all purchased parts.</p></details>
+<details><summary>What is landed cost in a supplier RFQ comparison?</summary><p>Landed cost is the total cost to receive the parts you need: order quantity × unit price + shipping, where order quantity is the larger of the required quantity and the supplier&#x27;s minimum order quantity. Duties and brokerage can be added when importing.</p></details>
+<details><summary>What is a split award?</summary><p>A split award gives each part to whichever supplier quoted the lowest landed cost for it, instead of buying everything from one supplier. Compare the split total with the best single-source supplier to see whether the savings justify managing more purchase orders.</p></details>
+<details><summary>How do I calculate safety stock and reorder point?</summary><p>Safety stock = Z × standard deviation of daily demand × square root of lead time in days, with Z = 1.645 for a 95% cycle service level. Reorder point = average daily usage × lead time + safety stock. Reorder when on-hand plus on-order stock falls to or below the reorder point.</p></details>
+
+<h2>Related guides</h2>
+<ul>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/bom-revision-diff-python-excel.html">BOM revision diff in Python &amp; Excel</a></li>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/production-qa-checklist-fpy-excel-templates.html">Production QA checklist &amp; FPY Excel templates</a></li>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/3d-print-stl-volume-calculator-quote-python.html">3D print STL volume calculator &amp; quote generator in Python</a></li>
+</ul>
+</article>
+</main>
+<footer><div class="wrap">
+<p>Open-source CSV tools and automation guides by Illia Pliukhin · <a href="https://github.com/illiapliukhin/zero-dep-python-cli-starter" rel="noopener">GitHub repository (MIT)</a> · <a href="https://pliukhin.gumroad.com" rel="noopener">Gumroad store</a></p>
+<p><a href="https://pliukhin.gumroad.com/l/cursor-python-starter-kit" rel="noopener">Free Starter Kit</a> · <a href="https://pliukhin.gumroad.com/l/jnwhk" rel="noopener">Python Utilities Pack</a> · <a href="https://pliukhin.gumroad.com/l/production-qa-automation-toolkit" rel="noopener">Production &amp; QA Automation Toolkit</a> · <a href="https://pliukhin.gumroad.com/l/esp32-hardware-debug-suite" rel="noopener">ESP32 &amp; Hardware Bench Debug Suite</a> · <a href="https://pliukhin.gumroad.com/l/cursor-ai-solodev-os" rel="noopener">Cursor &amp; AI Solo-Dev OS</a> · <a href="https://pliukhin.gumroad.com/l/bom-rfq-costing-suite" rel="noopener">BOM Costing &amp; RFQ Suite</a> · <a href="https://pliukhin.gumroad.com/l/3d-print-stl-quote-toolkit" rel="noopener">3D Print &amp; STL Quote Toolkit</a></p>
+</div></footer>
+</body>
+</html>

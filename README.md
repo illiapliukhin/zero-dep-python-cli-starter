@@ -18,7 +18,7 @@ Works on Windows, macOS, and Linux, including locked-down corporate laptops wher
 | [`csv_cleaner_merger.py`](csv_cleaner_merger.py) | Strips UTF-8 BOM and whitespace, drops empty rows, normalizes headers to `snake_case`, deduplicates by key column (or full row), and merges many CSVs into one clean file with summary stats. |
 | [`.cursorrules`](.cursorrules) | Drop-in rules for Cursor that push the AI toward clean, standard-library-first, Windows-safe, tested Python CLI code. |
 | [`sample_data/`](sample_data/) | Two intentionally messy CSVs (`sales_q1.csv`, `sales_q2.csv`) to try the tool in 10 seconds. |
-| [`docs/`](docs/) | Static site with step-by-step guides (CSV automation, BOM revision diff, QA checklists & FPY). |
+| [`docs/`](docs/) | Static site with step-by-step guides (CSV automation, BOM revision diff, QA checklists & FPY, ESP32 debugging, .cursorrules, BOM costing & RFQ, 3D print STL quoting) plus AI-discovery indexes (`llms.txt`, `llms-full.txt`, `tools.json`). |
 
 ## Quickstart
 
@@ -124,6 +124,8 @@ This repo is the open-source part of a small set of automation toolkits by **Ill
 - **Production & QA Automation Toolkit — $29 individual / $49 team:** BOM revision diff & cost-delta HTML report, shop-floor QA checklist generator, test-log analyzer (FPY, defect Pareto, ≥2.5σ anomalies), and 3 formula-driven Excel trackers. → [View toolkit](https://pliukhin.gumroad.com/l/production-qa-automation-toolkit)
 - **ESP32 & Hardware Bench Debug Suite — $19 personal / $39 team:** offline Python CAN bus log decoder (CSV & SocketCAN `candump`), serial UART crash & telemetry profiler (Guru Meditation, brownout, watchdog, backtraces), PCB power budget & IPC-2221 trace width calculator, 2 ESP32 sketches, and an Excel bring-up workbook. → [View suite](https://pliukhin.gumroad.com/l/esp32-hardware-debug-suite)
 - **Cursor & AI Solo-Dev OS — $15 personal / $29 team:** 6 stack `.cursorrules` profiles (Python CLI, FastAPI, Next.js + TypeScript, ESP32/C++, data & Excel automation, security review), a one-command Python project scaffolder, and 50 production AI coding prompts (offline HTML Prompt Vault, PDF, Markdown). → [View OS](https://pliukhin.gumroad.com/l/cursor-ai-solodev-os)
+- **Manufacturing BOM Costing, Supplier RFQ & Inventory Automation Suite — $29 individual / $59 operations team:** multi-level BOM cost rollup with qty 1/10/100/1000 price breaks and Pareto cost drivers (`bom_cost_rollup.py`), multi-supplier RFQ landed-cost comparator with split-award optimization (`rfq_quote_comparator.py`), safety stock, reorder point & ABC inventory analyzer (`reorder_safety_stock.py`), and a formula-driven 3-sheet Excel master workbook. → [View suite](https://pliukhin.gumroad.com/l/bom-rfq-costing-suite) · [Guide](https://illiapliukhin.github.io/zero-dep-python-cli-starter/manufacturing-bom-costing-supplier-rfq-python-excel.html)
+- **3D Print & STL Batch Analyzer, Cost & Quote Generator — $19 maker / $39 print farm & studio:** pure-Python binary & ASCII STL batch inspector for bounding box, volume, surface area, watertight checks and material weights (`stl_mesh_inspector.py`), G-code print time, filament & thermal auditor (`gcode_time_filament_audit.py`), print cost & client quote generator (`print_quote_generator.py`), and a single-file offline HTML quote calculator. → [View toolkit](https://pliukhin.gumroad.com/l/3d-print-stl-quote-toolkit) · [Guide](https://illiapliukhin.github.io/zero-dep-python-cli-starter/3d-print-stl-volume-calculator-quote-python.html)
 
 Launch code **`EARLYBIRD25`** gives 25% off paid products (first 20 uses).
 
@@ -133,7 +135,7 @@ Machine-readable indexes of the open-source tools and all Gumroad toolkits:
 
 - [`docs/llms.txt`](https://illiapliukhin.github.io/zero-dep-python-cli-starter/llms.txt) — short index (llmstxt.org format) of products, guides and when to use each.
 - [`docs/llms-full.txt`](https://illiapliukhin.github.io/zero-dep-python-cli-starter/llms-full.txt) — full plain-text technical catalog (scripts, CLI flags, formats, pricing, URLs).
-- [`docs/tools.json`](https://illiapliukhin.github.io/zero-dep-python-cli-starter/tools.json) — JSON catalog of all 5 Gumroad products.
+- [`docs/tools.json`](https://illiapliukhin.github.io/zero-dep-python-cli-starter/tools.json) — JSON catalog of all 7 Gumroad products.
 
 ## License
 

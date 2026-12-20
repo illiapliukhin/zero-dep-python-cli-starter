@@ -1,6 +1,6 @@
 # Illia Pliukhin — Full Technical Catalog of Tools and Toolkits
 
-> Plain-text catalog of the open-source repository and all 5 live Gumroad products by Illia Pliukhin: what each tool does, CLI usage and flags, supported formats, problems solved, pricing and exact URLs. Last updated 2026-12-20.
+> Plain-text catalog of the open-source repository and all 7 live Gumroad products by Illia Pliukhin: what each tool does, CLI usage and flags, supported formats, problems solved, pricing and exact URLs. Last updated 2026-12-20.
 
 Summary index: https://illiapliukhin.github.io/zero-dep-python-cli-starter/llms.txt
 JSON catalog: https://illiapliukhin.github.io/zero-dep-python-cli-starter/tools.json
@@ -119,6 +119,56 @@ Common traits: Python 3.8+ standard library (no pip install needed for the core 
 - Related guide: https://illiapliukhin.github.io/zero-dep-python-cli-starter/cursorrules-production-profiles-ai-coding-prompts.html
 
 
+## 6. Manufacturing BOM Costing, Supplier RFQ & Inventory Automation Suite — $29 individual / $59 operations team
+
+- Gumroad: https://pliukhin.gumroad.com/l/bom-rfq-costing-suite
+- Category: Manufacturing, BOM costing, procurement / supplier RFQ, inventory planning, Excel templates
+- Offline: yes. Dependencies: none (Python 3.8+ standard library).
+- License tiers: Individual ($29, one engineer, buyer or operations lead); Operations Team ($59, up to 10 seats).
+- Contents:
+  - bom_cost_rollup.py — multi-level BOM cost rollup and Pareto analyzer.
+    - Usage: python scripts/bom_cost_rollup.py --bom <bom_multilevel.csv> --prices <supplier_price_breaks.csv> [--batch-size 100] [--lead-time-threshold 28] [--output-dir DIR]
+    - BOM columns: level, parent_part, part_number, description, category, qty_per_parent, uom, make_buy.
+    - Price-break columns: part_number, supplier, currency, qty_1, qty_10, qty_100, qty_1000, lead_time_days, moq.
+    - Computes: effective quantity per finished unit through the BOM tree, price tier from batch purchase quantity, unit and batch extended cost, cost share and cumulative share, Top-10 Pareto cost drivers. Flags: MISSING_PRICE, BELOW_MOQ, LONG_LEAD (>= threshold days). Output: executive dark-mode HTML report + summary CSV.
+  - rfq_quote_comparator.py — multi-supplier RFQ quote comparator and split-award optimizer.
+    - Usage: python scripts/rfq_quote_comparator.py --quotes <supplier_a.csv> <supplier_b.csv> [<supplier_c.csv> ...] [--output-dir DIR]
+    - Quote columns: supplier_name, part_number, description, req_qty, unit_price, moq, lead_time_days, shipping_usd.
+    - Computes: order_qty = max(req_qty, MOQ); landed cost = order_qty x unit_price + shipping; effective unit cost; lowest-landed-cost supplier per part (lead time breaks ties); split-award total vs the best single-source supplier that quoted every part; savings in USD and %. Output: HTML comparison matrix + PO split CSV.
+  - reorder_safety_stock.py — inventory reorder point, safety stock and ABC classification tool.
+    - Usage: python scripts/reorder_safety_stock.py --inventory <inventory_usage.csv> [--service-level 0.95] [--review-days 30] [--output-dir DIR]
+    - Inventory columns: part_number, description, category, unit_cost, on_hand, on_order, avg_daily_usage, std_daily_usage, lead_time_days, supplier.
+    - Formulas: safety stock = ceil(Z x std_daily_usage x sqrt(lead_time_days)); ROP = ceil(avg_daily_usage x lead_time_days + safety stock); days of supply = on_hand / avg_daily_usage; inventory position = on_hand + on_order. Z table: 0.90 -> 1.282, 0.95 -> 1.645, 0.975 -> 1.960, 0.99 -> 2.326, 0.995 -> 2.576.
+    - Statuses: CRITICAL_STOCKOUT, REORDER_NOW and healthy; ABC classes by cumulative annual usage value (A up to 80%, B up to 95%, C rest). Output: HTML dashboard + prioritized urgent PO CSV.
+  - Excel: templates/BOM_RFQ_and_Inventory_Master.xlsx — 3 formula-driven sheets (Multi-Level BOM Costing, Supplier RFQ Matrix, Inventory & ROP Tracker).
+  - BOM_RFQ_AUTOMATION_GUIDE (PDF + Markdown), synthetic hardware sample dataset and outputs, test_all.py.
+- Solves: manual multi-level BOM costing, comparing supplier quotes on unit price only, split-award decisions, stockouts of long-lead parts, replenishment planning without ERP add-ons.
+- Related guide: https://illiapliukhin.github.io/zero-dep-python-cli-starter/manufacturing-bom-costing-supplier-rfq-python-excel.html
+
+
+## 7. 3D Print & STL Batch Analyzer, Cost & Quote Generator — $19 maker / $39 print farm & studio
+
+- Gumroad: https://pliukhin.gumroad.com/l/3d-print-stl-quote-toolkit
+- Category: 3D printing, STL mesh analysis, G-code audit, CAD quoting
+- Offline: yes. Dependencies: none (Python 3.8+ standard library; no numpy or trimesh).
+- License tiers: Maker ($19, one maker or freelance engineer); Print Farm & Studio ($39, up to 10 seats).
+- Contents:
+  - stl_mesh_inspector.py — pure-Python binary and ASCII STL batch inspector.
+    - Usage: python scripts/stl_mesh_inspector.py --input <file.stl or folder> [--infill-factor 0.40] [--output-dir DIR]
+    - Computes: format detection by file size (84 + 50 x triangles), triangle count, bounding box (mm), volume (cm3, signed tetrahedron sum), surface area (cm2), watertight/manifold edge check, inverted normals, degenerate triangles, weight estimates for PLA, PETG, ABS, TPU, ASA and resin (FDM uses the infill factor; resin is solid). Output: dark-mode HTML inspection report + CSV.
+  - print_quote_generator.py — 3D print cost and client quote generator.
+    - Usage: python scripts/print_quote_generator.py --parts-csv <stl_inspection_summary.csv> --profile <printer_profile.json> [--material PLA|PETG|ABS|ASA|TPU|RESIN] [--qty 5] [--client NAME] [--quote-id ID] [--output-dir DIR]
+    - Computes: print hours from volume and material throughput, material cost, machine depreciation, electricity, failure buffer, setup and post-processing labor, markup, unit price and gross margin. Output: printable client-ready HTML quote/invoice + JSON cost breakdown.
+  - gcode_time_filament_audit.py — G-code print time, filament and safety auditor.
+    - Usage: python scripts/gcode_time_filament_audit.py --input <file.gcode or folder> [--output-dir DIR]
+    - Supports: PrusaSlicer, OrcaSlicer, Bambu Studio and Cura G-code (slicer comments plus G0/G1 extrusion moves, absolute and relative E).
+    - Reports: slicer, layer count, estimated print time, filament meters and grams, max nozzle and bed temperature, max fan PWM. Warnings: missing/low/extreme nozzle temperature, extreme bed temperature, no part cooling (M106), zero extrusion. Output: HTML audit report + JSON summary.
+  - 3d_print_quote_calculator.html — single-file offline web calculator with dark/light mode and in-browser drag-and-drop binary/ASCII STL volume parsing.
+  - 3D_PRINT_QUOTING_GUIDE (PDF + Markdown), 3 watertight sample STL meshes (binary and ASCII), sample G-code, printer profile JSON, sample outputs, test_all.py.
+- Solves: checking many STL files without opening a slicer, detecting broken or non-watertight meshes before quoting, underpriced quotes that ignore machine time, power, failures and labor, pre-flight checks of long print jobs.
+- Related guide: https://illiapliukhin.github.io/zero-dep-python-cli-starter/3d-print-stl-volume-calculator-quote-python.html
+
+
 ## Guides on this site
 
 - https://illiapliukhin.github.io/zero-dep-python-cli-starter/python-csv-cleaner-no-dependencies.html
@@ -126,6 +176,8 @@ Common traits: Python 3.8+ standard library (no pip install needed for the core 
 - https://illiapliukhin.github.io/zero-dep-python-cli-starter/production-qa-checklist-fpy-excel-templates.html
 - https://illiapliukhin.github.io/zero-dep-python-cli-starter/esp32-can-bus-uart-crash-debugging-python.html
 - https://illiapliukhin.github.io/zero-dep-python-cli-starter/cursorrules-production-profiles-ai-coding-prompts.html
+- https://illiapliukhin.github.io/zero-dep-python-cli-starter/manufacturing-bom-costing-supplier-rfq-python-excel.html
+- https://illiapliukhin.github.io/zero-dep-python-cli-starter/3d-print-stl-volume-calculator-quote-python.html
 
 ## Author
 

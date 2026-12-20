@@ -200,5 +200,109 @@
     ],
     "offline": true,
     "dependencies": []
+  },
+  {
+    "id": "bom-rfq-costing-suite",
+    "name": "Manufacturing BOM Costing, Supplier RFQ & Inventory Automation Suite",
+    "category": "Manufacturing / BOM costing / Procurement / Inventory",
+    "price_usd": {
+      "model": "tiered",
+      "min": 29,
+      "tiers": [
+        {
+          "name": "Individual",
+          "price": 29
+        },
+        {
+          "name": "Operations Team",
+          "price": 59
+        }
+      ]
+    },
+    "gumroad_url": "https://pliukhin.gumroad.com/l/bom-rfq-costing-suite",
+    "guide_url": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/manufacturing-bom-costing-supplier-rfq-python-excel.html",
+    "solves": [
+      "Roll up multi-level BOM costs with volume price breaks (qty 1/10/100/1000) and effective part quantities",
+      "Find Top-10 Pareto cost drivers, missing prices, below-MOQ quantities and long-lead-time parts",
+      "Compare 2+ supplier RFQ quotes on landed cost including MOQ and shipping",
+      "Pick the optimal split-award supplier per part and quantify savings vs the best single-source baseline",
+      "Calculate safety stock, reorder points (ROP), days of supply and ABC inventory classes and list urgent POs",
+      "Model BOM costing, RFQ comparison and inventory ROP in a formula-driven Excel workbook"
+    ],
+    "keywords": [
+      "bom costing",
+      "multi-level bom",
+      "bom cost rollup",
+      "price breaks",
+      "supplier rfq",
+      "rfq comparison",
+      "landed cost",
+      "split award",
+      "safety stock",
+      "reorder point",
+      "rop",
+      "abc analysis",
+      "inventory",
+      "procurement",
+      "excel",
+      "manufacturing"
+    ],
+    "cli": [
+      "python scripts/bom_cost_rollup.py --bom bom_multilevel.csv --prices supplier_price_breaks.csv [--batch-size 100] [--lead-time-threshold 28] [--output-dir DIR]",
+      "python scripts/rfq_quote_comparator.py --quotes rfq_supplier_a.csv rfq_supplier_b.csv rfq_supplier_c.csv [--output-dir DIR]",
+      "python scripts/reorder_safety_stock.py --inventory inventory_usage.csv [--service-level 0.95] [--review-days 30] [--output-dir DIR]"
+    ],
+    "offline": true,
+    "dependencies": []
+  },
+  {
+    "id": "3d-print-stl-quote-toolkit",
+    "name": "3D Print & STL Batch Analyzer, Cost & Quote Generator",
+    "category": "3D printing / STL / CAD / Quoting",
+    "price_usd": {
+      "model": "tiered",
+      "min": 19,
+      "tiers": [
+        {
+          "name": "Maker",
+          "price": 19
+        },
+        {
+          "name": "Print Farm & Studio",
+          "price": 39
+        }
+      ]
+    },
+    "gumroad_url": "https://pliukhin.gumroad.com/l/3d-print-stl-quote-toolkit",
+    "guide_url": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/3d-print-stl-volume-calculator-quote-python.html",
+    "solves": [
+      "Batch-inspect binary and ASCII STL files for triangle count, bounding box, volume and surface area",
+      "Check STL meshes for watertight/manifold edges, inverted normals and degenerate triangles",
+      "Estimate part weight for PLA, PETG, ABS, TPU, ASA and resin",
+      "Audit PrusaSlicer, OrcaSlicer, Bambu Studio and Cura G-code for layers, print time, filament and temperature or cooling warnings",
+      "Calculate 3D printing cost (material, machine depreciation, electricity, failure buffer, labor, markup) and generate client-ready quotes",
+      "Quote instantly in a single-file offline HTML calculator with drag-and-drop STL parsing"
+    ],
+    "keywords": [
+      "stl",
+      "stl volume calculator",
+      "stl inspector",
+      "3d printing",
+      "3d print cost",
+      "3d print quote",
+      "g-code audit",
+      "bounding box",
+      "watertight mesh",
+      "print farm",
+      "cad",
+      "python"
+    ],
+    "cli": [
+      "python scripts/stl_mesh_inspector.py --input <file.stl or folder> [--infill-factor 0.40] [--output-dir DIR]",
+      "python scripts/print_quote_generator.py --parts-csv stl_inspection_summary.csv --profile printer_profile.json [--material PETG] [--qty 5] [--client NAME] [--quote-id ID] [--output-dir DIR]",
+      "python scripts/gcode_time_filament_audit.py --input <file.gcode or folder> [--output-dir DIR]"
+    ],
+    "offline": true,
+    "dependencies": []
   }
 ]
