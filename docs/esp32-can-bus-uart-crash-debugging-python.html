@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESP32 CAN Bus &amp; UART Crash Debugging with Offline Python</title>
+<meta name="description" content="Decode ESP32 CAN bus logs from CSV or SocketCAN candump, analyze Guru Meditation, brownout and watchdog UART crashes, and size PCB traces with the IPC-2221 formula — offline with Python.">
+<link rel="canonical" href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/esp32-can-bus-uart-crash-debugging-python.html">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Illia Pliukhin">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Zero-Dep Python CLI Starter">
+<meta property="og:title" content="ESP32 CAN Bus &amp; UART Crash Debugging with Offline Python">
+<meta property="og:description" content="Decode ESP32 CAN bus logs from CSV or SocketCAN candump, analyze Guru Meditation, brownout and watchdog UART crashes, and size PCB traces with the IPC-2221 formula — offline with Python.">
+<meta property="og:url" content="https://illiapliukhin.github.io/zero-dep-python-cli-starter/esp32-can-bus-uart-crash-debugging-python.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ESP32 CAN Bus &amp; UART Crash Debugging with Offline Python">
+<meta name="twitter:description" content="Decode ESP32 CAN bus logs from CSV or SocketCAN candump, analyze Guru Meditation, brownout and watchdog UART crashes, and size PCB traces with the IPC-2221 formula — offline with Python.">
+<meta name="theme-color" content="#0b1020">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "ESP32 CAN Bus & UART Crash Debugging with Offline Python",
+  "description": "Decode ESP32 CAN bus logs from CSV or SocketCAN candump, analyze Guru Meditation, brownout and watchdog UART crashes, and size PCB traces with the IPC-2221 formula — offline with Python.",
+  "url": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/esp32-can-bus-uart-crash-debugging-python.html",
+  "mainEntityOfPage": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/esp32-can-bus-uart-crash-debugging-python.html",
+  "inLanguage": "en",
+  "dateModified": "2026-12-20",
+  "author": {
+    "@type": "Person",
+    "name": "Illia Pliukhin",
+    "url": "https://pliukhin.gumroad.com"
+  },
+  "about": [
+    "ESP32",
+    "CAN bus",
+    "SocketCAN candump",
+    "Guru Meditation",
+    "Brownout reset",
+    "IPC-2221",
+    "Python"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ESP32 CAN bus & UART crash debugging with Python",
+      "item": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/esp32-can-bus-uart-crash-debugging-python.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "ESP32 & Hardware Bench Debug Suite",
+  "description": "Offline bench toolkit: CAN bus log decoder (CSV and SocketCAN candump), ESP32 serial UART crash and telemetry profiler, PCB power budget and IPC-2221 trace width calculator, two ESP32 sketches, and an Excel bring-up workbook.",
+  "url": "https://pliukhin.gumroad.com/l/esp32-hardware-debug-suite",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "offers": {
+    "@type": "AggregateOffer",
+    "lowPrice": "19",
+    "highPrice": "39",
+    "priceCurrency": "USD",
+    "offerCount": 2,
+    "url": "https://pliukhin.gumroad.com/l/esp32-hardware-debug-suite"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Illia Pliukhin",
+    "url": "https://pliukhin.gumroad.com"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to debug ESP32 CAN bus and UART crash logs with Python",
+  "description": "Capture CAN and serial logs, decode frames and signals, find crashes and resets, and check the board power budget.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Capture the logs",
+      "text": "Record CAN traffic as CSV or with candump -L on Linux, and save the ESP32 serial console output to a log file."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Parse CAN frames",
+      "text": "Read each frame's timestamp, arbitration ID and payload from CSV or candump format, and flag SocketCAN error frames (IDs with the 0x20000000 error flag)."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Decode signals and check timing",
+      "text": "Extract signals by start byte, length, byte order, sign, scale and offset, then compare frame periods to detect stale nodes, jitter and out-of-range values."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Scan the UART log for crashes",
+      "text": "Count reset reasons and detect Guru Meditation panics, brownout resets, watchdog triggers and queue overflows; extract backtraces."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "Decode backtraces",
+      "text": "Pass the backtrace program counters and the matching firmware ELF to the toolchain addr2line to get functions, files and lines."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 6,
+      "name": "Check power rails and trace widths",
+      "text": "Total typical and peak current per rail, estimate LDO dissipation, and compute IPC-2221 trace widths for the peak current."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I decode a SocketCAN candump log?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Record with candump -L, which writes lines like (timestamp) can0 101#E80378012A00. Split each line into timestamp, interface, ID and hex payload, convert the payload to bytes, then extract each signal by start byte, length, byte order, sign, scale and offset."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does an ESP32 brownout reset mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The supply voltage dropped below the chip's brownout threshold, so the chip reset itself. The log usually shows \"Brownout detector was triggered\" followed by rst:0xf (BROWNOUT_RESET). Common causes are Wi-Fi transmit bursts, motors or relays sharing the rail, an undersized regulator, thin power traces, or a weak USB supply."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I read an ESP32 Guru Meditation backtrace?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Copy the program counter addresses from the Backtrace line and pass them with the matching firmware ELF to the toolchain decoder, for example xtensa-esp32-elf-addr2line -pfiaC -e build/firmware.elf followed by the addresses. It prints the function, file and line for each frame."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate PCB trace width with IPC-2221?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Compute the required cross-section A = (I / (k × ΔT^0.44))^(1/0.725), with k = 0.048 for external and 0.024 for internal layers, then divide A by the copper thickness (about 1.378 mil for 1 oz). Use the peak current and add margin."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap nav">
+<a class="brand" href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/">Zero-Dep Python CLI Starter</a>
+<nav aria-label="Main"><ul>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/">Home</a></li>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/python-csv-cleaner-no-dependencies.html">CSV Cleaner</a></li>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/bom-revision-diff-python-excel.html">BOM Diff</a></li>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/production-qa-checklist-fpy-excel-templates.html">QA &amp; FPY</a></li>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/esp32-can-bus-uart-crash-debugging-python.html">ESP32 Debug</a></li>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/cursorrules-production-profiles-ai-coding-prompts.html">.cursorrules</a></li>
+<li><a href="https://github.com/illiapliukhin/zero-dep-python-cli-starter" rel="noopener">GitHub</a></li>
+</ul></nav>
+</div></header>
+<main class="wrap">
+<p class="crumbs"><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/">Home</a> › ESP32 CAN bus &amp; UART crash debugging with Python</p>
+<article>
+<p class="eyebrow">Guide · ESP32 · CAN bus · Embedded debugging</p>
+<h1>ESP32 CAN bus &amp; UART crash debugging with offline Python</h1>
+<p class="lead">Most bench failures on an ESP32 board come down to three logs: the CAN traffic, the serial console output, and the power budget of the board itself. This guide shows how to read each one systematically, with small standard-library Python snippets you can run offline on a locked-down lab PC.</p>
+
+<h2>1. Decode CAN bus logs from CSV or SocketCAN candump</h2>
+<p>CAN captures arrive in different shapes. USB analyzers and ESP32 TWAI sniffers usually export CSV rows with a timestamp, ID, DLC and hex payload. On Linux, <code>candump -L</code> (from <code>can-utils</code>) writes a compact log where each line is <code>(timestamp) interface id#data</code>:</p>
+<pre><code>(1703061000.123456) can0 101#E80378012A00
+(1703061000.135856) can0 182#600988133C01
+(1703061000.275000) can0 20000004#0008000000000000</code></pre>
+<p>A zero-dependency parser that accepts both formats:</p>
+<pre><code>import csv, re
+
+CANDUMP = re.compile(r"\((\d+\.\d+)\)\s+(\S+)\s+([0-9A-Fa-f]+)#([0-9A-Fa-f]*)")
+
+def read_frames(path):
+    """Yield (timestamp_s, can_id, data_bytes) from CSV or candump -L logs."""
+    with open(path, encoding="utf-8", errors="replace") as f:
+        head = f.readline()
+        f.seek(0)
+        if "," in head and "can_id" in head.lower():
+            for r in csv.DictReader(f):
+                data = bytes.fromhex(r["data_hex"].replace(" ", ""))
+                yield float(r["timestamp_ms"]) / 1000.0, int(r["can_id"], 16), data
+        else:
+            for line in f:
+                m = CANDUMP.match(line.strip())
+                if m:
+                    yield float(m.group(1)), int(m.group(3), 16), bytes.fromhex(m.group(4))
+
+for ts, cid, data in read_frames("candump.log"):
+    print(f"{ts:.6f}  0x{cid:03X}  {data.hex(' ').upper()}")</code></pre>
+
+<h3>Decode signals from the payload</h3>
+<p>A signal is defined by its start byte, length, byte order, sign, scale and offset. The physical value is <code>raw * scale + offset</code>:</p>
+<pre><code>def decode_signal(data, start_byte, length, endian="little", signed=False, scale=1, offset=0):
+    raw = int.from_bytes(data[start_byte:start_byte + length], endian, signed=signed)
+    return raw * scale + offset
+
+frame = bytes.fromhex("E803 7801 2A00".replace(" ", ""))
+print(decode_signal(frame, 0, 2, signed=True))   # rpm
+print(decode_signal(frame, 2, 2, signed=True))   # e.g. current, raw units</code></pre>
+<p><code>E8 03</code> little-endian is <code>0x03E8</code> = 1000, so the motor reports 1000 RPM.</p>
+
+<h3>What to look for in a CAN log</h3>
+<ul>
+<li><strong>Error frames.</strong> In SocketCAN, error frames carry the <code>CAN_ERR_FLAG</code> (<code>0x20000000</code>), so IDs such as <code>0x20000004</code> or <code>0x20000008</code> are errors, not normal traffic. To capture them, bring the interface up with error reporting: <code>ip link set can0 type can bitrate 500000 berr-reporting on</code>, then <code>candump -L any,0:0,#FFFFFFFF &gt; candump.log</code>.</li>
+<li><strong>Bus-off and ACK errors.</strong> Repeated errors right after a node starts transmitting often point to a bitrate mismatch, missing 120 Ω termination at one end of the bus, swapped CAN_H/CAN_L, or no other node acknowledging.</li>
+<li><strong>Stale or silent nodes.</strong> If a periodic message (say every 50 ms) stops for longer than a few periods, the sending node crashed, reset, or lost the bus.</li>
+<li><strong>Timing jitter.</strong> Compare the gap between consecutive frames of the same ID with its expected period.</li>
+<li><strong>Out-of-range signals.</strong> A decoded RPM above the motor's rated maximum usually means a wrong endianness, scale or sign setting in your signal map, or a real fault.</li>
+</ul>
+<pre><code>from collections import defaultdict
+
+def timing_report(frames, expected_period_s):
+    last, gaps = {}, defaultdict(list)
+    for ts, cid, _ in frames:
+        if cid in last:
+            gaps[cid].append(ts - last[cid])
+        last[cid] = ts
+    for cid, g in sorted(gaps.items()):
+        worst = max(g)
+        flag = "  STALE GAP" if expected_period_s.get(cid) and worst &gt; 3 * expected_period_s[cid] else ""
+        print(f"0x{cid:03X}  frames={len(g)+1}  avg={sum(g)/len(g)*1000:.1f} ms  max gap={worst*1000:.1f} ms{flag}")</code></pre>
+
+<h2>2. Analyze ESP32 UART crash logs (Guru Meditation, brownout, watchdog)</h2>
+<p>The ESP32 ROM bootloader prints a reset reason on every boot, and the application prints panics over the same serial port. Capture the console to a file (for example with <code>idf.py monitor | tee esp32_uart.log</code>, PuTTY logging, or a serial terminal's log option) and scan it for the patterns below.</p>
+<table>
+<tr><th>Log line</th><th>Meaning</th><th>Typical first checks</th></tr>
+<tr><td><code>rst:0x1 (POWERON_RESET)</code></td><td>Normal power-on</td><td>Baseline; note the firmware version that follows</td></tr>
+<tr><td><code>Brownout detector was triggered</code> / <code>rst:0xf (BROWNOUT_RESET)</code></td><td>Supply voltage dipped below the brownout threshold</td><td>Wi-Fi TX bursts, motors or relays on the same rail, undersized LDO, thin power traces, weak USB cable</td></tr>
+<tr><td><code>Guru Meditation Error: Core 1 panic'ed (LoadProhibited)</code></td><td>Read from an invalid address (often a NULL or freed pointer)</td><td>Decode the backtrace; check pointer and buffer lifetimes</td></tr>
+<tr><td><code>Guru Meditation Error ... (StoreProhibited)</code></td><td>Write to an invalid address</td><td>Out-of-bounds writes, dangling pointers</td></tr>
+<tr><td><code>Guru Meditation Error ... (IntegerDivideByZero)</code></td><td>Division by zero</td><td>Unvalidated sensor or config values</td></tr>
+<tr><td><code>Task watchdog got triggered</code></td><td>A task did not yield or feed the watchdog in time</td><td>Long blocking loops, <code>delay()</code>-style waits, deadlocks on a mutex</td></tr>
+<tr><td><code>Interrupt wdt timeout</code></td><td>Interrupts disabled for too long</td><td>Long critical sections or heavy work in an ISR</td></tr>
+<tr><td><code>rst:0xc (SW_CPU_RESET)</code></td><td>Software reset, often after a panic handler</td><td>Look at the lines just before it for the panic</td></tr>
+</table>
+<p>A small profiler that counts resets and extracts backtraces:</p>
+<pre><code>import re
+from collections import Counter
+
+RESET = re.compile(r"rst:(0x[0-9a-fA-F]+)\s+\(([A-Z_]+)\)")
+PANIC = re.compile(r"Guru Meditation Error: Core\s+(\d) panic'ed \((\w+)\)")
+BACKTRACE = re.compile(r"Backtrace:\s*(.*)")
+
+resets, panics, traces, brownouts = Counter(), Counter(), [], 0
+with open("esp32_uart.log", encoding="utf-8", errors="replace") as f:
+    for line in f:
+        if m := RESET.search(line):
+            resets[m.group(2)] += 1
+        if m := PANIC.search(line):
+            panics[f"core {m.group(1)} {m.group(2)}"] += 1
+        if m := BACKTRACE.search(line):
+            traces.append(m.group(1).strip())
+        if "Brownout detector was triggered" in line:
+            brownouts += 1
+
+print("Resets:", dict(resets))
+print("Panics:", dict(panics))
+print("Brownout events:", brownouts)
+for t in traces:
+    pcs = [pair.split(":")[0] for pair in t.split()]
+    print("Backtrace PCs:", " ".join(pcs))</code></pre>
+<p>Turn the backtrace program counters into file and line numbers with the toolchain decoder and the exact ELF of the firmware that crashed:</p>
+<pre><code>xtensa-esp32-elf-addr2line -pfiaC -e build/firmware.elf 0x400d4a19 0x400d4aff 0x400d5120
+# ESP32-S3 / ESP32-C3: use the matching toolchain prefix (xtensa-esp32s3-elf- or riscv32-esp-elf-)
+# ESP-IDF also offers: idf.py monitor  (decodes panics live)</code></pre>
+
+<h3>Pull telemetry statistics out of the same log</h3>
+<p>If the firmware prints structured <code>KEY=VALUE</code> telemetry, the same capture gives you min/avg/max trends, for example a supply voltage that sags just before a brownout:</p>
+<pre><code>import re, statistics
+from collections import defaultdict
+
+KV = re.compile(r"\b([A-Z][A-Z0-9_]*)=(-?\d+(?:\.\d+)?)([A-Za-z]*)")
+series = defaultdict(list)
+with open("esp32_uart.log", encoding="utf-8", errors="replace") as f:
+    for line in f:
+        for name, value, unit in KV.findall(line):
+            series[name + unit].append(float(value))
+
+for name, vals in series.items():
+    sd = statistics.pstdev(vals) if len(vals) &gt; 1 else 0.0
+    print(f"{name:10} n={len(vals):4}  min={min(vals):.2f}  avg={statistics.mean(vals):.2f}  max={max(vals):.2f}  sd={sd:.2f}")</code></pre>
+
+<h2>3. Size PCB power rails and IPC-2221 trace widths</h2>
+<p>Brownouts are often a power-design problem. Start with a rail manifest: every load, its rail, the regulator feeding it, and typical and peak current.</p>
+<pre><code>rail_name,component,v_out,v_in,regulator_type,efficiency,typ_ma,peak_ma
+3V3_MCU,ESP32-S3-WROOM-1,3.3,5.0,LDO,0.66,140,420
+3V3_MCU,ESP32 Wi-Fi TX Burst,3.3,5.0,LDO,0.66,60,280</code></pre>
+
+<h3>LDO dissipation</h3>
+<p>A linear regulator burns <code>(V_in − V_out) × I</code> as heat. An AMS1117-3.3 fed from 5 V at a 420 mA peak dissipates <code>(5.0 − 3.3) × 0.42 ≈ 0.71 W</code>. In a SOT-223 package that is enough to get hot, so check the datasheet thermal resistance, add copper area, or switch to a buck converter.</p>
+
+<h3>IPC-2221 trace width</h3>
+<p>IPC-2221 relates current, allowed temperature rise and copper cross-section:</p>
+<pre><code>I = k · ΔT^0.44 · A^0.725      →      A = ( I / (k · ΔT^0.44) )^(1/0.725)
+
+k = 0.048 for external layers, 0.024 for internal layers
+A = cross-sectional area in square mils (1 mil = 0.0254 mm)
+ΔT = allowed temperature rise in °C
+trace width = A / copper thickness   (1 oz ≈ 1.378 mil, 2 oz ≈ 2.756 mil)</code></pre>
+<pre><code>def ipc2221_width_mil(current_a, temp_rise_c=10.0, external=True, copper_oz=1.0):
+    k = 0.048 if external else 0.024
+    area_mil2 = (current_a / (k * temp_rise_c ** 0.44)) ** (1 / 0.725)
+    thickness_mil = 1.378 * copper_oz
+    return area_mil2 / thickness_mil
+
+for amps in (0.42, 1.0, 2.0):
+    ext = ipc2221_width_mil(amps)
+    internal = ipc2221_width_mil(amps, external=False)
+    print(f"{amps:.2f} A  external 1oz: {ext:5.1f} mil ({ext*0.0254:.2f} mm)   internal 1oz: {internal:5.1f} mil")</code></pre>
+<pre><code>0.42 A  external 1oz:   3.6 mil (0.09 mm)   internal 1oz:   9.3 mil
+1.00 A  external 1oz:  11.8 mil (0.30 mm)   internal 1oz:  30.8 mil
+2.00 A  external 1oz:  30.8 mil (0.78 mm)   internal 1oz:  80.0 mil</code></pre>
+<p>Use the <strong>peak</strong> current of the rail, not the typical value, and treat the result as a minimum. IPC-2221 curves are based on older chart data; for high currents, vias in the path, or tight thermal limits, also check IPC-2152 and add margin.</p>
+
+<h2>Common pitfalls</h2>
+<ul>
+<li>Mixing up millisecond and second timestamps when comparing CSV captures with <code>candump</code> logs.</li>
+<li>Decoding 29-bit extended IDs as 11-bit IDs, or treating SocketCAN error-frame IDs as normal messages.</li>
+<li>Running <code>addr2line</code> against a rebuilt ELF that no longer matches the crashed firmware.</li>
+<li>Uploading proprietary board logs or firmware dumps to online decoders. Local scripts keep captures on your machine.</li>
+</ul>
+
+<div class="callout">
+<p><strong>Skip building it yourself:</strong> the <a href="https://pliukhin.gumroad.com/l/esp32-hardware-debug-suite" rel="noopener">ESP32 &amp; Hardware Bench Debug Suite</a> ($19 Personal / $39 Team) bundles three offline, zero-dependency Python analyzers: a <strong>CAN Bus Log Decoder</strong> (CSV and SocketCAN <code>candump</code> input, JSON signal maps, error-frame, stale-node, jitter and out-of-range checks, dark-mode HTML report + clean CSV), a <strong>Serial UART Crash &amp; Telemetry Profiler</strong> (boot/reset timeline, Guru Meditation, brownout, watchdog and queue-overflow detection, backtrace extraction, telemetry statistics as an HTML dashboard + JSON), and a <strong>PCB Power Budget &amp; IPC-2221 Calculator</strong> (per-rail typical/peak current, LDO/buck dissipation warnings, +25% PSU headroom, external/internal trace widths for 1 oz and 2 oz copper).</p>
+<p>It also includes two ready-to-flash ESP32 sketches (a TWAI CAN sniffer that streams CSV over USB serial, and a pin &amp; I2C bring-up tester), a formula-driven 3-sheet Excel bring-up workbook, a PDF field guide, sample captures and a verification script. Everything runs 100% offline on Windows, macOS and Linux.</p>
+<div class="btns"><a class="btn primary" href="https://pliukhin.gumroad.com/l/esp32-hardware-debug-suite" rel="noopener">View the ESP32 Debug Suite</a><a class="btn" href="https://pliukhin.gumroad.com/l/cursor-python-starter-kit" rel="noopener">Or start with the free Starter Kit</a></div>
+</div>
+
+<h2>FAQ</h2>
+<details><summary>How do I decode a SocketCAN candump log?</summary><p>Record with candump -L, which writes lines like (timestamp) can0 101#E80378012A00. Split each line into timestamp, interface, ID and hex payload, convert the payload to bytes, then extract each signal by start byte, length, byte order, sign, scale and offset.</p></details>
+<details><summary>What does an ESP32 brownout reset mean?</summary><p>The supply voltage dropped below the chip's brownout threshold, so the chip reset itself. The log usually shows "Brownout detector was triggered" followed by rst:0xf (BROWNOUT_RESET). Common causes are Wi-Fi transmit bursts, motors or relays sharing the rail, an undersized regulator, thin power traces, or a weak USB supply.</p></details>
+<details><summary>How do I read an ESP32 Guru Meditation backtrace?</summary><p>Copy the program counter addresses from the Backtrace line and pass them with the matching firmware ELF to the toolchain decoder, for example xtensa-esp32-elf-addr2line -pfiaC -e build/firmware.elf followed by the addresses. It prints the function, file and line for each frame.</p></details>
+<details><summary>How do I calculate PCB trace width with IPC-2221?</summary><p>Compute the required cross-section A = (I / (k × ΔT^0.44))^(1/0.725), with k = 0.048 for external and 0.024 for internal layers, then divide A by the copper thickness (about 1.378 mil for 1 oz). Use the peak current and add margin.</p></details>
+
+<h2>Related guides</h2>
+<ul>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/cursorrules-production-profiles-ai-coding-prompts.html">.cursorrules production profiles &amp; AI coding prompts</a></li>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/bom-revision-diff-python-excel.html">BOM revision diff in Python &amp; Excel</a></li>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/python-csv-cleaner-no-dependencies.html">Python CSV cleaner with no dependencies</a></li>
+</ul>
+</article>
+</main>
+<footer><div class="wrap">
+<p>Open-source CSV tools and automation guides by Illia Pliukhin · <a href="https://github.com/illiapliukhin/zero-dep-python-cli-starter" rel="noopener">GitHub repository (MIT)</a> · <a href="https://pliukhin.gumroad.com" rel="noopener">Gumroad store</a></p>
+<p><a href="https://pliukhin.gumroad.com/l/cursor-python-starter-kit" rel="noopener">Free Starter Kit</a> · <a href="https://pliukhin.gumroad.com/l/jnwhk" rel="noopener">Python Utilities Pack</a> · <a href="https://pliukhin.gumroad.com/l/production-qa-automation-toolkit" rel="noopener">Production &amp; QA Automation Toolkit</a> · <a href="https://pliukhin.gumroad.com/l/esp32-hardware-debug-suite" rel="noopener">ESP32 &amp; Hardware Bench Debug Suite</a> · <a href="https://pliukhin.gumroad.com/l/cursor-ai-solodev-os" rel="noopener">Cursor &amp; AI Solo-Dev OS</a></p>
+</div></footer>
+</body>
+</html>

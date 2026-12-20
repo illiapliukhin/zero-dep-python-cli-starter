@@ -112,6 +112,8 @@ Copy [`.cursorrules`](.cursorrules) into the root of any Cursor project. It tell
 - [Python CSV cleaner with no dependencies](https://illiapliukhin.github.io/zero-dep-python-cli-starter/python-csv-cleaner-no-dependencies.html)
 - [BOM revision diff in Python & Excel](https://illiapliukhin.github.io/zero-dep-python-cli-starter/bom-revision-diff-python-excel.html)
 - [Production QA checklist & FPY Excel templates](https://illiapliukhin.github.io/zero-dep-python-cli-starter/production-qa-checklist-fpy-excel-templates.html)
+- [ESP32 CAN bus & UART crash debugging with Python](https://illiapliukhin.github.io/zero-dep-python-cli-starter/esp32-can-bus-uart-crash-debugging-python.html)
+- [.cursorrules production profiles & AI coding prompts](https://illiapliukhin.github.io/zero-dep-python-cli-starter/cursorrules-production-profiles-ai-coding-prompts.html)
 
 ## More tools from the author
 
@@ -120,6 +122,8 @@ This repo is the open-source part of a small set of automation toolkits by **Ill
 - **Cursor & Python Automation Starter Kit — free ($0+):** 2 more zero-dependency CLI scripts (folder organizer with `--dry-run`/`--undo`, SHA-256 web/file change watcher), this `.cursorrules`, and a 15-prompt Cursor automation playbook (PDF). → [Get it free](https://pliukhin.gumroad.com/l/cursor-python-starter-kit)
 - **Python Utilities Pack — $9 personal / $15 commercial:** bulk file downloader with retries, smart file sorter, and website/API change monitor. → [View pack](https://pliukhin.gumroad.com/l/jnwhk)
 - **Production & QA Automation Toolkit — $29 individual / $49 team:** BOM revision diff & cost-delta HTML report, shop-floor QA checklist generator, test-log analyzer (FPY, defect Pareto, ≥2.5σ anomalies), and 3 formula-driven Excel trackers. → [View toolkit](https://pliukhin.gumroad.com/l/production-qa-automation-toolkit)
+- **ESP32 & Hardware Bench Debug Suite — $19 personal / $39 team:** offline Python CAN bus log decoder (CSV & SocketCAN `candump`), serial UART crash & telemetry profiler (Guru Meditation, brownout, watchdog, backtraces), PCB power budget & IPC-2221 trace width calculator, 2 ESP32 sketches, and an Excel bring-up workbook. → [View suite](https://pliukhin.gumroad.com/l/esp32-hardware-debug-suite)
+- **Cursor & AI Solo-Dev OS — $15 personal / $29 team:** 6 stack `.cursorrules` profiles (Python CLI, FastAPI, Next.js + TypeScript, ESP32/C++, data & Excel automation, security review), a one-command Python project scaffolder, and 50 production AI coding prompts (offline HTML Prompt Vault, PDF, Markdown). → [View OS](https://pliukhin.gumroad.com/l/cursor-ai-solodev-os)
 
 Launch code **`EARLYBIRD25`** gives 25% off paid products (first 20 uses).
 
