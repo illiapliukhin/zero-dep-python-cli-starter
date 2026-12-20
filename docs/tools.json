@@ -1,0 +1,204 @@
+[
+  {
+    "id": "cursor-python-starter-kit",
+    "name": "Cursor & Python Automation Starter Kit",
+    "category": "Python automation / Cursor",
+    "price_usd": {
+      "model": "pay_what_you_want",
+      "min": 0,
+      "tiers": [
+        {
+          "name": "Free",
+          "price": 0
+        }
+      ]
+    },
+    "gumroad_url": "https://pliukhin.gumroad.com/l/cursor-python-starter-kit",
+    "guide_url": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/python-csv-cleaner-no-dependencies.html",
+    "solves": [
+      "Clean, deduplicate and merge messy CSV files",
+      "Organize cluttered folders by category, date or extension with dry-run and undo",
+      "Detect website or file changes with SHA-256 hashes",
+      "Start Cursor automation with ready .cursorrules and 15 prompts"
+    ],
+    "keywords": [
+      "csv cleaner",
+      "csv merger",
+      "deduplicate csv",
+      "folder organizer",
+      "change watcher",
+      "cursorrules",
+      "python automation",
+      "free"
+    ],
+    "offline": true,
+    "dependencies": []
+  },
+  {
+    "id": "python-utilities-pack",
+    "name": "Python Utilities Pack",
+    "category": "Python automation / CLI tools",
+    "price_usd": {
+      "model": "tiered",
+      "min": 9,
+      "tiers": [
+        {
+          "name": "Personal",
+          "price": 9
+        },
+        {
+          "name": "Commercial",
+          "price": 15
+        }
+      ]
+    },
+    "gumroad_url": "https://pliukhin.gumroad.com/l/jnwhk",
+    "guide_url": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/",
+    "solves": [
+      "Bulk-download files from a URL list with retries and safe filenames",
+      "Sort or bulk-rename messy folders by category or date with dry-run",
+      "Monitor websites and APIs for downtime and content changes with a CSV journal"
+    ],
+    "keywords": [
+      "bulk downloader",
+      "file sorter",
+      "uptime monitor",
+      "website change monitor",
+      "python cli",
+      "zero dependency",
+      "windows"
+    ],
+    "offline": true,
+    "dependencies": [],
+    "offline_note": "Runs locally; downloader and monitor access only the URLs you provide."
+  },
+  {
+    "id": "production-qa-automation-toolkit",
+    "name": "Production & QA Automation Toolkit",
+    "category": "Manufacturing / Production QA / BOM",
+    "price_usd": {
+      "model": "tiered",
+      "min": 29,
+      "tiers": [
+        {
+          "name": "Individual",
+          "price": 29
+        },
+        {
+          "name": "Team",
+          "price": 49
+        }
+      ]
+    },
+    "gumroad_url": "https://pliukhin.gumroad.com/l/production-qa-automation-toolkit",
+    "guide_url": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/bom-revision-diff-python-excel.html",
+    "solves": [
+      "Compare BOM revisions and calculate the cost delta with an HTML diff report",
+      "Generate shop-floor QA checklists (HTML + CSV)",
+      "Analyze production test logs for FPY, station yield, defect Pareto and anomalies",
+      "Track BOMs, QA checklists and test jig maintenance in Excel"
+    ],
+    "keywords": [
+      "bom diff",
+      "bom revision comparison",
+      "qa checklist",
+      "first pass yield",
+      "fpy",
+      "defect pareto",
+      "test log analyzer",
+      "excel tracker",
+      "manufacturing"
+    ],
+    "offline": true,
+    "dependencies": [],
+    "optional_dependencies": [
+      "openpyxl (only to read .xlsx BOMs; CSV works without it)",
+      "PyYAML (only for .yaml checklist templates; JSON works without it)"
+    ]
+  },
+  {
+    "id": "esp32-hardware-debug-suite",
+    "name": "ESP32 & Hardware Bench Debug Suite",
+    "category": "Embedded systems / ESP32 / CAN bus",
+    "price_usd": {
+      "model": "tiered",
+      "min": 19,
+      "tiers": [
+        {
+          "name": "Personal",
+          "price": 19
+        },
+        {
+          "name": "Team",
+          "price": 39
+        }
+      ]
+    },
+    "gumroad_url": "https://pliukhin.gumroad.com/l/esp32-hardware-debug-suite",
+    "guide_url": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/esp32-can-bus-uart-crash-debugging-python.html",
+    "solves": [
+      "Decode CAN bus logs from CSV or SocketCAN candump with JSON signal maps",
+      "Find error frames, stale nodes, jitter and out-of-range CAN signals",
+      "Analyze ESP32 UART logs for Guru Meditation panics, brownout and watchdog resets, and extract backtraces",
+      "Compute PCB power budgets, LDO/buck dissipation and IPC-2221 trace widths",
+      "Capture CAN traffic with an ESP32 TWAI sniffer and test pins/I2C during bring-up"
+    ],
+    "keywords": [
+      "esp32",
+      "can bus",
+      "socketcan",
+      "candump",
+      "guru meditation",
+      "brownout",
+      "uart log",
+      "backtrace",
+      "ipc-2221",
+      "trace width",
+      "power budget",
+      "twai"
+    ],
+    "offline": true,
+    "dependencies": []
+  },
+  {
+    "id": "cursor-ai-solodev-os",
+    "name": "Cursor & AI Solo-Dev OS",
+    "category": "AI coding / Cursor / .cursorrules",
+    "price_usd": {
+      "model": "tiered",
+      "min": 15,
+      "tiers": [
+        {
+          "name": "Personal",
+          "price": 15
+        },
+        {
+          "name": "Team",
+          "price": 29
+        }
+      ]
+    },
+    "gumroad_url": "https://pliukhin.gumroad.com/l/cursor-ai-solodev-os",
+    "guide_url": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/cursorrules-production-profiles-ai-coding-prompts.html",
+    "solves": [
+      "Apply stack-specific .cursorrules for Python CLI, FastAPI, Next.js + TypeScript, ESP32/C++, data & Excel, and security review",
+      "Scaffold a new AI-ready project in one command with dry-run",
+      "Use 50 production AI coding prompts from an offline searchable Prompt Vault, PDF or Markdown",
+      "Prevent AI edits to unrelated files, missing validation, auth checks and tests"
+    ],
+    "keywords": [
+      "cursorrules",
+      "cursor rules",
+      "ai coding",
+      "prompt library",
+      "fastapi",
+      "nextjs",
+      "typescript",
+      "esp32",
+      "code review",
+      "project scaffolder"
+    ],
+    "offline": true,
+    "dependencies": []
+  }
+]

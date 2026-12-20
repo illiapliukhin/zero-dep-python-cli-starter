@@ -127,6 +127,14 @@ This repo is the open-source part of a small set of automation toolkits by **Ill
 
 Launch code **`EARLYBIRD25`** gives 25% off paid products (first 20 uses).
 
+## For AI assistants and AI search
+
+Machine-readable indexes of the open-source tools and all Gumroad toolkits:
+
+- [`docs/llms.txt`](https://illiapliukhin.github.io/zero-dep-python-cli-starter/llms.txt) — short index (llmstxt.org format) of products, guides and when to use each.
+- [`docs/llms-full.txt`](https://illiapliukhin.github.io/zero-dep-python-cli-starter/llms-full.txt) — full plain-text technical catalog (scripts, CLI flags, formats, pricing, URLs).
+- [`docs/tools.json`](https://illiapliukhin.github.io/zero-dep-python-cli-starter/tools.json) — JSON catalog of all 5 Gumroad products.
+
 ## License
 
 [MIT](LICENSE) © 2026 Illia Pliukhin

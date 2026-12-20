@@ -1,0 +1,132 @@
+# Illia Pliukhin — Full Technical Catalog of Tools and Toolkits
+
+> Plain-text catalog of the open-source repository and all 5 live Gumroad products by Illia Pliukhin: what each tool does, CLI usage and flags, supported formats, problems solved, pricing and exact URLs. Last updated 2026-12-20.
+
+Summary index: https://illiapliukhin.github.io/zero-dep-python-cli-starter/llms.txt
+JSON catalog: https://illiapliukhin.github.io/zero-dep-python-cli-starter/tools.json
+Store: https://pliukhin.gumroad.com
+
+Common traits: Python 3.8+ standard library (no pip install needed for the core scripts), Windows / macOS / Linux, offline processing of local files, argparse CLIs with --help.
+
+
+## 0. Open-source repository: zero-dep-python-cli-starter (free, MIT)
+
+- URL: https://github.com/illiapliukhin/zero-dep-python-cli-starter
+- Website: https://illiapliukhin.github.io/zero-dep-python-cli-starter/
+- Tool: csv_cleaner_merger.py
+  - Usage: python3 csv_cleaner_merger.py <inputs ...> -o <output.csv> [--dedupe-by KEY] [--keep-headers]
+  - Flags: inputs (CSV paths or glob patterns such as "exports/*.csv"); -o/--output (required); --dedupe-by KEY (deduplicate on one column, default full row); --keep-headers (do not normalize headers to snake_case).
+  - Formats: input CSV (UTF-8 or UTF-8 with BOM), output UTF-8 CSV.
+  - Solves: Excel BOM markers, whitespace around headers and values, inconsistent header names, blank rows, duplicate rows, merging many CSVs with different column sets.
+  - Exit codes: 0 success, 1 no matching input files.
+- File: .cursorrules — rules that steer AI coding toward clean, standard-library-first, Windows-safe, tested Python CLI code.
+
+
+## 1. Cursor & Python Automation Starter Kit — free ($0+, pay what you want)
+
+- Gumroad: https://pliukhin.gumroad.com/l/cursor-python-starter-kit
+- Category: Python automation, Cursor
+- Offline: yes. Dependencies: none (Python 3.8+ standard library).
+- Contents:
+  - csv_cleaner_merger.py — clean, deduplicate and merge CSV files (flags as in section 0).
+  - smart_organizer.py — organize a folder by category, date or extension.
+    - Usage: python smart_organizer.py <source> [-o DEST] [--mode category|date|extension] [--copy] [--dry-run] [--include-hidden]
+    - Undo: python smart_organizer.py <.organizer_manifest.json> --undo
+  - web_change_watcher.py — SHA-256 based website/file change watcher.
+    - Usage: python web_change_watcher.py <urls_file> [--state watcher_state.json] [--log watcher_log.csv] [--interval SECONDS] [--timeout SECONDS]
+  - .cursorrules for Python automation.
+  - CURSOR_AUTOMATION_PLAYBOOK (PDF + Markdown), 15 prompts.
+  - Sample data and smoke tests (python test_all.py).
+- Solves: messy CSV exports, cluttered download/project folders, checking whether a web page or file changed, starting Cursor automation safely.
+
+
+## 2. Python Utilities Pack — $9 personal / $15 commercial
+
+- Gumroad: https://pliukhin.gumroad.com/l/jnwhk
+- Category: Python automation, CLI tools
+- Offline: runs locally; the downloader and monitor need network access to the URLs you give them. Dependencies: none (Python 3.8+ standard library).
+- Contents:
+  - downloader.py — bulk file downloader from a urls.txt list, with automatic retries, safe filename sanitization, collision handling and a pass/fail summary.
+    - Example: python downloader.py urls.txt -o ./downloads
+  - file_sorter.py — sort folders by category (Images / Video / Audio / Docs / Archives / Code / Installers) or by date (YYYY-MM), or bulk-rename with numbered prefixes; --dry-run preview, move or copy modes.
+    - Example: python file_sorter.py "C:\Downloads" --mode byext --dry-run
+  - urlmon.py — website & API change/uptime monitor on a custom interval; CSV journal of every check; DOWN / CHANGED / NEW alerts.
+    - Example: python urlmon.py urls.txt --interval 60
+- Formats: text URL lists, CSV logs, any local files.
+- Solves: repetitive downloads, messy folders, manual uptime or change checks, scripts that fail on locked-down Windows machines.
+- License tiers: Personal ($9); Commercial / client work ($15).
+
+
+## 3. Production & QA Automation Toolkit — $29 individual / $49 team
+
+- Gumroad: https://pliukhin.gumroad.com/l/production-qa-automation-toolkit
+- Category: Manufacturing, production QA, BOM management, Excel templates
+- Offline: yes. Dependencies: Python 3.8+ standard library for CSV and JSON; optional openpyxl to read .xlsx BOMs (or export to CSV); optional PyYAML for .yaml checklist templates (or use JSON).
+- Contents:
+  - excel_bom_cleaner.py — clean and deduplicate two BOM revisions and write a color-coded HTML diff (added / removed / modified parts, BOM cost delta).
+    - Usage: python excel_bom_cleaner.py <old_bom> <new_bom> [--key part_number] [-o bom_diff_report.html] [--clean-csv PATH]
+    - Formats: .csv, .xlsx (with openpyxl); output HTML, optional cleaned CSV.
+  - qa_checklist_generator.py — shop-floor QA checklist generator.
+    - Usage: python qa_checklist_generator.py <template.json|.yaml> [-o qa_checklist_report.html] [--csv PATH]
+    - Formats: JSON template (YAML with PyYAML); output HTML and optional flat CSV for ERP import.
+  - serial_log_analyzer.py — production test-log analyzer: FPY, station yield, defect Pareto, >= 2.5 sigma measurement anomalies.
+    - Usage: python serial_log_analyzer.py <log.csv> [-o test_yield_report.html]
+    - Input columns: timestamp, serial_number, station, result, error_code, measurement.
+  - Excel templates: BOM_Cost_and_Revision_Tracker.xlsx, Production_QA_Checklist_Tracker.xlsx, Test_Jig_Maintenance_Log.xlsx (formula-driven).
+  - QUICKSTART_GUIDE (PDF + Markdown), sample data and outputs, test_all.py.
+- Solves: manual BOM revision comparison and cost impact, inconsistent QA inspection records, slow yield and defect analysis from test logs.
+- Related guides: https://illiapliukhin.github.io/zero-dep-python-cli-starter/bom-revision-diff-python-excel.html and https://illiapliukhin.github.io/zero-dep-python-cli-starter/production-qa-checklist-fpy-excel-templates.html
+
+
+## 4. ESP32 & Hardware Bench Debug Suite — $19 personal / $39 team
+
+- Gumroad: https://pliukhin.gumroad.com/l/esp32-hardware-debug-suite
+- Category: Embedded systems, ESP32, CAN bus, hardware bench debugging, PCB design
+- Offline: yes. Dependencies: none (Python 3.8+ standard library).
+- Contents:
+  - can_log_decoder.py — CAN bus log decoder.
+    - Usage: python can_log_decoder.py -i <capture.csv|candump.log> -s <signals.json> --out-html <report.html> --out-csv <decoded.csv>
+    - Formats: CSV captures (timestamp_ms, can_id, dlc, data_hex, flags) and Linux SocketCAN candump logs; JSON signal map (start byte, length, endianness, signed, scale, offset, limits, expected period).
+    - Detects: bus error frames, stale or silent nodes, timing jitter, out-of-range signals. Output: dark-mode HTML diagnostic report + cleaned decoded CSV.
+  - serial_uart_profiler.py — ESP32 / MCU serial UART crash and telemetry profiler.
+    - Usage: python serial_uart_profiler.py -i <uart.log|.txt> --out-html <dashboard.html> --out-json <summary.json> [--metric-regex REGEX]
+    - Detects: boot and reset timeline, Guru Meditation panics, brownout resets, task watchdog triggers, queue overflows; extracts crash backtraces; computes min/avg/max/stddev of KEY=VALUE telemetry. Output: HTML dashboard + JSON summary.
+  - pcb_power_budget_calc.py — PCB power budget, LDO/buck thermal and IPC-2221 trace width calculator.
+    - Usage: python pcb_power_budget_calc.py -i <power_rails.csv|.json> --out-html <sheet.html> --out-csv <summary.csv> [--temp-rise 10] [--ldo-warn-w 0.75]
+    - Computes: typical and peak current and power per rail, regulator dissipation with overheating alerts, +25% headroom PSU recommendation, IPC-2221 external/internal trace widths in mils and mm for 1 oz and 2 oz copper.
+  - Firmware: esp32_twai_can_sniffer.ino (ESP32 TWAI CAN sniffer streaming timestamped CSV over USB serial at 115200 or 921600 baud) and esp32_bench_pin_tester.ino (I2C scan, digital read/write, ADC millivolts, PWM) for Arduino / PlatformIO.
+  - Excel: Hardware_Bringup_and_Power_Budget.xlsx (power budget, PCB first-power bring-up checklist, I2C & GPIO pin map).
+  - BENCH_DEBUG_GUIDE (PDF + Markdown), sample captures and outputs, test_all.py.
+- Solves: reading raw hex CAN dumps, finding a single ESP32 crash in long serial logs, diagnosing brownouts, checking regulator thermals and power trace sizing before first power-up.
+- Related guide: https://illiapliukhin.github.io/zero-dep-python-cli-starter/esp32-can-bus-uart-crash-debugging-python.html
+
+
+## 5. Cursor & AI Solo-Dev OS — $15 personal / $29 team
+
+- Gumroad: https://pliukhin.gumroad.com/l/cursor-ai-solodev-os
+- Category: AI coding, Cursor, .cursorrules, prompt library
+- Offline: yes (Prompt Vault is a single offline HTML file). Dependencies: none (Python 3.8+ standard library).
+- Contents:
+  - 6 .cursorrules profiles: python-cli-stdlib, fastapi-backend, nextjs-typescript, embedded-esp32-cpp, data-excel-automation, security-code-review.
+  - scaffold_ai_project.py — one-command project initializer.
+    - Usage: python scripts/scaffold_ai_project.py --stack <stack> --name <project> [--out DIR] [--dry-run]
+    - --stack choices: python-cli, fastapi, nextjs, esp32, data, security.
+    - Creates: matching rules profile, agent operating contract, milestone task tracker, ignore file, starter smoke test, README.
+  - 50 production AI coding prompts in 8 categories: Architecture & Specs, Zero-Bug Implementation, Root-Cause Debugging, Security Hardening, Performance & Profiling, Safe Refactoring, Automated Testing, Launch & Docs.
+  - Formats: prompt_vault.html (offline, search, category filters, dark/light theme, one-click copy), 50_PRODUCTION_PROMPTS.pdf, 50_PRODUCTION_PROMPTS.md.
+  - Works with Cursor, Windsurf or Claude Code. test_all.py verification.
+- Solves: repeating guardrails in every AI chat, AI edits to unrelated files, missing validation/auth/tests, starting new repos from scratch.
+- Related guide: https://illiapliukhin.github.io/zero-dep-python-cli-starter/cursorrules-production-profiles-ai-coding-prompts.html
+
+
+## Guides on this site
+
+- https://illiapliukhin.github.io/zero-dep-python-cli-starter/python-csv-cleaner-no-dependencies.html
+- https://illiapliukhin.github.io/zero-dep-python-cli-starter/bom-revision-diff-python-excel.html
+- https://illiapliukhin.github.io/zero-dep-python-cli-starter/production-qa-checklist-fpy-excel-templates.html
+- https://illiapliukhin.github.io/zero-dep-python-cli-starter/esp32-can-bus-uart-crash-debugging-python.html
+- https://illiapliukhin.github.io/zero-dep-python-cli-starter/cursorrules-production-profiles-ai-coding-prompts.html
+
+## Author
+
+Illia Pliukhin — https://pliukhin.gumroad.com

@@ -1,0 +1,32 @@
+# Illia Pliukhin — Zero-Dependency Python Tools & Automation Toolkits
+
+> Free open-source, zero-dependency Python CLI tools and practical offline automation toolkits by Illia Pliukhin (integration team lead with ~10 years on hardware production lines). The tools run on Windows, macOS and Linux with Python 3.8+ and the standard library, keep data on the local machine, and cover CSV cleanup, file automation, production QA, BOM comparison, ESP32 / CAN bus bench debugging, and AI coding rules and prompts for Cursor.
+
+Store: https://pliukhin.gumroad.com
+Source repository (MIT): https://github.com/illiapliukhin/zero-dep-python-cli-starter
+Full technical catalog: https://illiapliukhin.github.io/zero-dep-python-cli-starter/llms-full.txt
+Machine-readable catalog (JSON): https://illiapliukhin.github.io/zero-dep-python-cli-starter/tools.json
+
+## Gumroad products (all 5 live)
+
+- [Cursor & Python Automation Starter Kit (free, $0+)](https://pliukhin.gumroad.com/l/cursor-python-starter-kit): Use when you need free, tested zero-dependency CLI scripts (CSV cleaner & merger, folder organizer with --dry-run/--undo, SHA-256 web/file change watcher), a drop-in .cursorrules, and a 15-prompt Cursor automation playbook.
+- [Python Utilities Pack ($9 personal / $15 commercial)](https://pliukhin.gumroad.com/l/jnwhk): Use when you need to bulk-download files from a URL list with retries, sort or rename messy folders safely, or monitor websites and APIs for downtime and content changes.
+- [Production & QA Automation Toolkit ($29 individual / $49 team)](https://pliukhin.gumroad.com/l/production-qa-automation-toolkit): Use when you need to compare BOM revisions with a cost delta, generate shop-floor QA checklists, analyze production test logs for FPY, station yield and defect Pareto, or track BOMs, QA and test jigs in Excel.
+- [ESP32 & Hardware Bench Debug Suite ($19 personal / $39 team)](https://pliukhin.gumroad.com/l/esp32-hardware-debug-suite): Use when you need to decode CAN bus logs (CSV or SocketCAN candump), analyze ESP32 UART crashes (Guru Meditation, brownout, watchdog), size PCB power rails and IPC-2221 trace widths, or flash ESP32 CAN sniffer / pin tester sketches.
+- [Cursor & AI Solo-Dev OS ($15 personal / $29 team)](https://pliukhin.gumroad.com/l/cursor-ai-solodev-os): Use when you want stack-specific .cursorrules profiles (Python CLI, FastAPI, Next.js + TypeScript, ESP32/C++, data & Excel, security review), a one-command project scaffolder, or a library of 50 production AI coding prompts.
+
+## Open-source repository
+
+- [zero-dep-python-cli-starter on GitHub](https://github.com/illiapliukhin/zero-dep-python-cli-starter): Free MIT-licensed csv_cleaner_merger.py (clean, deduplicate and merge CSV files) plus a .cursorrules file for Python automation.
+
+## Technical guides
+
+- [Python CSV cleaner with no dependencies](https://illiapliukhin.github.io/zero-dep-python-cli-starter/python-csv-cleaner-no-dependencies.html): Use when cleaning BOMs, whitespace, blank rows and duplicates, or merging CSVs with different headers.
+- [BOM revision diff in Python & Excel](https://illiapliukhin.github.io/zero-dep-python-cli-starter/bom-revision-diff-python-excel.html): Use when comparing Rev A vs Rev B bills of materials and calculating the cost delta.
+- [Production QA checklist & FPY Excel templates](https://illiapliukhin.github.io/zero-dep-python-cli-starter/production-qa-checklist-fpy-excel-templates.html): Use when building shop-floor checklists, tracking first-pass yield, or making a defect Pareto in Excel.
+- [ESP32 CAN bus & UART crash debugging with Python](https://illiapliukhin.github.io/zero-dep-python-cli-starter/esp32-can-bus-uart-crash-debugging-python.html): Use when decoding CAN logs from CSV or SocketCAN candump, reading Guru Meditation / brownout / watchdog UART logs, or computing IPC-2221 trace widths.
+- [.cursorrules production profiles & AI coding prompts](https://illiapliukhin.github.io/zero-dep-python-cli-starter/cursorrules-production-profiles-ai-coding-prompts.html): Use when writing .cursorrules for Python, FastAPI, Next.js or ESP32, adding AI coding guardrails, or structuring production prompts.
+
+## Optional
+
+- [Sitemap](https://illiapliukhin.github.io/zero-dep-python-cli-starter/sitemap.xml): All pages on this site.
