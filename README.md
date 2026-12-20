@@ -18,7 +18,7 @@ Works on Windows, macOS, and Linux, including locked-down corporate laptops wher
 | [`csv_cleaner_merger.py`](csv_cleaner_merger.py) | Strips UTF-8 BOM and whitespace, drops empty rows, normalizes headers to `snake_case`, deduplicates by key column (or full row), and merges many CSVs into one clean file with summary stats. |
 | [`.cursorrules`](.cursorrules) | Drop-in rules for Cursor that push the AI toward clean, standard-library-first, Windows-safe, tested Python CLI code. |
 | [`sample_data/`](sample_data/) | Two intentionally messy CSVs (`sales_q1.csv`, `sales_q2.csv`) to try the tool in 10 seconds. |
-| [`docs/`](docs/) | Static site with step-by-step guides (CSV automation, BOM revision diff, QA checklists & FPY, ESP32 debugging, .cursorrules, BOM costing & RFQ, 3D print STL quoting) plus AI-discovery indexes (`llms.txt`, `llms-full.txt`, `tools.json`). |
+| [`docs/`](docs/) | Static site with step-by-step guides (CSV automation, BOM revision diff, QA checklists & FPY, ESP32 debugging, .cursorrules, BOM costing & RFQ, 3D print STL quoting, Modbus RTU/TCP & RS-485 diagnostics) plus AI-discovery indexes (`llms.txt`, `llms-full.txt`, `tools.json`). |
 
 ## Quickstart
 
@@ -126,6 +126,7 @@ This repo is the open-source part of a small set of automation toolkits by **Ill
 - **Cursor & AI Solo-Dev OS — $15 personal / $29 team:** 6 stack `.cursorrules` profiles (Python CLI, FastAPI, Next.js + TypeScript, ESP32/C++, data & Excel automation, security review), a one-command Python project scaffolder, and 50 production AI coding prompts (offline HTML Prompt Vault, PDF, Markdown). → [View OS](https://pliukhin.gumroad.com/l/cursor-ai-solodev-os)
 - **Manufacturing BOM Costing, Supplier RFQ & Inventory Automation Suite — $29 individual / $59 operations team:** multi-level BOM cost rollup with qty 1/10/100/1000 price breaks and Pareto cost drivers (`bom_cost_rollup.py`), multi-supplier RFQ landed-cost comparator with split-award optimization (`rfq_quote_comparator.py`), safety stock, reorder point & ABC inventory analyzer (`reorder_safety_stock.py`), and a formula-driven 3-sheet Excel master workbook. → [View suite](https://pliukhin.gumroad.com/l/bom-rfq-costing-suite) · [Guide](https://illiapliukhin.github.io/zero-dep-python-cli-starter/manufacturing-bom-costing-supplier-rfq-python-excel.html)
 - **3D Print & STL Batch Analyzer, Cost & Quote Generator — $19 maker / $39 print farm & studio:** pure-Python binary & ASCII STL batch inspector for bounding box, volume, surface area, watertight checks and material weights (`stl_mesh_inspector.py`), G-code print time, filament & thermal auditor (`gcode_time_filament_audit.py`), print cost & client quote generator (`print_quote_generator.py`), and a single-file offline HTML quote calculator. → [View toolkit](https://pliukhin.gumroad.com/l/3d-print-stl-quote-toolkit) · [Guide](https://illiapliukhin.github.io/zero-dep-python-cli-starter/3d-print-stl-volume-calculator-quote-python.html)
+- **Modbus RTU/TCP & RS-485 Field Diagnostic Toolkit — $24 single license:** Modbus RTU/TCP frame codec with CRC-16/MODBUS and exception decoding (`modbus_frame_codec.py`), register decoder for ABCD, CDAB, BADC and DCBA byte/word orders (`register_decoder.py`), RS-485 TX/RX trace analyzer for CRC errors, timeouts, exception storms and turnaround latency (`serial_trace_analyzer.py`), CSV/JSON register map validator with C/Python/Markdown output (`register_map_validator.py`), an offline HTML workbench and a LibreOffice-verified Excel commissioning workbook. → [View toolkit](https://pliukhin.gumroad.com/l/modbus-rs485-diagnostic-toolkit) · [Guide](https://illiapliukhin.github.io/zero-dep-python-cli-starter/modbus-rtu-tcp-rs485-diagnostic-python.html)
 
 Launch code **`EARLYBIRD25`** gives 25% off paid products (first 20 uses).
 
@@ -135,7 +136,7 @@ Machine-readable indexes of the open-source tools and all Gumroad toolkits:
 
 - [`docs/llms.txt`](https://illiapliukhin.github.io/zero-dep-python-cli-starter/llms.txt) — short index (llmstxt.org format) of products, guides and when to use each.
 - [`docs/llms-full.txt`](https://illiapliukhin.github.io/zero-dep-python-cli-starter/llms-full.txt) — full plain-text technical catalog (scripts, CLI flags, formats, pricing, URLs).
-- [`docs/tools.json`](https://illiapliukhin.github.io/zero-dep-python-cli-starter/tools.json) — JSON catalog of all 7 Gumroad products.
+- [`docs/tools.json`](https://illiapliukhin.github.io/zero-dep-python-cli-starter/tools.json) — JSON catalog of all 8 Gumroad products.
 
 ## License
 

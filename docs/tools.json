@@ -304,5 +304,52 @@
     ],
     "offline": true,
     "dependencies": []
+  },
+  {
+    "id": "modbus-rs485-diagnostic-toolkit",
+    "name": "Modbus RTU/TCP & RS-485 Field Diagnostic Toolkit",
+    "category": "Industrial automation / Modbus / RS-485 / PLC commissioning",
+    "price_usd": {
+      "model": "single",
+      "min": 24,
+      "tiers": [
+        {
+          "name": "Single License",
+          "price": 24
+        }
+      ]
+    },
+    "gumroad_url": "https://pliukhin.gumroad.com/l/modbus-rs485-diagnostic-toolkit",
+    "guide_url": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/modbus-rtu-tcp-rs485-diagnostic-python.html",
+    "solves": [
+      "Build and parse Modbus RTU and TCP frames and verify CRC-16/MODBUS",
+      "Decode exception responses (Illegal Function, Illegal Data Address, Illegal Data Value, gateway errors)",
+      "Decode float32, int32 and 64-bit registers in ABCD, CDAB, BADC and DCBA byte/word orders",
+      "Analyze RS-485 TX/RX capture logs for CRC errors, framing errors, timeouts, exception storms and turnaround latency",
+      "Validate CSV/JSON register maps and generate C headers, Python maps and Markdown tables",
+      "Plan RS-485 buses: baud rate vs cable length, unit loads, termination and bias resistors"
+    ],
+    "keywords": [
+      "modbus",
+      "modbus rtu",
+      "modbus tcp",
+      "rs-485",
+      "crc-16",
+      "float32 endianness",
+      "word swap",
+      "register map",
+      "plc",
+      "commissioning",
+      "industrial automation",
+      "python"
+    ],
+    "cli": [
+      "python3 modbus_frame_codec.py crc16 01 03 00 00 00 0A",
+      "python3 register_decoder.py decode --type float32 --words 4148 0000",
+      "python3 serial_trace_analyzer.py sample_data/rs485_capture_vfd_pump.log",
+      "python3 register_map_validator.py sample_data/vfd_drive_registers.csv --emit-md vfd_map.md"
+    ],
+    "offline": true,
+    "dependencies": []
   }
 ]

@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modbus RTU/TCP &amp; RS-485 Diagnostics: CRC-16, Float Endianness &amp; Trace Analysis in Python</title>
+<meta name="description" content="Build and verify Modbus RTU/TCP frames with CRC-16/MODBUS, decode float32 and int32 registers in ABCD, CDAB, BADC and DCBA order, analyze RS-485 capture logs for CRC errors, timeouts and exception storms, and validate register maps — offline with Python.">
+<link rel="canonical" href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/modbus-rtu-tcp-rs485-diagnostic-python.html">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Illia Pliukhin">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Zero-Dep Python CLI Starter">
+<meta property="og:title" content="Modbus RTU/TCP &amp; RS-485 Diagnostics: CRC-16, Float Endianness &amp; Trace Analysis in Python">
+<meta property="og:description" content="Build and verify Modbus RTU/TCP frames with CRC-16/MODBUS, decode float32 and int32 registers in ABCD, CDAB, BADC and DCBA order, analyze RS-485 capture logs for CRC errors, timeouts and exception storms, and validate register maps — offline with Python.">
+<meta property="og:url" content="https://illiapliukhin.github.io/zero-dep-python-cli-starter/modbus-rtu-tcp-rs485-diagnostic-python.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Modbus RTU/TCP &amp; RS-485 Diagnostics: CRC-16, Float Endianness &amp; Trace Analysis in Python">
+<meta name="twitter:description" content="Build and verify Modbus RTU/TCP frames with CRC-16/MODBUS, decode float32 and int32 registers in ABCD, CDAB, BADC and DCBA order, analyze RS-485 capture logs for CRC errors, timeouts and exception storms, and validate register maps — offline with Python.">
+<meta name="theme-color" content="#0b1020">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Modbus RTU/TCP & RS-485 Diagnostics: CRC-16, Float Endianness & Trace Analysis in Python",
+  "description": "Build and verify Modbus RTU/TCP frames with CRC-16/MODBUS, decode float32 and int32 registers in ABCD, CDAB, BADC and DCBA order, analyze RS-485 capture logs for CRC errors, timeouts and exception storms, and validate register maps — offline with Python.",
+  "url": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/modbus-rtu-tcp-rs485-diagnostic-python.html",
+  "mainEntityOfPage": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/modbus-rtu-tcp-rs485-diagnostic-python.html",
+  "inLanguage": "en",
+  "dateModified": "2026-12-20",
+  "author": {
+    "@type": "Person",
+    "name": "Illia Pliukhin",
+    "url": "https://pliukhin.gumroad.com"
+  },
+  "about": [
+    "Modbus RTU",
+    "Modbus TCP",
+    "RS-485",
+    "CRC-16/MODBUS",
+    "IEEE-754 float32",
+    "Byte order and word swap",
+    "Modbus register map",
+    "Python"
+  ]
+}
+<\/script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Modbus RTU/TCP & RS-485 diagnostics with Python",
+      "item": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/modbus-rtu-tcp-rs485-diagnostic-python.html"
+    }
+  ]
+}
+<\/script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Modbus RTU/TCP & RS-485 Field Diagnostic Toolkit",
+  "description": "Offline field toolkit: Modbus RTU/TCP frame codec with CRC-16/MODBUS and exception decoding, register decoder for all four byte/word orders (ABCD, CDAB, BADC, DCBA), RS-485 TX/RX trace analyzer for CRC errors, timeouts, exception storms and turnaround latency, CSV/JSON register map validator with C header, Python and Markdown generation, an offline HTML workbench, and a LibreOffice-verified Excel commissioning workbook.",
+  "url": "https://pliukhin.gumroad.com/l/modbus-rs485-diagnostic-toolkit",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "offers": {
+    "@type": "Offer",
+    "price": "24",
+    "priceCurrency": "USD",
+    "url": "https://pliukhin.gumroad.com/l/modbus-rs485-diagnostic-toolkit",
+    "availability": "https://schema.org/InStock"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Illia Pliukhin",
+    "url": "https://pliukhin.gumroad.com"
+  }
+}
+<\/script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to diagnose Modbus RTU/TCP and RS-485 problems with Python",
+  "description": "Verify frames and CRC, decode register values in the right byte order, analyze capture logs, and validate the register map.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Verify the frame and its CRC",
+      "text": "Split the RTU frame into slave ID, function code, data and the two CRC bytes, recompute CRC-16/MODBUS (polynomial 0xA001, initial value 0xFFFF) and compare it with the received CRC, low byte first. For Modbus TCP, check the MBAP length field instead."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Decode 32-bit register values in all four orders",
+      "text": "Combine the two register words as ABCD, CDAB, BADC or DCBA and interpret the bytes as int32, uint32 or IEEE-754 float32, then apply scale and offset."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Analyze the RS-485 capture",
+      "text": "Pair each TX request with the next RX response from the same slave, flag CRC errors, framing errors, timeouts and repeated exception responses, and compute turnaround latency statistics per slave."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Validate the register map",
+      "text": "Check CSV or JSON register maps for overlapping ranges, duplicate names, invalid function codes or data types and out-of-range addresses, then generate C headers, Python maps or Markdown tables."
+    }
+  ]
+}
+<\/script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I calculate CRC-16/MODBUS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Start with 0xFFFF. For each byte, XOR it into the low byte of the CRC, then repeat eight times: if the lowest bit is 1, shift right and XOR with 0xA001, otherwise just shift right. The standard test input 01 03 00 00 00 0A gives 0xCDC5, which is sent low byte first as C5 CD."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my float32 Modbus register show a tiny value like 2.3e-41?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The two 16-bit registers that make up the 32-bit float are almost always being combined in the wrong word order. Registers 4148 0000 read as 12.5 in ABCD order but as 2.34e-41 in CDAB order. Decode the raw words in all four orders (ABCD, CDAB, BADC, DCBA) and compare with the value on the device display."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between Modbus RTU and Modbus TCP frames?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Modbus RTU runs over serial lines such as RS-485 and ends with a 2-byte CRC-16 sent low byte first. Modbus TCP runs over TCP port 502 and starts with a 7-byte MBAP header (transaction ID, protocol ID 0, length, unit ID); it has no CRC because TCP already checks integrity."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does Modbus exception 0x02 Illegal Data Address mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The slave understood the request but the requested address range does not exist on that device. Common causes are off-by-one addressing (0-based protocol address vs 1-based or 4xxxx Modicon notation) or a multi-register read that runs past the end of the register map."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I find out which RS-485 slave is causing timeouts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Capture timestamped TX/RX traffic, pair each request with its response per slave ID, and count timeouts, CRC errors and exceptions per slave. Compare per-slave turnaround latency (p50, p95, max) and set the master timeout to at least three times the normal p95."
+      }
+    }
+  ]
+}
+<\/script>
+</head>
+<body>
+<header class="top"><div class="wrap nav">
+<a class="brand" href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/">Zero-Dep Python CLI Starter</a>
+<nav aria-label="Main"><ul>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/">Home</a></li>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/python-csv-cleaner-no-dependencies.html">CSV Cleaner</a></li>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/bom-revision-diff-python-excel.html">BOM Diff</a></li>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/production-qa-checklist-fpy-excel-templates.html">QA &amp; FPY</a></li>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/esp32-can-bus-uart-crash-debugging-python.html">ESP32 Debug</a></li>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/cursorrules-production-profiles-ai-coding-prompts.html">.cursorrules</a></li>
+<li><a href="https://github.com/illiapliukhin/zero-dep-python-cli-starter" rel="noopener">GitHub</a></li>
+</ul></nav>
+</div></header>
+<main class="wrap">
+<p class="crumbs"><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/">Home</a> › Modbus RTU/TCP &amp; RS-485 diagnostics with Python</p>
+<article>
+<p class="eyebrow">Guide · Modbus RTU/TCP · RS-485 · Industrial automation</p>
+<h1>Modbus RTU/TCP &amp; RS-485 diagnostics with offline Python</h1>
+<p class="lead">A Modbus slave that times out, a float32 register that reads 2.3e-41, or a CRC error that shows up only when the drive starts: most field faults on RS-485 and Modbus TCP networks can be pinned down by looking at the raw frames. This guide shows how to build and verify Modbus frames with CRC-16/MODBUS, decode 32-bit registers in all four byte/word orders, analyze timestamped RS-485 TX/RX captures, and validate register maps — with small standard-library Python snippets you can run offline on a locked-down commissioning laptop.</p>
+<div class="btns"><a class="btn primary" href="https://pliukhin.gumroad.com/l/modbus-rs485-diagnostic-toolkit" rel="noopener">Get the Modbus RTU/TCP &amp; RS-485 Field Diagnostic Toolkit — $24</a><a class="btn" href="#toolkit">What's inside</a></div>
+
+<h2>1. Modbus RTU and TCP frame encoding &amp; CRC-16/MODBUS verification</h2>
+<p>A <strong>Modbus RTU</strong> frame on a serial line such as RS-485 is <code>[slave ID][function code][data][CRC low][CRC high]</code>. A request to read 10 holding registers (FC03) from slave 1, starting at address 0, looks like this:</p>
+<pre><code>01 03 00 00 00 0A C5 CD
+│  │  └─┬─┘ └─┬─┘ └─┬─┘
+│  │    │     │     └─ CRC-16/MODBUS, low byte first (0xCDC5)
+│  │    │     └─ quantity: 10 registers (0x000A)
+│  │    └─ start address: 0 (0x0000)
+│  └─ function code 03: Read Holding Registers
+└─ slave ID 1</code></pre>
+<p><strong>Modbus TCP</strong> carries the same function code and data, but drops the CRC (TCP already checks integrity) and adds a 7-byte <strong>MBAP header</strong>: transaction ID (2 bytes), protocol ID (2 bytes, always 0), length (2 bytes, counting the unit ID plus the PDU) and unit ID (1 byte):</p>
+<pre><code>00 01 00 00 00 06 01 03 00 00 00 0A
+└─┬─┘ └─┬─┘ └─┬─┘ │
+  │     │     │   └─ unit ID 1
+  │     │     └─ length: 6 bytes follow
+  │     └─ protocol ID: 0 = Modbus
+  └─ transaction ID: 1</code></pre>
+
+<h3>Compute CRC-16/MODBUS</h3>
+<p>CRC-16/MODBUS uses the reflected polynomial <code>0xA001</code> (reflected <code>0x8005</code>), starts at <code>0xFFFF</code>, and is appended to the frame <strong>low byte first</strong>:</p>
+<pre><code>def crc16_modbus(data: bytes) -&gt; int:
+    crc = 0xFFFF
+    for byte in data:
+        crc ^= byte
+        for _ in range(8):
+            if crc &amp; 1:
+                crc = (crc &gt;&gt; 1) ^ 0xA001
+            else:
+                crc &gt;&gt;= 1
+    return crc
+
+pdu = bytes.fromhex("01 03 00 00 00 0A")
+crc = crc16_modbus(pdu)
+print(f"CRC-16 : 0x{crc:04X}")                                   # 0xCDC5
+print("Wire   :", crc.to_bytes(2, "little").hex(" ").upper())     # C5 CD
+print("Frame  :", (pdu + crc.to_bytes(2, "little")).hex(" ").upper())
+# 01 03 00 00 00 0A C5 CD</code></pre>
+<p>To verify a captured frame, recompute the CRC over everything except the last two bytes and compare. A single flipped bit fails the check:</p>
+<pre><code>def check_rtu(frame: bytes):
+    body, received = frame[:-2], frame[-2:]
+    expected = crc16_modbus(body).to_bytes(2, "little")
+    return received == expected, received.hex(" ").upper(), expected.hex(" ").upper()
+
+print(check_rtu(bytes.fromhex("01 03 00 00 00 0A C5 CD")))  # (True,  'C5 CD', 'C5 CD')
+print(check_rtu(bytes.fromhex("01 03 00 00 00 0A C5 32")))  # (False, 'C5 32', 'C5 CD')</code></pre>
+
+<h3>Common function codes</h3>
+<table>
+<tr><th>FC</th><th>Name</th><th>Request data</th><th>Normal response</th></tr>
+<tr><td><code>01</code> / <code>02</code></td><td>Read Coils / Read Discrete Inputs</td><td>Start address, quantity</td><td>Byte count + packed bits (LSB = first coil)</td></tr>
+<tr><td><code>03</code> / <code>04</code></td><td>Read Holding / Input Registers</td><td>Start address, quantity (max 125)</td><td>Byte count + 2 bytes per register, big-endian</td></tr>
+<tr><td><code>05</code></td><td>Write Single Coil</td><td>Address, <code>FF 00</code> (ON) or <code>00 00</code> (OFF)</td><td>Echo of the request</td></tr>
+<tr><td><code>06</code></td><td>Write Single Register</td><td>Address, value</td><td>Echo of the request</td></tr>
+<tr><td><code>15</code> (<code>0x0F</code>)</td><td>Write Multiple Coils</td><td>Address, quantity, byte count, packed bits</td><td>Address + quantity</td></tr>
+<tr><td><code>16</code> (<code>0x10</code>)</td><td>Write Multiple Registers</td><td>Address, quantity, byte count, values</td><td>Address + quantity</td></tr>
+</table>
+
+<h3>Exception responses</h3>
+<p>When a slave cannot serve a request, it replies with the function code OR <code>0x80</code> followed by an exception code. For example, <code>01 83 02 C0 F1</code> is slave 1 answering FC03 (<code>03 | 0x80 = 83</code>) with exception <code>0x02</code>:</p>
+<table>
+<tr><th>Code</th><th>Name</th><th>Typical cause</th></tr>
+<tr><td><code>0x01</code></td><td>Illegal Function</td><td>The device does not support that function code; try FC03 vs FC04 (holding vs input registers)</td></tr>
+<tr><td><code>0x02</code></td><td>Illegal Data Address</td><td>Off-by-one addressing (0-based protocol address vs 1-based or 4xxxx Modicon address), or a multi-register read crossing the end of the map</td></tr>
+<tr><td><code>0x03</code></td><td>Illegal Data Value</td><td>Quantity above the limit (125 registers / 2000 coils) or an out-of-range write value</td></tr>
+<tr><td><code>0x04</code></td><td>Slave Device Failure</td><td>Unrecoverable error inside the slave while handling the request</td></tr>
+<tr><td><code>0x06</code></td><td>Slave Device Busy</td><td>Slave is busy with a long-running command; retry later</td></tr>
+<tr><td><code>0x0A</code> / <code>0x0B</code></td><td>Gateway Path Unavailable / Gateway Target Device Failed to Respond</td><td>A Modbus TCP-to-serial gateway could not reach the downstream serial device</td></tr>
+</table>
+
+<h2>2. Decode IEEE-754 float32 and int32 across ABCD, CDAB, BADC and DCBA</h2>
+<p>Modbus registers are 16-bit, so a 32-bit value (float32, int32, uint32) spans two consecutive registers. The standard does not define which register or byte comes first, so vendors use four conventions. Naming the four bytes A B C D, where A is the most significant byte:</p>
+<table>
+<tr><th>Order</th><th>Byte sequence</th><th>Also called</th><th>Bytes for <code>4148 0000</code></th><th>float32</th><th>int32</th></tr>
+<tr><td><strong>ABCD</strong></td><td>A B C D</td><td>Big-endian</td><td><code>41 48 00 00</code></td><td>12.5</td><td>1,095,237,632</td></tr>
+<tr><td><strong>CDAB</strong></td><td>C D A B</td><td>Word-swapped (low word first)</td><td><code>00 00 41 48</code></td><td>2.34185e-41</td><td>16,712</td></tr>
+<tr><td><strong>BADC</strong></td><td>B A D C</td><td>Byte-swapped inside each word</td><td><code>48 41 00 00</code></td><td>197,632</td><td>1,212,219,392</td></tr>
+<tr><td><strong>DCBA</strong></td><td>D C B A</td><td>Little-endian</td><td><code>00 00 48 41</code></td><td>2.59198e-41</td><td>18,497</td></tr>
+</table>
+<p>The classic symptom of a word-order mistake is a plausible value such as 12.5 turning into a denormal number around <code>1e-41</code>. A zero-dependency decoder that prints all four interpretations side by side:</p>
+<pre><code>import struct
+
+def reorder32(b: bytes, order: str) -&gt; bytes:
+    a, bb, c, d = b
+    return {"ABCD": bytes([a, bb, c, d]),
+            "CDAB": bytes([c, d, a, bb]),
+            "BADC": bytes([bb, a, d, c]),
+            "DCBA": bytes([d, c, bb, a])}[order]
+
+def decode32(words, kind="float32"):
+    """words: two 16-bit register values, first register first."""
+    raw = b"".join(w.to_bytes(2, "big") for w in words)
+    fmt = {"float32": "&gt;f", "int32": "&gt;i", "uint32": "&gt;I"}[kind]
+    return {o: struct.unpack(fmt, reorder32(raw, o))[0] for o in ("ABCD", "CDAB", "BADC", "DCBA")}
+
+for order, value in decode32([0x4148, 0x0000]).items():
+    print(f"{order}: {value:.6g}")</code></pre>
+<pre><code>ABCD: 12.5
+CDAB: 2.34185e-41
+BADC: 197632
+DCBA: 2.59198e-41</code></pre>
+<p>Once you know the order, apply the scale and offset from the register map (<code>engineering = raw × scale + offset</code>). For 16-bit values, also check signedness: register <code>FFF6</code> is 65,526 as uint16 but −10 as int16, so a temperature scaled by 0.1 becomes −1.0 °C rather than 6,552.6 °C. For 64-bit values the same naming extends over four registers (CDAB gives GHEFCDAB, BADC gives BADCFEHG, DCBA gives HGFEDCBA).</p>
+<p>To find the right order in the field: read the raw words, decode them in all four orders, and pick the one that matches the value on the device's own display.</p>
+
+<h2>3. Analyze RS-485 TX/RX capture logs: CRC errors, timeouts, exception storms and turnaround latency</h2>
+<p>A serial sniffer or a logging terminal can save RS-485 traffic as one frame per line with a timestamp and direction. A capture from a VFD pump station (master polling slave 1, a pump VFD, and slave 3, a pressure transmitter) looks like this:</p>
+<pre><code>2026-12-20T09:15:00.492 DIR=TX 01 03 02 00 00 02 C5 B3   # read vendor register 0x0200
+2026-12-20T09:15:00.514 DIR=RX 01 83 02 C0 F1           # EXCEPTION 0x02 Illegal Data Address
+...
+2026-12-20T09:15:00.574 DIR=TX 01 03 00 00 00 06 C5 C8
+2026-12-20T09:15:00.590 DIR=RX 01 03 0C 00 01 03 7E 00 7E 0F A1 16 12 00 00 C8 D8   # CRC ERROR
+...
+2026-12-20T09:15:01.083 DIR=TX 03 04 00 00 00 02 70 29  # slave 3 never answers (timeout)
+2026-12-20T09:15:01.393 DIR=TX 01 03 00 00 00 06 C5 C8</code></pre>
+<p>The analysis steps are the same for any capture:</p>
+<ul>
+<li><strong>Pair requests and responses.</strong> A <code>TX</code> frame is a request; the next <code>RX</code> frame from the same slave ID is its response.</li>
+<li><strong>CRC corruption.</strong> The received CRC differs from the computed CRC-16. Clusters of CRC errors usually point to electrical noise (VFD motor cables running parallel to the bus, unshielded cable, shield grounded at both ends), stubs or star wiring, or missing termination causing reflections.</li>
+<li><strong>Timeouts.</strong> A request whose slave is polled again before answering, or that gets no answer before the end of the capture. Check slave ID, baud rate, parity and stop bits, A/B polarity, termination and slave power.</li>
+<li><strong>Exception storms.</strong> Several consecutive exception responses from the same slave, which usually means the master keeps asking for an address or function the device rejects.</li>
+<li><strong>Framing errors.</strong> Frames shorter than 4 bytes, or a byte count that does not match the payload.</li>
+<li><strong>Turnaround latency.</strong> Time from the request TX timestamp to the matching valid response RX timestamp. Track min, p50, p95 and max overall and per slave; slow outliers often precede timeouts.</li>
+</ul>
+<pre><code>import re
+from datetime import datetime
+from collections import defaultdict
+
+LINE = re.compile(r"^(\S+)\s+DIR=(TX|RX)\s+([0-9A-Fa-f ]+)")
+
+def parse_log(path):
+    with open(path, encoding="utf-8", errors="replace") as f:
+        for no, line in enumerate(f, 1):
+            m = LINE.match(line.split("#")[0].strip())
+            if m:
+                ts = datetime.fromisoformat(m.group(1)).timestamp()
+                yield no, ts, m.group(2), bytes.fromhex(m.group(3).replace(" ", ""))
+
+pending, latency, issues = {}, defaultdict(list), []
+for no, ts, direction, frame in parse_log("rs485_capture.log"):
+    slave = frame[0]
+    if direction == "TX":
+        if slave in pending:
+            issues.append((pending[slave][2], "timeout", f"slave {slave} did not answer"))
+        pending[slave] = (ts, frame[1], no)
+        continue
+    crc_ok = frame[-2:] == crc16_modbus(frame[:-2]).to_bytes(2, "little")
+    if not crc_ok:
+        issues.append((no, "crc_error", f"slave {slave} response failed CRC"))
+    req = pending.pop(slave, None)
+    if req is None:
+        issues.append((no, "unmatched", f"response from slave {slave} without a request"))
+        continue
+    if crc_ok:
+        latency[slave].append((ts - req[0]) * 1000)
+        if frame[1] &amp; 0x80:
+            issues.append((no, "exception", f"slave {slave} exception 0x{frame[2]:02X} for FC{frame[1] &amp; 0x7F:02X}"))
+
+for slave, (ts, fc, no) in pending.items():
+    issues.append((no, "timeout", f"slave {slave} did not answer"))
+
+for no, kind, text in sorted(issues):
+    print(f"line {no:3}  [{kind:9}] {text}")
+for slave, lat in sorted(latency.items()):
+    lat.sort()
+    p95 = lat[min(len(lat) - 1, int(round(0.95 * (len(lat) - 1))))]
+    print(f"slave {slave}: n={len(lat)}  min={lat[0]:.1f} ms  p50={lat[len(lat)//2]:.1f} ms  p95={p95:.1f} ms  max={lat[-1]:.1f} ms")</code></pre>
+<p>This simplified script assumes each frame is logged on its own line. Set the master timeout with margin: a common rule of thumb is at least 3× the normal p95 turnaround of the slowest slave.</p>
+
+<h3>RS-485 wiring checks when the log points to the physical layer</h3>
+<ul>
+<li><strong>Termination.</strong> With power off, measure across A and B: about 60 Ω means both 120 Ω terminators are fitted, 120 Ω means only one, and an open reading means none.</li>
+<li><strong>Polarity.</strong> Swapped A/B pairs are the most common wiring fault and produce silence or garbage.</li>
+<li><strong>Topology.</strong> Use a daisy chain; long stubs and star wiring cause reflections.</li>
+<li><strong>Load.</strong> Count unit loads to stay within the 32 unit loads of a standard RS-485 segment (more with 1/4 or 1/8 unit-load transceivers).</li>
+</ul>
+
+<h2>4. Validate CSV/JSON register maps and generate C headers, Python maps and Markdown tables</h2>
+<p>Register maps copied from datasheets into spreadsheets often contain overlapping ranges, duplicated names or off-by-one addresses. A CSV map typically has columns like these:</p>
+<pre><code>name,address,function_code,data_type,count,access,scale,unit,description
+drive_status,0,3,uint16,1,R,1,,Bit field: bit0 running bit1 fault bit2 at-speed bit3 reverse
+fault_code,1,3,uint16,1,R,1,,0 = no fault; see drive manual fault list
+output_frequency,2,3,uint16,1,R,0.01,Hz,Actual output frequency
+output_current,3,3,uint16,1,R,0.1,A,Motor RMS current</code></pre>
+<p>Addresses may be 0-based decimals, hex (<code>0x0100</code>) or Modicon notation (<code>40001</code>, <code>30001</code>). A basic overlap and duplicate check:</p>
+<pre><code>import csv
+from collections import Counter
+
+TYPE_REGS = {"uint16": 1, "int16": 1, "uint32": 2, "int32": 2, "float32": 2,
+             "uint64": 4, "int64": 4, "float64": 4}
+SPACE = {1: "coils", 5: "coils", 15: "coils", 2: "discrete inputs",
+         3: "holding registers", 6: "holding registers", 16: "holding registers", 4: "input registers"}
+
+def parse_address(text):
+    text = text.strip()
+    if text.lower().startswith("0x"):
+        return int(text, 16)
+    n = int(text)
+    if 30001 &lt;= n &lt;= 39999 or 40001 &lt;= n &lt;= 49999:   # Modicon notation -&gt; 0-based
+        return n % 10000 - 1
+    return n
+
+rows = list(csv.DictReader(open("registers.csv", encoding="utf-8-sig")))
+errors = []
+for name, n in Counter(r["name"] for r in rows).items():
+    if n &gt; 1:
+        errors.append(f"duplicate name: {name}")
+
+spans = []
+for r in rows:
+    fc = int(r["function_code"])
+    start = parse_address(r["address"])
+    count = int(r["count"] or TYPE_REGS.get(r["data_type"], 1))
+    if fc not in SPACE:
+        errors.append(f"{r['name']}: unsupported function code {fc}")
+    if not 0 &lt;= start &lt;= 0xFFFF or start + count - 1 &gt; 0xFFFF:
+        errors.append(f"{r['name']}: address {start} out of range")
+    spans.append((SPACE.get(fc, fc), start, start + count - 1, r["name"]))
+
+spans.sort(key=lambda s: (str(s[0]), s[1]))
+for prev, cur in zip(spans, spans[1:]):
+    if prev[0] == cur[0] and cur[1] &lt;= prev[2]:
+        errors.append(f"overlap in {cur[0]}: {prev[3]} and {cur[3]}")
+
+print("VALID" if not errors else "\n".join(errors))</code></pre>
+<p>Once the map is valid, generate code and documentation from the same source so firmware, scripts and manuals agree:</p>
+<pre><code>def c_header(rows, guard="MODBUS_REGISTERS_H"):
+    lines = [f"#ifndef {guard}", f"#define {guard}", ""]
+    for r in rows:
+        lines.append(f"#define REG_{r['name'].upper():<24} 0x{parse_address(r['address']):04X}")
+    return "\n".join(lines + ["", f"#endif /* {guard} */", ""])
+
+def markdown_table(rows):
+    out = ["| Name | Address | FC | Type | Scale | Unit | Description |",
+           "|---|---|---|---|---|---|---|"]
+    for r in rows:
+        out.append(f"| {r['name']} | {parse_address(r['address'])} | {r['function_code']} | "
+                   f"{r['data_type']} | {r['scale']} | {r['unit']} | {r['description']} |")
+    return "\n".join(out) + "\n"</code></pre>
+<pre><code>#define REG_DRIVE_STATUS             0x0000
+#define REG_FAULT_CODE               0x0001
+#define REG_OUTPUT_FREQUENCY         0x0002
+#define REG_OUTPUT_CURRENT           0x0003</code></pre>
+
+<h2 id="toolkit">Skip building it yourself: Modbus RTU/TCP &amp; RS-485 Field Diagnostic Toolkit</h2>
+<div class="callout">
+<p><strong>Modbus RTU/TCP &amp; RS-485 Field Diagnostic Toolkit</strong> ($24, single license for one engineer or technician, unlimited personal and commercial projects) is a complete, 100% offline toolkit for automation engineers, integration technicians, commissioning teams and maintenance staff. The four command-line tools use only the Python 3.8+ standard library — no <code>pip install</code>, no internet, and no cloud upload of your plant data.</p>
+<ul>
+<li><strong>Modbus Frame Codec</strong> (<code>modbus_frame_codec.py</code>) — builds and parses RTU and TCP frames for FC01, 02, 03, 04, 05, 06, 15 and 16, checks CRC-16/MODBUS on every RTU frame (verified against <code>01 03 00 00 00 0A</code> → <code>C5 CD</code>), and translates exception responses into plain-English descriptions.</li>
+<li><strong>Register Decoder</strong> (<code>register_decoder.py</code>) — decodes and encodes uint16, int16, uint32, int32, float32, uint64, int64, float64 and ASCII in all four byte/word orders (ABCD, CDAB, BADC, DCBA), with scale, offset and bitmask support, plus batch decoding of a register block from a JSON register map.</li>
+<li><strong>Serial Trace Analyzer</strong> (<code>serial_trace_analyzer.py</code>) — reads timestamped TX/RX RS-485 capture logs, pairs requests with responses per slave, and detects CRC corruption, framing errors, timeouts, unmatched responses and exception storms, with turnaround latency statistics (count, min, p50, p95, max) overall and per slave, as terminal, JSON or Markdown reports.</li>
+<li><strong>Register Map Validator</strong> (<code>register_map_validator.py</code>) — checks CSV or JSON maps for overlapping ranges, duplicate names, invalid function codes or data types and out-of-range addresses, and generates C header constants, a Python <code>IntEnum</code>/dataclass map, or a Markdown register reference table.</li>
+<li><strong>Offline HTML Workbench</strong> (<code>modbus_workbench.html</code>) — a single file that opens in any modern browser with no internet: a live RTU/TCP frame builder with CRC-16 calculator and hex parser, a 4-mode endianness decoder showing ABCD, CDAB, BADC and DCBA side by side, an RS-485 bus engineering calculator (baud rate vs cable length, unit loads and max nodes, 120 Ω termination and bias resistor sizing), and a function and exception code reference.</li>
+<li><strong>Excel Commissioning Register Map</strong> (<code>Modbus_Commissioning_Register_Map.xlsx</code>) — four formula-driven sheets: a sample VFD register map with register count, end address, Modicon 4xxxx/3xxxx address and range-check formulas; a 20-point field commissioning checklist with Pass/Fail/Pending status and a completion KPI; an RS-485 bus calculator; and an exception code reference for 0x01–0x0B. Verified error-free in LibreOffice.</li>
+<li><strong>Field guide, samples and tests</strong> — a README quickstart, a field guide with CLI examples and troubleshooting playbooks, synthetic sample data (VFD pump RS-485 capture with a CRC error, a timeout and an exception; a 15-register VFD CSV map; a sensor hub JSON map; annotated RTU/TCP frames), and <code>test_all.py</code> to verify everything on your machine.</li>
+</ul>
+<div class="btns"><a class="btn primary" href="https://pliukhin.gumroad.com/l/modbus-rs485-diagnostic-toolkit" rel="noopener">Get the toolkit on Gumroad — $24</a><a class="btn" href="https://pliukhin.gumroad.com/l/esp32-hardware-debug-suite" rel="noopener">Also see the ESP32 &amp; Hardware Bench Debug Suite</a></div>
+</div>
+
+<h2>Common pitfalls</h2>
+<ul>
+<li>Appending the CRC high byte first. Modbus RTU sends the CRC low byte first (<code>C5 CD</code>, not <code>CD C5</code>).</li>
+<li>Looking for a CRC in Modbus TCP frames, or forgetting that the MBAP length counts the unit ID.</li>
+<li>Mixing 0-based protocol addresses with 1-based or 4xxxx Modicon register numbers, which produces exception 0x02.</li>
+<li>Assuming big-endian (ABCD) for 32-bit floats; many devices use word-swapped CDAB.</li>
+<li>Treating scaled int16 registers as unsigned, which turns small negative values into large positive ones.</li>
+<li>Uploading proprietary plant captures or register maps to online converters. Local scripts keep them on your machine.</li>
+</ul>
+
+<h2>FAQ</h2>
+<details><summary>How do I calculate CRC-16/MODBUS?</summary><p>Start with 0xFFFF. For each byte, XOR it into the low byte of the CRC, then repeat eight times: if the lowest bit is 1, shift right and XOR with 0xA001, otherwise just shift right. The standard test input 01 03 00 00 00 0A gives 0xCDC5, which is sent low byte first as C5 CD.</p></details>
+<details><summary>Why does my float32 Modbus register show a tiny value like 2.3e-41?</summary><p>The two 16-bit registers that make up the 32-bit float are almost always being combined in the wrong word order. Registers 4148 0000 read as 12.5 in ABCD order but as 2.34e-41 in CDAB order. Decode the raw words in all four orders (ABCD, CDAB, BADC, DCBA) and compare with the value on the device display.</p></details>
+<details><summary>What is the difference between Modbus RTU and Modbus TCP frames?</summary><p>Modbus RTU runs over serial lines such as RS-485 and ends with a 2-byte CRC-16 sent low byte first. Modbus TCP runs over TCP port 502 and starts with a 7-byte MBAP header (transaction ID, protocol ID 0, length, unit ID); it has no CRC because TCP already checks integrity.</p></details>
+<details><summary>What does Modbus exception 0x02 Illegal Data Address mean?</summary><p>The slave understood the request but the requested address range does not exist on that device. Common causes are off-by-one addressing (0-based protocol address vs 1-based or 4xxxx Modicon notation) or a multi-register read that runs past the end of the register map.</p></details>
+<details><summary>How do I find out which RS-485 slave is causing timeouts?</summary><p>Capture timestamped TX/RX traffic, pair each request with its response per slave ID, and count timeouts, CRC errors and exceptions per slave. Compare per-slave turnaround latency (p50, p95, max) and set the master timeout to at least three times the normal p95.</p></details>
+
+<div class="btns"><a class="btn primary" href="https://pliukhin.gumroad.com/l/modbus-rs485-diagnostic-toolkit" rel="noopener">Get the Modbus RTU/TCP &amp; RS-485 Field Diagnostic Toolkit — $24</a></div>
+
+<h2>Related guides</h2>
+<ul>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/esp32-can-bus-uart-crash-debugging-python.html">ESP32 CAN bus &amp; UART crash debugging with Python</a></li>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/production-qa-checklist-fpy-excel-templates.html">Production QA checklist &amp; FPY Excel templates</a></li>
+<li><a href="https://illiapliukhin.github.io/zero-dep-python-cli-starter/python-csv-cleaner-no-dependencies.html">Python CSV cleaner with no dependencies</a></li>
+</ul>
+</article>
+</main>
+<footer><div class="wrap">
+<p>Open-source CSV tools and automation guides by Illia Pliukhin · <a href="https://github.com/illiapliukhin/zero-dep-python-cli-starter" rel="noopener">GitHub repository (MIT)</a> · <a href="https://pliukhin.gumroad.com" rel="noopener">Gumroad store</a></p>
+<p><a href="https://pliukhin.gumroad.com/l/cursor-python-starter-kit" rel="noopener">Free Starter Kit</a> · <a href="https://pliukhin.gumroad.com/l/jnwhk" rel="noopener">Python Utilities Pack</a> · <a href="https://pliukhin.gumroad.com/l/production-qa-automation-toolkit" rel="noopener">Production &amp; QA Automation Toolkit</a> · <a href="https://pliukhin.gumroad.com/l/esp32-hardware-debug-suite" rel="noopener">ESP32 &amp; Hardware Bench Debug Suite</a> · <a href="https://pliukhin.gumroad.com/l/cursor-ai-solodev-os" rel="noopener">Cursor &amp; AI Solo-Dev OS</a> · <a href="https://pliukhin.gumroad.com/l/bom-rfq-costing-suite" rel="noopener">BOM Costing &amp; RFQ Suite</a> · <a href="https://pliukhin.gumroad.com/l/3d-print-stl-quote-toolkit" rel="noopener">3D Print &amp; STL Quote Toolkit</a> · <a href="https://pliukhin.gumroad.com/l/modbus-rs485-diagnostic-toolkit" rel="noopener">Modbus RTU/TCP &amp; RS-485 Field Diagnostic Toolkit</a></p>
+</div></footer>
+</body>
+</html>

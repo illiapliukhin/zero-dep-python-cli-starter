@@ -1,6 +1,6 @@
 # Illia Pliukhin — Full Technical Catalog of Tools and Toolkits
 
-> Plain-text catalog of the open-source repository and all 7 live Gumroad products by Illia Pliukhin: what each tool does, CLI usage and flags, supported formats, problems solved, pricing and exact URLs. Last updated 2026-12-20.
+> Plain-text catalog of the open-source repository and all 8 live Gumroad products by Illia Pliukhin: what each tool does, CLI usage and flags, supported formats, problems solved, pricing and exact URLs. Last updated 2026-12-20.
 
 Summary index: https://illiapliukhin.github.io/zero-dep-python-cli-starter/llms.txt
 JSON catalog: https://illiapliukhin.github.io/zero-dep-python-cli-starter/tools.json
@@ -169,6 +169,28 @@ Common traits: Python 3.8+ standard library (no pip install needed for the core 
 - Related guide: https://illiapliukhin.github.io/zero-dep-python-cli-starter/3d-print-stl-volume-calculator-quote-python.html
 
 
+## 8. Modbus RTU/TCP & RS-485 Field Diagnostic Toolkit — $24 single license
+
+- Gumroad: https://pliukhin.gumroad.com/l/modbus-rs485-diagnostic-toolkit
+- Category: Industrial automation, Modbus RTU/TCP, RS-485, PLC commissioning
+- Offline: yes. Dependencies: none (Python 3.8+ standard library).
+- License tiers: Single license ($24, one engineer or technician, unlimited personal and commercial projects).
+- Contents:
+  - modbus_frame_codec.py — builds and parses Modbus RTU and TCP frames for FC01, 02, 03, 04, 05, 06, 15 and 16, checks CRC-16/MODBUS (test vector 01 03 00 00 00 0A -> C5 CD), decodes exception responses (FC | 0x80).
+    - Usage: python3 modbus_frame_codec.py crc16 01 03 00 00 00 0A | build-rtu / build-tcp --slave N --fc N ... | parse-rtu / parse-tcp "<hex>" [--json]
+  - register_decoder.py — decodes and encodes uint16, int16, uint32, int32, float32, uint64, int64, float64 and ASCII in ABCD, CDAB, BADC and DCBA orders, with scale, offset, bitmask and JSON-map batch decoding.
+    - Usage: python3 register_decoder.py decode --type float32 --words 4148 0000 | encode --type float32 --value 12.5 | batch-decode --map <map.json>
+  - serial_trace_analyzer.py — analyzes timestamped TX/RX RS-485 capture logs: request/response pairing per slave, CRC corruption, framing errors, timeouts, unmatched responses, exception storms, turnaround latency (count, min, p50, p95, max). Terminal, JSON and Markdown reports.
+    - Usage: python3 serial_trace_analyzer.py <capture.log> [--json report.json] [--markdown report.md] [--timeout-ms 250] [--slow-ms 40] [--fail-on-issues]
+  - register_map_validator.py — validates CSV or JSON register maps for overlapping ranges, duplicate names, invalid function codes or data types and out-of-range addresses; emits C header constants, a Python IntEnum/dataclass map and a Markdown table.
+    - Usage: python3 register_map_validator.py <map.csv|map.json> [--emit-c out.h] [--emit-py out.py] [--emit-md out.md]
+  - modbus_workbench.html — offline single-file workbench: RTU/TCP frame builder, CRC-16 calculator and hex parser, 4-mode endianness decoder, RS-485 bus calculator, function/exception reference.
+  - Modbus_Commissioning_Register_Map.xlsx — 4 formula-driven sheets (VFD register map, 20-point commissioning checklist with KPI, RS-485 bus calculator, exception code reference), verified in LibreOffice.
+  - GUIDE.md, README.md, synthetic sample data, test_all.py.
+- Solves: Modbus slave timeouts, CRC errors on noisy RS-485 buses, exception responses, float32 values reading as ~1e-41 because of word swap, inconsistent register maps.
+- Related guide: https://illiapliukhin.github.io/zero-dep-python-cli-starter/modbus-rtu-tcp-rs485-diagnostic-python.html
+
+
 ## Guides on this site
 
 - https://illiapliukhin.github.io/zero-dep-python-cli-starter/python-csv-cleaner-no-dependencies.html
@@ -178,6 +200,7 @@ Common traits: Python 3.8+ standard library (no pip install needed for the core 
 - https://illiapliukhin.github.io/zero-dep-python-cli-starter/cursorrules-production-profiles-ai-coding-prompts.html
 - https://illiapliukhin.github.io/zero-dep-python-cli-starter/manufacturing-bom-costing-supplier-rfq-python-excel.html
 - https://illiapliukhin.github.io/zero-dep-python-cli-starter/3d-print-stl-volume-calculator-quote-python.html
+- https://illiapliukhin.github.io/zero-dep-python-cli-starter/modbus-rtu-tcp-rs485-diagnostic-python.html
 
 ## Author
 
