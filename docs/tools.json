@@ -452,5 +452,355 @@
     ],
     "offline": true,
     "dependencies": []
+  },
+  {
+    "id": "blender-mechcad-lite-free",
+    "name": "MechCAD Lite",
+    "category": "Blender add-on / mechanical CAD (free)",
+    "price_usd": {
+      "model": "pay_what_you_want",
+      "min": 0,
+      "tiers": [
+        {
+          "name": "Free",
+          "price": 0
+        }
+      ]
+    },
+    "gumroad_url": "https://pliukhin.gumroad.com/l/blender-mechcad-lite-free",
+    "guide_url": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/blender-engineering-addons.html",
+    "description": "Free Blender 4.2+ extension (also installable as a classic add-on) that generates exact involute spur gears (module 0.5–10 mm, 8–120 teeth, 14.5–25° pressure angle, optional DIN 6885 keyway and hub), ISO 4762 / DIN 912 socket-head bolts M3–M12 with real 3D helical threads, and 2020 T-slot aluminium extrusions (length 15–2000 mm) in real-world millimetres. Its N-panel links to MechCAD Pro.",
+    "solves": [
+      "need a free generator for correct involute spur gear teeth, ISO socket-head bolts or 2020 T-slot profiles in Blender 4.2+, or want to try MechCAD's geometry engine before buying Pro."
+    ],
+    "keywords": [
+      "blender gear generator",
+      "involute gear blender",
+      "free blender addon",
+      "spur gear blender",
+      "iso bolt blender",
+      "2020 extrusion blender"
+    ],
+    "offline": true,
+    "dependencies": [],
+    "compatibility": "Blender 4.2+ Extensions, verified in Blender 4.2.5 LTS"
+  },
+  {
+    "id": "blender-mechcad-engineering-pro",
+    "name": "MechCAD Pro — Parametric Engineering Mechanisms & Hardware",
+    "category": "Blender add-on / mechanical CAD",
+    "price_usd": {
+      "model": "tiered",
+      "min": 34,
+      "tiers": [
+        {
+          "name": "Indie Artist",
+          "price": 34
+        },
+        {
+          "name": "Studio & Commercial Team",
+          "price": 69
+        }
+      ]
+    },
+    "gumroad_url": "https://pliukhin.gumroad.com/l/blender-mechcad-engineering-pro",
+    "guide_url": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/blender-engineering-addons.html",
+    "description": "Blender 4.2+ extension (legacy install for 3.6–4.1) with 8 parametric generators: involute gears (spur, helical, herringbone, internal ring, 1-click planetary), T-slot extrusions 2020/2040/3030/4040 with gussets, T-nuts and end caps, ISO/DIN fasteners M3–M12 (DIN 912, 933, 7991, 934, 125, knurled thumb screws) with 3D 60° helical threads, 608/6001/6204/6205 bearings (Open/2RS/ZZ), MGN12H linear rails, LM8UU/LM12UU bushings, GT2 and HTD-5M pulleys, springs, NEMA 17/23 steppers, and a 3D-print manifold and millimetre audit. Includes a 63-asset Asset Browser library in 6 catalogs, 10 machined CAD materials, 3 Cycles/AgX assembly scenes and a PDF manual.",
+    "solves": [
+      "you need dimensionally correct gears, fasteners, extrusions, bearings or linear motion parts in Blender for engineering visualisation, product renders or 3D printing."
+    ],
+    "keywords": [
+      "blender mechanical cad",
+      "involute gear generator",
+      "helical herringbone gear blender",
+      "iso din fasteners blender",
+      "threaded bolts blender",
+      "t-slot extrusion",
+      "linear rail mgn12",
+      "nema 17 blender",
+      "3d print audit"
+    ],
+    "offline": true,
+    "dependencies": [],
+    "compatibility": "Blender 4.2+ Extensions, verified in Blender 4.2.5 LTS; legacy install for Blender 3.6–4.1"
+  },
+  {
+    "id": "blender-geocable-pipe-pro",
+    "name": "GeoCable & Pipe Pro v2.0",
+    "category": "Blender add-on / Geometry Nodes cables and pipes",
+    "price_usd": {
+      "model": "tiered",
+      "min": 34,
+      "tiers": [
+        {
+          "name": "Indie Artist",
+          "price": 34
+        },
+        {
+          "name": "Studio & Commercial Team",
+          "price": 69
+        }
+      ]
+    },
+    "gumroad_url": "https://pliukhin.gumroad.com/l/blender-geocable-pipe-pro",
+    "guide_url": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/blender-engineering-addons.html",
+    "description": "Blender 4.2+ Geometry Nodes cable and pipe toolkit: 20 procedural systems (catenary cable, braided sleeve, corrugated conduit, ribbon and bundled harnesses with zip ties, flanged hydraulic pipe, coiled spring cord, fibre-optic tube, CNC drag chain, pneumatic PU bundle, ladder cable tray, steel-armoured flex hose, KF-25 vacuum bellows, EV busbar, spiral-guard hose, heat-shrink loom, twin pipe, silicone tube, Kapton FPC ribbon, subsea umbilical), Connect 2 Objects with tangent-aligned Bézier sag, 66 Asset Browser assets including 30 connectors/valves/clamps, 16 procedural PBR materials, 5 assembly scenes, mesh conversion for Unreal/Unity/glTF.",
+    "solves": [
+      "you need to route cables, hoses, drag chains, conduits or pipes along curves in Blender without hand-modelling them."
+    ],
+    "keywords": [
+      "blender cable generator",
+      "geometry nodes cable",
+      "pipe generator blender",
+      "drag chain blender",
+      "wire harness blender",
+      "hose generator"
+    ],
+    "offline": true,
+    "dependencies": [],
+    "compatibility": "Blender 4.2+ Extensions, verified in Blender 4.2.5 LTS; legacy install for Blender 3.6–4.1"
+  },
+  {
+    "id": "blender-hardsurface-forge-pro",
+    "name": "HardSurface Forge Pro v2.0",
+    "category": "Blender add-on / hard-surface materials and kitbash",
+    "price_usd": {
+      "model": "tiered",
+      "min": 39,
+      "tiers": [
+        {
+          "name": "Indie Artist",
+          "price": 39
+        },
+        {
+          "name": "Studio & Commercial Team",
+          "price": 79
+        }
+      ]
+    },
+    "gumroad_url": "https://pliukhin.gumroad.com/l/blender-hardsurface-forge-pro",
+    "guide_url": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/blender-engineering-addons.html",
+    "description": "Blender 4.2+ hard-surface kit: 60 zero-UV procedural PBR materials (object space, Principled BSDF) with live edge wear from Cycles bevel curvature and cavity dirt from ambient occlusion, 35 manifold kitbash assets, 95 Asset Browser items, 1-click procedural sci-fi paneling/greeble, non-destructive bevel and weighted normals, 4 showcase scenes.",
+    "solves": [
+      "you need procedural metal, rubber, carbon and polymer materials without UV unwrapping, or kitbash parts and sci-fi paneling for hard-surface models."
+    ],
+    "keywords": [
+      "blender procedural materials",
+      "hard surface blender",
+      "kitbash blender",
+      "sci-fi paneling",
+      "greeble blender",
+      "edge wear shader"
+    ],
+    "offline": true,
+    "dependencies": [],
+    "compatibility": "Blender 4.2+ Extensions, verified in Blender 4.2.5 LTS; legacy install for Blender 3.6–4.1"
+  },
+  {
+    "id": "blender-decal-trimsheet-forge-pro",
+    "name": "Industrial Decal & TrimSheet Forge Pro",
+    "category": "Blender add-on / decals and trim sheets",
+    "price_usd": {
+      "model": "tiered",
+      "min": 29,
+      "tiers": [
+        {
+          "name": "Indie Artist",
+          "price": 29
+        },
+        {
+          "name": "Studio & Commercial Team",
+          "price": 59
+        }
+      ]
+    },
+    "gumroad_url": "https://pliukhin.gumroad.com/l/blender-decal-trimsheet-forge-pro",
+    "guide_url": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/blender-engineering-addons.html",
+    "description": "Blender 4.2+ decal system: 80 industrial decals in 5 categories of 16, each with albedo+alpha, OpenGL tangent-space normal, roughness, metallic and height maps (400 maps); 4 seamless 2048×2048 PBR trim sheets with 8 bands each; 84-asset library; Shrinkwrap surface-snap placement with a 0.0005 m anti-Z-fighting offset and Data Transfer custom split normals; 3 demo scenes.",
+    "solves": [
+      "you need bolts, vents, warning plates, hatches or panel seams as decals on curved hard-surface meshes, or trim sheets for sci-fi and industrial assets."
+    ],
+    "keywords": [
+      "blender decals",
+      "trim sheet blender",
+      "hard surface decals",
+      "shrinkwrap decal",
+      "sci-fi decals"
+    ],
+    "offline": true,
+    "dependencies": [],
+    "compatibility": "Blender 4.2+ Extensions, verified in Blender 4.2.5 LTS; legacy install for Blender 3.6–4.1"
+  },
+  {
+    "id": "blender-studioshot-pro-addon",
+    "name": "StudioShot Pro v2.0",
+    "category": "Blender add-on / product studio lighting",
+    "price_usd": {
+      "model": "tiered",
+      "min": 24,
+      "tiers": [
+        {
+          "name": "Indie Artist",
+          "price": 24
+        },
+        {
+          "name": "Studio & Commercial Team",
+          "price": 49
+        }
+      ]
+    },
+    "gumroad_url": "https://pliukhin.gumroad.com/l/blender-studioshot-pro-addon",
+    "guide_url": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/blender-engineering-addons.html",
+    "description": "Blender 4.2+ product studio: 12 scale-adaptive lighting presets, curved infinity sweep sized to the model's bounding box with inverse-square light scaling, procedural gobo shadow projector, display pedestal generator, 5-angle camera rig, 5 aspect-ratio presets, 3 camera animations, 1-click 7-shot packshot export including transparent shadow-catcher PNG, 8 .blend studio setups.",
+    "solves": [
+      "you need to set up product or e-commerce renders, turntables or packshots in Blender quickly for models of very different sizes."
+    ],
+    "keywords": [
+      "blender product render",
+      "studio lighting blender",
+      "cyclorama blender",
+      "turntable blender",
+      "packshot blender"
+    ],
+    "offline": true,
+    "dependencies": [],
+    "compatibility": "Blender 4.2+ Extensions, verified in Blender 4.2.5 LTS; legacy install for Blender 3.6–4.1"
+  },
+  {
+    "id": "blender-cinegrade-lens-fx-pro",
+    "name": "CineGrade & Lens FX Pro",
+    "category": "Blender add-on / compositor grading and lens FX",
+    "price_usd": {
+      "model": "tiered",
+      "min": 24,
+      "tiers": [
+        {
+          "name": "Indie Artist",
+          "price": 24
+        },
+        {
+          "name": "Studio & Commercial Team",
+          "price": 49
+        }
+      ]
+    },
+    "gumroad_url": "https://pliukhin.gumroad.com/l/blender-cinegrade-lens-fx-pro",
+    "guide_url": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/blender-engineering-addons.html",
+    "description": "Blender 4.2+ real-time Viewport Compositor grading: 16 film and commercial looks with scene-linear HDR-safe math, halation, anamorphic streaks, Pro-Mist bloom, chromatic dispersion, vignette, 35 mm grain, split-tone; live before/after split; volumetric atmosphere/god-ray rig; 2.39:1, 16:9, 9:16 camera formats, rack focus, handheld shake; compositor asset library and 3 demo scenes. Cycles and EEVEE, AgX and Filmic.",
+    "solves": [
+      "you want film looks, halation, anamorphic streaks or bloom applied inside Blender without an external grading round-trip."
+    ],
+    "keywords": [
+      "blender color grading",
+      "viewport compositor",
+      "film look blender",
+      "halation blender",
+      "anamorphic streaks"
+    ],
+    "offline": true,
+    "dependencies": [],
+    "compatibility": "Blender 4.2+ Extensions, verified in Blender 4.2.5 LTS; legacy install for Blender 3.6–4.1"
+  },
+  {
+    "id": "blender-pro-ultimate-mega-bundle",
+    "name": "Blender Pro Ultimate Mega-Bundle",
+    "category": "Blender add-on bundle",
+    "price_usd": {
+      "model": "tiered",
+      "min": 99,
+      "tiers": [
+        {
+          "name": "Indie Artist",
+          "price": 99
+        },
+        {
+          "name": "Studio & Commercial Team",
+          "price": 199
+        }
+      ]
+    },
+    "gumroad_url": "https://pliukhin.gumroad.com/l/blender-pro-ultimate-mega-bundle",
+    "guide_url": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/blender-engineering-addons.html",
+    "description": "Bundle of 4 Blender 4.2+ add-ons: StudioShot Pro v2.0, HardSurface Forge Pro v2.0, GeoCable & Pipe Pro v2.0 and CineGrade & Lens FX Pro, plus a Suite Launcher add-on that installs and enables all 4 and registers the 3 Asset Browser libraries; 160+ Asset Browser assets, 21 .blend scenes, all PDF manuals. Does not include MechCAD Pro or Decal & TrimSheet Forge Pro.",
+    "solves": [
+      "you want the hard-surface, cable/pipe, product-studio and grading tools together at a lower combined price."
+    ],
+    "keywords": [
+      "blender addon bundle",
+      "blender pro suite"
+    ],
+    "offline": true,
+    "dependencies": [],
+    "compatibility": "Blender 4.2+ Extensions, verified in Blender 4.2.5 LTS; legacy install for Blender 3.6–4.1"
+  },
+  {
+    "id": "electroharness-panel-engineering-workbench",
+    "name": "ElectroHarness & Control Panel Engineering Workbench Pro",
+    "category": "Electrical / control panel engineering",
+    "price_usd": {
+      "model": "tiered",
+      "min": 39,
+      "tiers": [
+        {
+          "name": "Engineer",
+          "price": 39
+        },
+        {
+          "name": "Team & Site",
+          "price": 79
+        }
+      ]
+    },
+    "gumroad_url": "https://pliukhin.gumroad.com/l/electroharness-panel-engineering-workbench",
+    "guide_url": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/blender-engineering-addons.html",
+    "description": "Offline single-file HTML workbench plus zero-dependency Python 3 CLI for machine builders and panel shops: wire sizing and voltage drop per IEC 60204-1 and NEC Table 310.16 (0.25–120 mm², copper and aluminium, 70 °C PVC and 90 °C XLPE/MTW, ambient and grouping derating, DC, 1-phase and 3-phase); harness CAD with IEC 60757 colour-coded SVG schematics, layered AutoCAD R12 DXF and shop-floor CSV exports; enclosure thermal and DIN-rail planning per IEC 60890; pneumatic cylinder and valve sizing (ISO 15552, Cv/Kv); 24/48 V DC power budget and MCB/fuse checks; 28 verification tests.",
+    "solves": [
+      "you need offline wire sizing, voltage drop, harness drawings, cabinet heat calculations, pneumatic sizing or DC power budgets for control panels."
+    ],
+    "keywords": [
+      "voltage drop calculator",
+      "iec 60204-1",
+      "nec 310.16",
+      "wire sizing",
+      "control panel thermal iec 60890",
+      "harness dxf",
+      "pneumatic cylinder sizing",
+      "offline engineering calculator"
+    ],
+    "offline": true,
+    "dependencies": []
+  },
+  {
+    "id": "n8n-ai-agency-automation-vault",
+    "name": "n8n AI Agency Automation Vault",
+    "category": "n8n workflow templates",
+    "price_usd": {
+      "model": "tiered",
+      "min": 29,
+      "tiers": [
+        {
+          "name": "Solo Builder",
+          "price": 29
+        },
+        {
+          "name": "Agency & Commercial",
+          "price": 59
+        }
+      ]
+    },
+    "gumroad_url": "https://pliukhin.gumroad.com/l/n8n-ai-agency-automation-vault",
+    "guide_url": "https://illiapliukhin.github.io/zero-dep-python-cli-starter/blender-engineering-addons.html",
+    "description": "30 importable n8n .json workflows (272 nodes, 223 connections) in 6 categories: lead generation/CRM, AI support inbox, content/SEO, e-commerce/Stripe, DevOps/GitHub, AI agents and personal ops. Includes an offline HTML visual explorer, a zero-dependency Python validator and a PDF deployment guide.",
+    "solves": [
+      "you want ready n8n workflow templates with AI/LangChain nodes for agency or internal automation."
+    ],
+    "keywords": [
+      "n8n templates",
+      "n8n workflows",
+      "ai automation agency",
+      "langchain n8n"
+    ],
+    "offline": true,
+    "dependencies": []
   }
 ]
